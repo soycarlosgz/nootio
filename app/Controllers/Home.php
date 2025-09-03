@@ -2,27 +2,39 @@
 
 namespace App\Controllers;
 
+use App\Controllers\BaseController;
+
 use App\Models\UsersModel;
+
 use App\Models\CardsModel;
 use App\Models\BoardsModel;
+use App\Models\NotesModel;
+
 use App\Models\IconsModel;
 
 class Home extends BaseController
 {
+
     protected UsersModel $usersModel;
+
     protected CardsModel $cardsModel;
     protected BoardsModel $boardsModel;
+    protected NotesModel $notesModel;
+    
     protected IconsModel $iconsModel;
 
     protected int $currentUser;
 
     public function __construct()
     {
+  
+    	$this->usersModel = new UsersModel();
     	$this->currentUser = 1;
 
-        $this->usersModel = new UsersModel();
         $this->cardsModel = new CardsModel();
         $this->boardsModel = new BoardsModel();
+        $this->notesModel = new NotesModel();
+
         $this->iconsModel = new IconsModel();
     }
 
@@ -86,7 +98,7 @@ class Home extends BaseController
         // Get user
         $user = $this->usersModel->getUsers($this->currentUser);
 
-        $arrCurrentBoard = $this->cardsModel->getBoardByGUID($strBoard);
+        $arrCurrentBoard = $this->boardsModel->getBoardByGUID($strBoard);
 
         // If not found redirect to Dashboard
 		if ($arrCurrentBoard == null) {
@@ -124,20 +136,6 @@ class Home extends BaseController
 
         return view("board", $data);
     }
-
-    /*
-	*	Returns the array for avaiable colors to customize items
-	*/
-	private function getColorsList() : Array
-	{
-		$noteColors = [
-            'default' => 'teal',
-            'list' => [
-            '#cbceb2', 'teal', '#d58558', '#5882f8', '#e1dcc9', '#7cd651', '#ff94df', '#ff8d48', '#ff5757', '#ffd14d', '#777', "#86d8e1", '#51d69f', '#37cb72']
-        ];
-
-		return $noteColors;
-	}
 
 	/*
 	*	Breadcrumb generation
@@ -178,10 +176,10 @@ class Home extends BaseController
 			$oNewCard = new \stdClass();
 			$oNewIcon = new \stdClass();
 
-			$oNewCard->id = $oCard->ID;
+			$oNewCard->ID = $oCard->ID;
 			$oNewCard->content = $oCard->content;
-			$oNewCard->top = $oCard->position_top;
-			$oNewCard->left = $oCard->position_left;
+			$oNewCard->position_top = $oCard->position_top;
+			$oNewCard->position_left = $oCard->position_left;
 			$oNewCard->parent = $oCard->parent_id;
 			$oNewCard->color = $oCard->color;
 
@@ -193,6 +191,20 @@ class Home extends BaseController
 		}
 
 		return $arrCards;
+	}
+
+	/*
+	*	Returns the array for avaiable colors to customize items
+	*/
+	private function getColorsList() : Array
+	{
+		$noteColors = [
+            'default' => 'teal',
+            'list' => [
+            '#cbceb2', 'teal', '#d58558', '#5882f8', '#e1dcc9', '#7cd651', '#ff94df', '#ff8d48', '#ff5757', '#ffd14d', '#777', "#86d8e1", '#51d69f', '#37cb72']
+        ];
+
+		return $noteColors;
 	}
 
 	private function typeNameConverter($type, $covertTo = 'name'){

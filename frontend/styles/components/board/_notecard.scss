@@ -1,7 +1,18 @@
+.card.moving{
+	.note-wrapper{
+		cursor: grabbing;
+	}
+}
+
 .note-wrapper{
 	padding: 15px;
 	background-color: white;
 	width: 330px;
+	cursor: grab;
+
+	*{
+		cursor: auto;
+	}
 
 	&.has-border{
 		border-top: 5px solid #e1e1e1;

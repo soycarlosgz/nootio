@@ -221,7 +221,7 @@
 			body: JSON.stringify(
 				{ content: oEditingBoard.value.content,
 				color: oEditingBoard.value.color,
-				icon_id : oEditingBoard.value.icon.ID,
+				icon_ID : oEditingBoard.value.icon.ID,
 				parent_ID : 0,
 				type: 0 }
 			),

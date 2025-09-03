@@ -8,7 +8,7 @@
 				<span v-for="tool in toolBox"
 					class="item"
 				 	:alt="tool.title"
-					@mousedown="(e) => createCard(e, tool.id)">
+					@mousedown="(e) => createCard(e, tool.ID)">
 						<i :class="tool.icon"></i>
 				</span>
 			</div>
@@ -20,7 +20,7 @@
 
 			<Card v-for="card in cards"
 				:card
-				:key="card.id"
+				:key="card.ID"
 				@mousedown="(e) => onDragStart(e, card)"
 				></Card>
 
@@ -41,29 +41,33 @@
 
 	const toolBox = [
 		{
-			id: 'note',
+			ID: '1',
 			title: 'Note',
-			icon: 'fa-regular fa-note-sticky'
+			icon: 'fa-regular fa-note-sticky',
 		},
 		{
-			id: 'header',
+			ID: 'header',
 			title: 'Header',
-			icon: 'fa-solid fa-heading'
+			icon: 'fa-solid fa-heading',
+			codetype: 9999
 		},
 		{
-			id: 'link',
+			ID: 'link',
 			title: 'Link',
-			icon: 'fa-solid fa-link'
+			icon: 'fa-solid fa-link',
+			codetype: 99999
 		},
 		{
-			id: 'image',
+			ID: 'image',
 			title: 'Image',
-			icon: 'fa-solid fa-image'
+			icon: 'fa-solid fa-image',
+			codetype: 99999
 		},
 		{
-			id: 'checklist',
+			ID: 'checklist',
 			title: 'Checklist',
-			icon: 'fa-solid fa-list-ul'
+			icon: 'fa-solid fa-list-ul',
+			codetype: 9999
 		},
 	];
 
@@ -77,11 +81,11 @@
 
 	function createCard(e, type) {
 		var newCard = {
-			id : 'new',
+			ID : 'new',
 			type : type,
 			content: '',
-			top: -1000,
-			left: -1000,
+			position_top: -1000,
+			position_left: -1000,
 			class: [],
 			parent_ID : BI.ID,
 			color: BC.default
@@ -101,8 +105,8 @@
 
 			// update card id after retrieving it
 			cards.value.forEach(card => {
-				if(card.id == 'new') {
-					card.id = ocreatedCard.id;
+				if(card.ID == 'new') {
+					card.ID = ocreatedCard.ID;
 					saveCardData(card);
 				}
 			})
@@ -136,8 +140,8 @@
 		currentMovingCard.value.class.push('moving');
 
 		dragStartInfo.value = {
-			initialTop : card.top,
-			initialLeft : card.left,
+			initialTop : card.position_top,
+			initialLeft : card.position_left,
 			insideTop : e.offsetY, // Click position inside element
 			insideLeft : e.offsetX, // Click position inside element
 			headerHeight : headerElement.offsetHeight,
@@ -183,8 +187,8 @@
 		newLeft = clamp(newLeft, 0 + areaMargins.left, dragStartInfo.value.writableAreaWidth - areaMargins.left)
 
 		// Set values
-		currentMovingCard.value.top  = newTop;
-	  	currentMovingCard.value.left  = newLeft;
+		currentMovingCard.value.position_top  = newTop;
+	  	currentMovingCard.value.position_left  = newLeft;
 
 	}
 
@@ -222,8 +226,8 @@
 	function onDragKeyPress(e) {
 		// Cancel movement if press Esc
 		if(e.key === "Escape" || e.key === "Esc") {
-			currentMovingCard.value.top  = dragStartInfo.value.initialTop;
-		  	currentMovingCard.value.left  = dragStartInfo.value.initialLeft;
+			currentMovingCard.value.position_top  = dragStartInfo.value.initialTop;
+		  	currentMovingCard.value.position_left  = dragStartInfo.value.initialLeft;
 			onDragEnd();
 	    }
 	}
@@ -238,13 +242,13 @@
 	function deleteCard(card){
 
 		setTimeout(() => {
-			cards.value = cards.value.filter(c => c.id != card.id);
+			cards.value = cards.value.filter(c => c.ID != card.ID);
 		}, "200");
 
 		fetch(baseUrl + "/deleteCard", {
 			method: "POST",
 			headers: {"Content-Type": "application/json",},
-			body: JSON.stringify( { ID: card.id }),
+			body: JSON.stringify( { ID: card.ID }),
 		}).then(response => { return response.json();
 		}).then(data => {
 
@@ -294,7 +298,7 @@
 		console.log(clean);
 
 		cards.value.forEach(card => {
-			if(card.id == cardID) {
+			if(card.ID == cardID) {
 
 				card[property] = clean;
 				saveCardData(card);

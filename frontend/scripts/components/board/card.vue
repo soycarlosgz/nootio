@@ -3,10 +3,10 @@
 	<div class="card"
 		:class="strClass"
 		:style="style"
-		:id="'card-' + card.id"
+		:id="'card-' + card.ID"
 	>
 		<component
-	      :key="card.id"
+	      :key="card.ID"
 	      :is="getComponent(card.type)"
 	      :card="card"
 	    />
@@ -28,8 +28,8 @@
 
 	const style = computed(() => {
 
-		var strStyle = 'top: ' + card.top + 'px;'
-			+ 'left: ' + card.left + 'px;';
+		var strStyle = 'top: ' + card.position_top + 'px;'
+			+ 'left: ' + card.position_left + 'px;';
 
 		return strStyle;
 
@@ -43,11 +43,11 @@
 	});
 
 	const componentMap = {
-      note: NoteCard,
-      //header: HeaderCard,
-      //link: LinkCard,
-      //image: ImageCard,
-      //checklist: CHecklistCard,
+      1: NoteCard,
+      //9999: HeaderCard,
+      //9999: LinkCard,
+      //9999: ImageCard,
+      //9999: CHecklistCard,
     }
 
 	function getComponent(type) {

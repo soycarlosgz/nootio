@@ -51,7 +51,7 @@
 
 	const strClass = computed(() => {
 
-		var strClass = card.class.join(' ') + ' ' + card.type + '-wrapper';
+		var strClass = card.class.join(' ') + ' ' + 'note-wrapper';
 		strClass += (card.color != 'none') ? ' has-border ' : '';
 		strClass += (isDropdownMainOpen.value) ? 'isConfigOpen' : '';
 
@@ -99,7 +99,7 @@
 
 	function updateColor(color) {
 		// Save change info to parent to save (cardID, property, newValue)
-		updateCard(card.id, 'color', color);
+		updateCard(card.ID, 'color', color);
 		isDropdownMainOpen.value = false;
 	}
 
@@ -140,7 +140,7 @@
 		}
 
 		// Save change info to parent to save (cardID, property, newValue)
-		updateCard(card.id, 'content', element.value.innerHTML)
+		updateCard(card.ID, 'content', element.value.innerHTML)
 	}
 
 </script>

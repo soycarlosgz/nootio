@@ -3,26 +3,37 @@
 namespace App\Controllers\API;
 
 use App\Controllers\BaseController;
+
+use App\Models\UsersModel;
+
 use App\Models\CardsModel;
 use App\Models\BoardsModel;
+use App\Models\NotesModel;
+
 use App\Models\IconsModel;
 
 class APIBoardController extends BaseController
 {
 
     protected UsersModel $usersModel;
+
     protected CardsModel $cardsModel;
     protected BoardsModel $boardsModel;
+    protected NotesModel $notesModel;
+
     protected IconsModel $iconsModel;
 
     protected int $currentUser;
 
     public function __construct()
     {
+        $this->usersModel = new UsersModel();
         $this->currentUser = 1;
 
         $this->cardsModel = new CardsModel();
         $this->boardsModel = new BoardsModel();
+        $this->notesModel = new NotesModel();
+
         $this->iconsModel = new IconsModel();
     }
 
@@ -85,6 +96,7 @@ class APIBoardController extends BaseController
         // Target model
         $cModels = [
             $this->boardsModel, // type = 0
+            $this->notesModel, // type = 1
         ];
 
         if($canDelete){
@@ -115,6 +127,12 @@ class APIBoardController extends BaseController
 	{
 		$arrData = $this->request->getJSON(true);
 
+        // Validation
+        if(!isset($arrData['type']) && !is_numeric($arrData['type'])){
+            $response = ['message' => 'Please check that type parameter is there, and its a valid number'];
+            return $this->response->setJSON($this->generateResponse($response));
+        }
+
         $data = [
             'owner_ID' => $this->currentUser,
             'type' => $arrData['type'],
@@ -126,16 +144,18 @@ class APIBoardController extends BaseController
         if($arrData['type'] == 0){
 
             $data['guid'] = $this->generateGUID($arrData['content']);
-            $data['icon_ID'] = $arrData['icon_id'];
+            $data['icon_ID'] = $arrData['icon_ID'];
             $data['color'] = $arrData['color'];
 
             $numID = $this->boardsModel->createCard($data);
-            $response = ['id' => $numID, 'guid' => $data['guid'] ];
+            $response = ['ID' => $numID, 'guid' => $data['guid'] ];
 
-        }else{
+        }elseif($arrData['type'] == 1){
 
-            $numID = $this->cardsModel->createCard($data);
-            $response = ['id' => $numID ];
+            $data['color'] = $arrData['color'];
+
+            $numID = $this->notesModel->createCard($data);
+            $response = ['ID' => $numID ];
 
         }
 
@@ -148,24 +168,37 @@ class APIBoardController extends BaseController
 
    		$arrData = $this->request->getJSON(true);
 
+        // Validation
+        if(!isset($arrData['ID']) || !is_numeric($arrData['ID'])){
+            $response = ['message' => 'Please check that ID parameter is there, and its a valid number'];
+            return $this->response->setJSON($this->generateResponse($response));
+        }
+
+        if(!isset($arrData['type']) || !is_numeric($arrData['type'])){
+            $response = ['message' => 'Please check that type parameter is there, and its a valid number'];
+            return $this->response->setJSON($this->generateResponse($response));
+        }
+
 		$data = [
 			'ID' => $arrData['ID'],
 			'content' => $arrData['content'],
 			'position_top' => $arrData['position_top'],
 			'position_left' => $arrData['position_left'],
-		];
+		];        
 
         // BOARDS
         if($arrData['type'] == 0){
 
-            //$data['guid'] = $this->generateGUID($arrData['content']);
             $data['icon_ID'] = $arrData['icon_ID'];
             $data['color'] = $arrData['color'];
 
             $numID = $this->boardsModel->updateCardData($data);
 
-        }else{
-            $this->cardsModel->updateCardData($data);
+        }elseif($arrData['type'] == 1){
+            
+            $data['color'] = $arrData['color'];
+
+            $this->notesModel->updateCardData($data);
         }
 
 		$json = $this->generateResponse('Done!');

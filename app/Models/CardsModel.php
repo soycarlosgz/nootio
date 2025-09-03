@@ -59,9 +59,25 @@ class CardsModel extends Model
 
 	public function getCardsOfParent($ID)
 	{
-		$arrCards = $this->select($this->table . '.ID, content, type, parent_id, color, position_top, position_left, i.ID as icon_id, i.filename as icon_filename, guid')
+		$arrCards = $this->select(
+            $this->table . '.ID,
+            content,
+            type,
+            parent_id,
+            position_top,
+            position_left,
+            CASE
+                WHEN type = 0 THEN cb.color
+                WHEN type = 1 THEN cn.color
+                ELSE NULL
+            END as color,
+            i.ID as icon_ID,
+            i.filename as icon_filename,
+            guid', false
+            )
             ->where('parent_id', $ID)
-            ->join('card_board cb', $this->table . '.ID = cb.card_id', 'LEFT')
+            ->join('card_board cb', $this->table . '.ID = cb.card_ID', 'LEFT')
+            ->join('card_note cn', $this->table . '.ID = cn.card_ID', 'LEFT')
             ->join('icons i', 'cb.icon_id = i.ID', 'LEFT')
             ->findAll();
 
