@@ -186,6 +186,12 @@
 		newTop = clamp(newTop, 0 + areaMargins.top, dragStartInfo.value.writableAreaHeight - areaMargins.top)
 		newLeft = clamp(newLeft, 0 + areaMargins.left, dragStartInfo.value.writableAreaWidth - areaMargins.left)
 
+		// Snapping
+		if(e.ctrlKey){
+			newTop = Math.round(newTop / 10) * 10;
+			newLeft = Math.round(newLeft / 10) * 10;
+		}
+
 		// Set values
 		currentMovingCard.value.position_top  = newTop;
 	  	currentMovingCard.value.position_left  = newLeft;
