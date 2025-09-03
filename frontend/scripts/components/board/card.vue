@@ -1,0 +1,62 @@
+<template>
+
+	<div class="card"
+		:class="strClass"
+		:style="style"
+		:id="'card-' + card.id"
+	>
+		<component
+	      :key="card.id"
+	      :is="getComponent(card.type)"
+	      :card="card"
+	    />
+	</div>
+
+</template>
+
+<script setup>
+	import { defineProps, ref, computed } from 'vue';
+
+	import NoteCard from './noteCard.vue';
+
+	const { card } = defineProps({
+		card: {
+			type: Object,
+			required: true
+		}
+	});
+
+	const style = computed(() => {
+
+		var strStyle = 'top: ' + card.top + 'px;'
+			+ 'left: ' + card.left + 'px;';
+
+		return strStyle;
+
+	});
+
+	const strClass = computed(() => {
+
+		var strClass = card.class.join(' ');
+		return strClass;
+
+	});
+
+	const componentMap = {
+      note: NoteCard,
+      //header: HeaderCard,
+      //link: LinkCard,
+      //image: ImageCard,
+      //checklist: CHecklistCard,
+    }
+
+	function getComponent(type) {
+		return componentMap[type] || "div" // fallback a <div>
+	}
+
+	// Helper Function
+	function capitalize(s) {
+		return String(s[0]).toUpperCase() + String(s).slice(1);
+	}
+
+</script>

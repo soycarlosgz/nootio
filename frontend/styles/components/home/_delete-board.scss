@@ -1,0 +1,129 @@
+.delete_board{
+
+	.popup_header{
+		padding-top: 40px;
+		font-size: 30px;
+		display: flex;
+		flex-direction: column;
+		align-items: center;
+
+		.close_button{
+			color: #c5c5c5;
+			font-size: 25px;
+			position: absolute;
+			top: 20px;
+			right: 20px;
+			cursor: pointer;
+			transition: color 150ms ease-in;
+
+			&:hover{
+				color: grey;
+			}
+		}
+
+		.trash_icon{
+			color: #ededed;
+			position: absolute;
+			left: -8%;
+			bottom: -42px;
+			font-size: 190px;
+		}
+	} /* Board header */
+
+	.popup_content{
+		display: flex;
+		flex-direction: column;
+		gap: 40px;
+		padding: 40px 0px 60px;
+    	align-items: center;
+
+		.board{
+			display: flex;
+			position: relative;
+			background-color: #fff;
+			border-radius: 10px;
+			height: 90px;
+			width: 370px;
+			box-shadow: 0px 0px 20px 8px #d7d7d7;
+
+			.board_handles{
+                position: absolute;
+                left: -5px;
+                display: flex;
+                gap: 11px;
+                height: 100%;
+                flex-direction: column;
+                justify-content: center;
+
+                .board_handle{
+                    background-color: white;
+                    width: 20px;
+                    height: 8px;
+                    border-radius: 5px;
+                    flex-shrink: 0;
+                }
+            }
+
+ 			.board_icon{
+                flex-shrink: 0;
+				height: 100%;
+				margin-right: 20px;
+                border-top-left-radius: 5px;
+                border-bottom-left-radius: 5px;
+                display: flex;
+                padding-left: 32px;
+                align-items: center;
+                transition: width .5s cubic-bezier(0.52, 0.02, 0.19, 1.02);
+
+                .icon_area {
+                    height: 40px;
+                    display: block;
+                    margin-right: 20px;
+                    color: white;
+
+                    svg {
+                        height: 100%;
+                        width: 100%;
+                    }
+                }
+ 			}
+
+ 			.board_content{
+                overflow: hidden;
+                width: 100%;
+				font-size: 25px;
+				display: flex;
+				align-items: center;
+				font-family: 'Lato', sans-serif;
+                white-space: nowrap;
+ 			}
+
+
+		} /* board */
+	} /* content */
+
+	.popup_footer{
+		display: flex;
+	 	flex-direction: row;
+	  	gap: 15px;
+	  	justify-content: end;
+
+	   .popup_submit{
+			width: 80px;
+			text-align: center;
+			border-radius: 5px;
+			padding: 12px;
+			font-family: 'Open Sans';
+			transition: all 150ms ease-in;
+			color: white;
+			background-color: teal;
+			cursor: pointer;
+
+			&.delete{
+				background-color: #ff4b4b;
+			}
+
+		} /* submit */
+
+	}
+}

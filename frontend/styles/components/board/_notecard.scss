@@ -1,0 +1,96 @@
+.note-wrapper{
+	padding: 15px;
+	background-color: white;
+	width: 330px;
+
+	&.has-border{
+		border-top: 5px solid #e1e1e1;
+	}
+
+	.note-text{
+
+		user-select: none;
+		font-family: 'Open Sans';
+		font-size: 16px;
+		$lineHeight : 24;
+		$lineHeightMinus1 : $lineHeight - 1;
+		line-height: #{$lineHeight}px;
+		background: repeating-linear-gradient(
+			to bottom,
+		 	#00000000,
+			#00000000 #{$lineHeightMinus1}px,
+		 	#dbdbdb #{$lineHeight}px
+		);
+		color: #323232;
+		outline: none;
+		white-space: pre-wrap;
+
+		&:empty{
+			&::before{
+				content: "Mi nota ...";
+				color: #bfbfbf;
+				font-style: oblique;
+				cursor: text;
+			}
+		}
+	}
+
+
+	&:hover, &.isConfigOpen{
+		.card_config{
+			display: block;
+		}
+	}
+	.card_config{
+		display: none;
+		position: absolute;
+		top: 9px;
+		right: 5px;
+
+		.toggle_buton{
+			color: #a1a1a1;
+			cursor: pointer;
+		}
+
+		.options_dropdown{
+			position: absolute;
+			top: 22px;
+			width: 230px;
+			padding: 10px;
+		    padding-bottom: 20px;
+			background-color: white;
+			box-shadow: 0px 2px 10px -2px #00000042;
+			font-family: 'Open Sans';
+			font-size: 14px;
+			z-index:2147483646;
+
+			.options_block{
+				padding-top: 10px;
+				.options_title{
+					border-bottom: 1px solid #cfcfcf;
+					padding-bottom: 8px;
+				}
+				.options{
+					padding-top: 10px;
+					display: flex;
+					gap: 5px;
+					flex-wrap: wrap;
+
+					.colorPick{
+						width: 15px;
+						height: 15px;
+						border-radius: 3px;
+						cursor: pointer;
+						border: 2px solid white;
+						box-sizing: content-box;
+
+						&:hover{
+							border-color: black;
+						}
+					}
+				}
+			}
+		}
+	}
+
+}

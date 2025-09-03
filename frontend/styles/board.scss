@@ -1,0 +1,21 @@
+@use 'reset';
+@use 'header';
+@use 'components/modal';
+
+@use 'components/board/toolbox';
+@use 'components/board/card';
+
+
+#notebook{
+	position: relative;
+	background-color: #d3d4d9;
+	width: 2000px;
+    height: 1500px;
+    margin: 0 auto;
+
+    .writable-area{
+		height: 100%;
+		width: 100%;
+		background: url("../../assets/img/board-bg2.webp");
+    }
+}

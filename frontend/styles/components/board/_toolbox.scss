@@ -1,0 +1,54 @@
+
+#toolbox{
+	position: absolute;
+	top: 20px;
+	left: 10px;
+	z-index: 2147483646;
+
+	.tools-area{
+		background-color: white;
+		display: flex;
+		flex-direction: column;
+		gap: 10px;
+		padding: 10px;
+		border-radius: 15px;
+
+		.item{
+			color: #bbb;
+			font-size: 20px;
+			height: 36px;
+    		width: 36px;
+			padding: 8px;
+			border-radius: 5px;
+			transition: background-color .10s cubic-bezier(0.52, 0.02, 0.19, 1.02),
+		 				color .10s cubic-bezier(0.52, 0.02, 0.19, 1.02);
+			cursor: grab;
+			display: flex;
+			justify-content: center;
+			align-items: center;
+
+			&:hover{
+				background-color: teal;
+				color: white;
+			}
+		}
+	}
+
+	.trash{
+		background: white;
+		padding: 11px 10px;
+		text-align: center;
+		margin-top: 50px;
+		border-radius: 50%;
+		font-size: 29px;
+		border: 2px dashed #bbb;
+		color: #bbb;
+
+		&.deleting{
+			background: #ff8484;
+			border-color: #f74141;
+			color: white;
+		}
+	}
+
+}

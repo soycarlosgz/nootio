@@ -1,0 +1,146 @@
+<template>
+
+	<div :class="strClass"
+		:style="strStyle"
+		>
+			<div class="card_config"
+				ref="dropdown"
+				@mousedown.stop>
+				<div class="toggle_buton" @click="toggleDrowpdown('main')"><i class="fa-solid fa-gear"></i></div>
+				<div class="options_dropdown" v-show="isDropdownMainOpen">
+					<div class="options_block">
+						<div class="options_title">Change Color</div>
+						<div class="options">
+							<div class="colorPick"
+								v-for="(color, index) in noteColors" :key="index"
+								:style="'background-color:' + color + ';'"
+								@click="updateColor(color)"></div>
+						</div>
+					</div>
+				</div>
+			</div>
+		<div class="note-text"
+			@mousedown.stop
+			@keydown="onKeypress"
+			@paste="onPaste"
+			@input="updateContent()"
+			ref="element"
+			contenteditable>
+		</div>
+	</div>
+
+</template>
+
+<script setup>
+	import { defineProps, ref, useTemplateRef, computed, inject, onMounted } from 'vue';
+
+	/* ==========
+	*	 SETUP
+	*  ========== */
+
+	const { card } = defineProps({
+		card: {
+			type: Object,
+			required: true
+		}
+	});
+
+	onMounted(() => {
+		element.value.innerHTML = card.content;
+	});
+
+	const strClass = computed(() => {
+
+		var strClass = card.class.join(' ') + ' ' + card.type + '-wrapper';
+		strClass += (card.color != 'none') ? ' has-border ' : '';
+		strClass += (isDropdownMainOpen.value) ? 'isConfigOpen' : '';
+
+		// Ignored classes
+		strClass = strClass.replace(/invisible|moving|shouldDelete/g, "");
+
+		return strClass;
+
+	});
+
+	const strStyle = computed(() => {
+
+		var strStyle = (card.color != 'none') ? 'border-color: ' + card.color + ';' : '';
+		return strStyle;
+
+	});
+
+	const noteColors = BC.list;
+
+	/* ====================
+	*	   DROPDOWNS
+	*  ==================== */
+	const isDropdownMainOpen = ref(false);
+	const dropdownElement = useTemplateRef('dropdown')
+	function toggleDrowpdown(dropdown) {
+
+		if (dropdown == 'main') {
+			isDropdownMainOpen.value = !isDropdownMainOpen.value;
+		}
+
+		// Attach listener to close dropdown on clickoutside
+		if (isDropdownMainOpen.value === true) {
+			document.addEventListener('click', handleClickOutside);
+		}
+
+	}
+
+	// Handles click outside the droṕdowns
+	function handleClickOutside(e) {
+		if (dropdownElement.value && !dropdownElement.value.contains(e.target)) {
+			isDropdownMainOpen.value = false;
+			document.removeEventListener('click', handleClickOutside);
+		}
+	}
+
+	function updateColor(color) {
+		// Save change info to parent to save (cardID, property, newValue)
+		updateCard(card.id, 'color', color);
+		isDropdownMainOpen.value = false;
+	}
+
+	/* ====================
+	*	 WRITING FUNCTIONS
+	*  ==================== */
+	function onKeypress(e) {
+		console.log(e.key);
+		if (e.key === 'Enter') {
+			e.preventDefault(); // prevents addition of original div/p
+			document.execCommand('insertLineBreak'); // inserts a <br> instead
+		}
+	}
+
+	function onPaste(e) {
+		console.log('Ctrl + V detected!');
+		// e.clipboardData contains plain text, use text/html if html is wanted
+		var pastedText = e.clipboardData.getData('text/plain');
+
+		// Replace &nbsp; for space
+  		pastedText = pastedText.replace(/\u00a0/g, ' ');
+
+		e.preventDefault(); // prevents auto paste
+		document.execCommand('insertText', false, pastedText);
+		console.log('pasted:', pastedText);
+	}
+
+	/* ====================
+	*	   SAVE CONTENT
+	*  ==================== */
+	const updateCard = inject('updateCard');
+	const element = useTemplateRef('element')
+	function updateContent(){
+
+		// Prevents default behaviour of empty = <br>;
+		if (element.value.innerHTML === '<br>') {
+			element.value.innerHTML = '';
+		}
+
+		// Save change info to parent to save (cardID, property, newValue)
+		updateCard(card.id, 'content', element.value.innerHTML)
+	}
+
+</script>

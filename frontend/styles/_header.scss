@@ -1,0 +1,79 @@
+header{
+    background-color: white;
+
+	.wrapper{
+		width: 1080px;
+		margin: 0 auto;
+		display: flex;
+	}
+
+	.nav-header{
+		display: flex;
+		padding: 25px 0px;
+		font-family: 'Raleway', sans-serif;;
+
+		.logo{
+		    font-size: 40px;
+		    font-weight: bold;
+		    i{
+				margin-right: 15px;
+				color: teal;
+			}
+		}
+
+		.user-area{
+			margin-left: auto;
+			font-weight: bold;
+    		font-size: 20px;
+		}
+	}
+
+	.nav-breadcrumbs{
+    	padding: 12px 0;
+	    font-family: Open Sans;
+	    font-size: 18px;
+	    background-color: #f3f3f3;
+
+		.breadcrumb{
+			margin-right: 20px;
+			text-decoration: none;
+			font-family: 'Raleway';
+			color: black;
+
+			&:nth-child(n+2){
+				&:before{
+					font-weight: bold;
+					content: '/';
+					padding-right: 20px;
+					color: #adadad;
+				}
+			}
+
+			a{
+				color: #444;
+				transition: color 150ms ease-in;
+
+				&:hover{
+					color: teal;
+				}
+			}
+
+			&:not(.current){
+			    cursor: pointer;;
+			}
+
+			&.current{
+			    font-weight: bold;
+			    color: teal;
+			    text-align: center;
+			}
+		}
+
+		.current-board-title{
+			font-family: 'Raleway';
+		    font-weight: bold;
+		    color: teal;
+		    text-align: center;
+		}
+	}
+}

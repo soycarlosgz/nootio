@@ -1,0 +1,15 @@
+{
+  "devDependencies": {
+    "@vitejs/plugin-vue": "^5.2.4",
+    "fs": "^0.0.1-security",
+    "path": "^0.12.7",
+    "sass": "^1.89.2",
+    "vite": "^6.3.5",
+    "vue": "^3.5.17"
+  },
+  "scripts": {
+    "dev": "vite",
+    "build": "vite build",
+    "watch": "vite build --watch"
+  }
+}
