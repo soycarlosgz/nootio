@@ -1,0 +1,163 @@
+.card.moving{
+	.note-wrapper{
+		cursor: grabbing;
+	}
+}
+
+.checklist-wrapper{
+	padding: 15px;
+	background-color: white;
+	width: 330px;
+	cursor: grab;
+
+	*{
+		cursor: auto;
+	}
+
+	&.has-border{
+		border-top: 5px solid #e1e1e1;
+	}
+
+	.check-text{
+		display: flex;
+		flex-direction: column;
+		gap: 10px;
+
+		.check-item{
+			display: flex;
+			gap: 10px;
+			position: relative;
+
+			&.checked{
+				.status, .text{
+					color: #323232;
+					opacity: 0.4;
+				}
+			}
+		
+			.status{
+				padding-top: 3px;
+				color: teal;
+
+				i {
+					font-size: 20px;
+					cursor: pointer;
+				}
+			}
+
+			.text{
+				font-family: 'Open Sans';
+				font-size: 16px;
+				line-height: 25px;
+				color: #323232;
+				outline: none;
+				border: none;
+				background-color: transparent;
+				flex: 1;
+
+				&:empty{
+					&::before{
+						content: "Mi item ...";
+						color: #bfbfbf;
+						font-style: oblique;
+						cursor: text;
+					}
+				}
+
+			}
+
+
+			&:hover{
+				.remove{
+					display: flex;
+				}
+			}
+			.remove{
+				display: none;
+
+				border-radius: 50%;
+				color: white;
+				background-color: #ff6464;
+				height: 24px;
+				width: 24px;
+				align-items: anchor-center;
+				justify-content: center;
+				position: absolute;
+				right: 0;
+
+				cursor: pointer;
+				i { cursor: pointer; }
+			}
+
+		}
+
+	}
+
+
+	&:hover, &.isConfigOpen{
+		.card_config{
+			display: block;
+		}
+	}
+
+	.card_config{
+		display: none;
+		position: absolute;
+		top: 9px;
+		right: 5px;
+
+		.toggle_buton{
+			color: #a1a1a1;
+			i { cursor: pointer; }
+		}
+
+		.options_dropdown{
+			position: absolute;
+			top: 22px;
+			width: 230px;
+			padding: 10px;
+		    padding-bottom: 20px;
+			background-color: white;
+			box-shadow: 0px 2px 10px -2px #00000042;
+			font-family: 'Open Sans';
+			font-size: 14px;
+			z-index:2147483646;
+
+			.options_block{
+				padding-top: 10px;
+
+				.options_title{
+					border-bottom: 1px solid #cfcfcf;
+					padding-bottom: 8px;
+				}
+				.options{
+					padding-top: 10px;
+					display: flex;
+					gap: 5px;
+					flex-wrap: wrap;
+
+					.option{
+						padding: 5px;
+						cursor: pointer;
+						width: 100%;
+						border-radius: 3px;
+
+						i{
+							color: teal;
+						}
+
+						&:hover{
+							background-color: teal;
+							color: white;
+
+							i{
+								color: white;
+							}
+						}
+					}
+				}
+			}
+		}
+	}
+
+}

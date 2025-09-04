@@ -11,7 +11,6 @@ class NotesModel extends Model
     protected $returnType  = 'object';
 
     protected $allowedFields = [
-    	'color',
     	'icon_ID',
         'type',
         'content',

@@ -46,28 +46,9 @@
 			icon: 'fa-regular fa-note-sticky',
 		},
 		{
-			ID: 'header',
-			title: 'Header',
-			icon: 'fa-solid fa-heading',
-			codetype: 9999
-		},
-		{
-			ID: 'link',
-			title: 'Link',
-			icon: 'fa-solid fa-link',
-			codetype: 99999
-		},
-		{
-			ID: 'image',
-			title: 'Image',
-			icon: 'fa-solid fa-image',
-			codetype: 99999
-		},
-		{
-			ID: 'checklist',
+			ID: 2,
 			title: 'Checklist',
 			icon: 'fa-solid fa-list-ul',
-			codetype: 9999
 		},
 	];
 

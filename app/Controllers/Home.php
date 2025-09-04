@@ -9,6 +9,7 @@ use App\Models\UsersModel;
 use App\Models\CardsModel;
 use App\Models\BoardsModel;
 use App\Models\NotesModel;
+use App\Models\ChecklistModel;
 
 use App\Models\IconsModel;
 
@@ -20,6 +21,7 @@ class Home extends BaseController
     protected CardsModel $cardsModel;
     protected BoardsModel $boardsModel;
     protected NotesModel $notesModel;
+    protected ChecklistModel $checklistModel;
     
     protected IconsModel $iconsModel;
 
@@ -34,6 +36,7 @@ class Home extends BaseController
         $this->cardsModel = new CardsModel();
         $this->boardsModel = new BoardsModel();
         $this->notesModel = new NotesModel();
+        $this->checklistModel = new ChecklistModel();
 
         $this->iconsModel = new IconsModel();
     }

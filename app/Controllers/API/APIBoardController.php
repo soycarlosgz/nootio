@@ -9,6 +9,7 @@ use App\Models\UsersModel;
 use App\Models\CardsModel;
 use App\Models\BoardsModel;
 use App\Models\NotesModel;
+use App\Models\ChecklistModel;
 
 use App\Models\IconsModel;
 
@@ -20,6 +21,7 @@ class APIBoardController extends BaseController
     protected CardsModel $cardsModel;
     protected BoardsModel $boardsModel;
     protected NotesModel $notesModel;
+    protected ChecklistModel $checklistModel;
 
     protected IconsModel $iconsModel;
 
@@ -33,6 +35,7 @@ class APIBoardController extends BaseController
         $this->cardsModel = new CardsModel();
         $this->boardsModel = new BoardsModel();
         $this->notesModel = new NotesModel();
+        $this->checklistModel = new ChecklistModel();
 
         $this->iconsModel = new IconsModel();
     }
@@ -95,8 +98,9 @@ class APIBoardController extends BaseController
 
         // Target model
         $cModels = [
-            $this->boardsModel, // type = 0
-            $this->notesModel, // type = 1
+            $this->boardsModel,     // type = 0
+            $this->notesModel,      // type = 1
+            $this->checklistModel,  // type = 2
         ];
 
         if($canDelete){
@@ -150,6 +154,7 @@ class APIBoardController extends BaseController
             $numID = $this->boardsModel->createCard($data);
             $response = ['ID' => $numID, 'guid' => $data['guid'] ];
 
+        // NOTES
         }elseif($arrData['type'] == 1){
 
             $data['color'] = $arrData['color'];
@@ -157,6 +162,10 @@ class APIBoardController extends BaseController
             $numID = $this->notesModel->createCard($data);
             $response = ['ID' => $numID ];
 
+        // CHECKLIST
+        }elseif($arrData['type'] == 2){
+            $numID = $this->checklistModel->createCard($data);
+            $response = ['ID' => $numID ];
         }
 
         $json = $this->generateResponse($response);
@@ -194,11 +203,18 @@ class APIBoardController extends BaseController
 
             $numID = $this->boardsModel->updateCardData($data);
 
+        // NOTES 
         }elseif($arrData['type'] == 1){
             
             $data['color'] = $arrData['color'];
 
             $this->notesModel->updateCardData($data);
+        }
+
+        // CHECKLIST
+        elseif($arrData['type'] == 2){
+
+            $this->checklistModel->updateCardData($data);
         }
 
 		$json = $this->generateResponse('Done!');

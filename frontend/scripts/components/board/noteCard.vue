@@ -107,7 +107,6 @@
 	*	 WRITING FUNCTIONS
 	*  ==================== */
 	function onKeypress(e) {
-		console.log(e.key);
 		if (e.key === 'Enter') {
 			e.preventDefault(); // prevents addition of original div/p
 			document.execCommand('insertLineBreak'); // inserts a <br> instead
@@ -131,8 +130,9 @@
 	*	   SAVE CONTENT
 	*  ==================== */
 	const updateCard = inject('updateCard');
-	const element = useTemplateRef('element')
-	function updateContent(){
+	const element = useTemplateRef('element');
+	const updateContent = debounce(() => doUpdateContent(), 300);
+	function doUpdateContent(){
 
 		// Prevents default behaviour of empty = <br>;
 		if (element.value.innerHTML === '<br>') {
@@ -142,5 +142,17 @@
 		// Save change info to parent to save (cardID, property, newValue)
 		updateCard(card.ID, 'content', element.value.innerHTML)
 	}
+
+	/* =======================
+	*	  HELPER FUNCTIONS
+	*  ======================= */
+	function debounce(func, timeout){
+		let timer;
+		return (...args) => {
+			clearTimeout(timer);
+			timer = setTimeout(() => { func.apply(this, args); }, timeout);
+		};
+	}
+
 
 </script>

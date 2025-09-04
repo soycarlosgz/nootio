@@ -8,6 +8,7 @@
     <link href="<?= base_url('fontawesome/css/fontawesome.css') ?>" rel="stylesheet" />
     <link href="<?= base_url('fontawesome/css/brands.css') ?>" rel="stylesheet" />
     <link href="<?= base_url('fontawesome/css/solid.css') ?>" rel="stylesheet" />
+    <link href="<?= base_url('fontawesome/css/regular.css') ?>" rel="stylesheet" />
     <!-- / Font Awesome -->
 
     <!-- Google Fonts -->
