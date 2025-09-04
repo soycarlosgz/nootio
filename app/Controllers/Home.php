@@ -5,24 +5,13 @@ namespace App\Controllers;
 use App\Controllers\BaseController;
 
 use App\Models\UsersModel;
-
-use App\Models\CardsModel;
-use App\Models\BoardsModel;
-use App\Models\NotesModel;
-use App\Models\ChecklistModel;
-
 use App\Models\IconsModel;
+use App\Libraries\CardLibrary;
 
 class Home extends BaseController
 {
 
     protected UsersModel $usersModel;
-
-    protected CardsModel $cardsModel;
-    protected BoardsModel $boardsModel;
-    protected NotesModel $notesModel;
-    protected ChecklistModel $checklistModel;
-    
     protected IconsModel $iconsModel;
 
     protected int $currentUser;
@@ -33,11 +22,6 @@ class Home extends BaseController
     	$this->usersModel = new UsersModel();
     	$this->currentUser = 1;
 
-        $this->cardsModel = new CardsModel();
-        $this->boardsModel = new BoardsModel();
-        $this->notesModel = new NotesModel();
-        $this->checklistModel = new ChecklistModel();
-
         $this->iconsModel = new IconsModel();
     }
 
@@ -47,7 +31,8 @@ class Home extends BaseController
         $user = $this->usersModel->getUsers($this->currentUser);
 
         // Board
-        $arrRawBoardData = $this->boardsModel->getBaseBoardsByUserID($user->ID);
+        $boardsModel = CardLibrary::getCardModelByKey('board');
+        $arrRawBoardData = $boardsModel->getBaseBoardsByUserID($user->ID);
 		$arrBoardData = [];
 		foreach($arrRawBoardData as $oBoard){
 			$oNewBoard = new \stdClass();
@@ -101,7 +86,8 @@ class Home extends BaseController
         // Get user
         $user = $this->usersModel->getUsers($this->currentUser);
 
-        $arrCurrentBoard = $this->boardsModel->getBoardByGUID($strBoard);
+        $boardsModel = CardLibrary::getCardModelByKey('board');
+        $arrCurrentBoard = $boardsModel->getBoardByGUID($strBoard);
 
         // If not found redirect to Dashboard
 		if ($arrCurrentBoard == null) {
@@ -119,7 +105,7 @@ class Home extends BaseController
 		$noteColors = $this->getColorsList();
 
 		// Get Cards
-		$arrCards = $this->cardsModel->getCardsOfParent($arrCurrentBoard->ID);
+		$arrCards = $this->getBoardChildren($arrCurrentBoard->ID);
 		$arrCards = $this->processCardList($arrCards);
 
         //Data
@@ -210,19 +196,12 @@ class Home extends BaseController
 		return $noteColors;
 	}
 
-	private function typeNameConverter($type, $covertTo = 'name'){
+	private function getBoardChildren( $ID ){
 
-		$arrTypes = [
-			'board',
-			'note,'
-		];
+		$boardModel = CardLibrary::getCardModelByKey('board');
+		$arrChildrenBoards = $boardModel->getBoardChildrenCards( $ID );
 
-		if($covertTo === 'name'){
-			return $arrTypes[$type];
-		}else{
-			return array_search($type, $arrTypes); 
-		}
-
+		return $arrChildrenBoards;
 	}
 
 }

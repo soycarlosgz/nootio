@@ -5,37 +5,22 @@ namespace App\Controllers\API;
 use App\Controllers\BaseController;
 
 use App\Models\UsersModel;
-
-use App\Models\CardsModel;
-use App\Models\BoardsModel;
-use App\Models\NotesModel;
-use App\Models\ChecklistModel;
-
 use App\Models\IconsModel;
+use App\Libraries\CardLibrary;
 
 class APIBoardController extends BaseController
 {
 
     protected UsersModel $usersModel;
-
-    protected CardsModel $cardsModel;
-    protected BoardsModel $boardsModel;
-    protected NotesModel $notesModel;
-    protected ChecklistModel $checklistModel;
-
     protected IconsModel $iconsModel;
 
     protected int $currentUser;
 
     public function __construct()
     {
+
         $this->usersModel = new UsersModel();
         $this->currentUser = 1;
-
-        $this->cardsModel = new CardsModel();
-        $this->boardsModel = new BoardsModel();
-        $this->notesModel = new NotesModel();
-        $this->checklistModel = new ChecklistModel();
 
         $this->iconsModel = new IconsModel();
     }
@@ -87,32 +72,7 @@ class APIBoardController extends BaseController
         return $this->response->setJSON($json);
 	}
 
-    public function deleteCard(){
-
-		$arrData = $this->request->getJSON(true);
-
-        $arrCardData = $this->cardsModel->getCardInfoByID($arrData['ID']);
-
-        // NEEDS SECURITY
-        $canDelete = true;
-
-        // Target model
-        $cModels = [
-            $this->boardsModel,     // type = 0
-            $this->notesModel,      // type = 1
-            $this->checklistModel,  // type = 2
-        ];
-
-        if($canDelete){
-            $cModels[$arrCardData->type]->deleteCard($arrCardData->ID);
-            $json = $this->generateResponse('Yep, si puedes compa');
-        }else{
-            $json = $this->generateResponse('Unallowed, Not owner of Board');
-        }
-
-        return $this->response->setJSON($json);
-
-    }
+    
 
     public function getIconsList(){
 
@@ -124,9 +84,8 @@ class APIBoardController extends BaseController
     }
 
     /*
-    	CARDS
+    	CARD CRUD
     */
-
 	public function createCard()
 	{
 		$arrData = $this->request->getJSON(true);
@@ -144,29 +103,27 @@ class APIBoardController extends BaseController
             'parent_ID' => $arrData['parent_ID'],
         ];
 
-        // BOARDS
-        if($arrData['type'] == 0){
-
-            $data['guid'] = $this->generateGUID($arrData['content']);
-            $data['icon_ID'] = $arrData['icon_ID'];
+        // Special property for: Board, Note
+        if(isset($arrData['color']) && !empty($arrData['color'])){
             $data['color'] = $arrData['color'];
-
-            $numID = $this->boardsModel->createCard($data);
-            $response = ['ID' => $numID, 'guid' => $data['guid'] ];
-
-        // NOTES
-        }elseif($arrData['type'] == 1){
-
-            $data['color'] = $arrData['color'];
-
-            $numID = $this->notesModel->createCard($data);
-            $response = ['ID' => $numID ];
-
-        // CHECKLIST
-        }elseif($arrData['type'] == 2){
-            $numID = $this->checklistModel->createCard($data);
-            $response = ['ID' => $numID ];
         }
+
+        // Special property for: Board
+        if(isset($arrData['icon_ID']) && !empty($arrData['icon_ID'])){
+            $data['icon_ID'] = $arrData['icon_ID'];
+        }
+
+        // Special property for: Board
+        if($arrData['type'] == 0){
+            $data['guid'] = $this->generateGUID($arrData['content']);
+        }
+
+        // Get model
+        $model = CardLibrary::getCardModelByID($arrData['type']);
+
+        // Save
+        $data['ID'] = $model->createCard($data);
+        $response = $data;
 
         $json = $this->generateResponse($response);
         return $this->response->setJSON($json);
@@ -193,39 +150,55 @@ class APIBoardController extends BaseController
 			'content' => $arrData['content'],
 			'position_top' => $arrData['position_top'],
 			'position_left' => $arrData['position_left'],
-		];        
+		];
 
-        // BOARDS
-        if($arrData['type'] == 0){
+        // Special property for: Board, Note
+        if(isset($arrData['color']) && !empty($arrData['color'])){
+            $data['color'] = $arrData['color'];
+        }
 
+        // Special property for: Board
+        if(isset($arrData['icon_ID']) && !empty($arrData['icon_ID'])){
             $data['icon_ID'] = $arrData['icon_ID'];
-            $data['color'] = $arrData['color'];
-
-            $numID = $this->boardsModel->updateCardData($data);
-
-        // NOTES 
-        }elseif($arrData['type'] == 1){
-            
-            $data['color'] = $arrData['color'];
-
-            $this->notesModel->updateCardData($data);
         }
 
-        // CHECKLIST
-        elseif($arrData['type'] == 2){
-
-            $this->checklistModel->updateCardData($data);
-        }
+        // Get model
+        $model = CardLibrary::getCardModelByID($arrData['type']);
+        $model->updateCardData($data);
 
 		$json = $this->generateResponse('Done!');
-
-		return $this->response->setJSON($json);
+        return $this->response->setJSON($json);
 
 	}
 
+    public function deleteCard(){
+
+        $arrData = $this->request->getJSON(true);
+
+        $cardsModel = CardLibrary::getBaseCardModel();
+        $arrCardData = $cardsModel->getCardInfoByID($arrData['ID']);
+
+        // NEEDS SECURITY
+        $canDelete = true;
+
+        if($canDelete){
+
+            $model = CardLibrary::getCardModelByID($arrCardData->type);
+            $model->deleteCard($arrCardData->ID);
+
+            $json = $this->generateResponse('Yep, si puedes compa');
+
+        }else{
+            $json = $this->generateResponse('Unallowed, Not owner of Board');
+        }
+
+        return $this->response->setJSON($json);
+
+    }
+
     /*
     	HELPERS
-     */
+    */
     private function generateResponse($data){
 
         $json =
