@@ -12,24 +12,131 @@
 		gap: 10px;
 		padding: 10px;
 		border-radius: 15px;
+		width: 56px;
 
-		.item{
-			color: #bbb;
-			font-size: 20px;
-			height: 36px;
-    		width: 36px;
-			padding: 8px;
-			border-radius: 5px;
-			transition: background-color .10s cubic-bezier(0.52, 0.02, 0.19, 1.02),
-		 				color .10s cubic-bezier(0.52, 0.02, 0.19, 1.02);
-			cursor: grab;
+		.tools-controls{
 			display: flex;
-			justify-content: center;
-			align-items: center;
+			flex-direction: row;
+			justify-content: space-between;
+    		width: 100%;
 
-			&:hover{
-				background-color: teal;
-				color: white;
+			.prevTool, .nextTool, .toolslistBtn > i {
+				color: #d3d3d3;
+				cursor: pointer;
+
+				&:hover{
+					color: teal;
+				}
+			}
+
+			.toolslistBtn{
+				position: relative;
+
+				> i{
+					font-size: 12px;
+				}
+
+				.toolsDrowpdown{
+					position: absolute;
+					top: -12px;
+    				left: 45px;
+					background-color: white;
+					padding: 15px;
+					box-shadow: 0px 2px 5px 0px #959292;
+					font-family: 'Open Sans';
+					border-radius: 5px;
+
+					width: 350px;
+    				min-height: 200px;
+
+					h2{
+						border-bottom: 1px solid #ddd;
+						padding-bottom: 10px;
+						margin-bottom: 12px;
+						font-size: 16px;
+						color: #333;
+						font-family: 'Open Sans';
+						font-weight: bold;
+					}
+
+					.catsList{
+						display: flex;
+						gap: 25px;
+
+						> span{
+							cursor: pointer;
+							color: #333;
+							text-transform: capitalize;
+							padding: 10px;
+							border-radius: 5px;
+							transition: background-color .10s cubic-bezier(0.52, 0.02, 0.19, 1.02),
+				 						color .10s cubic-bezier(0.52, 0.02, 0.19, 1.02);
+
+							&:hover{
+								color: white;
+								background-color: teal;
+							}
+						}
+
+					}
+
+					&:before{
+						content: " ";
+						background-color: white;
+						position: absolute;
+						width: 20px;
+						height: 20px;
+						left: -11px;
+						top: 46px;
+						rotate: 45deg;
+						border-left: 1px solid #bfbfbf;
+						border-bottom: 1px solid #bfbfbf;
+					}
+				}
+			}
+			
+		}
+
+		.toolbox-display{
+			display: flex;
+			overflow: hidden;
+
+			.tool-category{
+				display: flex;
+				flex-direction: column;
+
+				h2{
+					font-size: 14px;
+					text-align: center;
+					color: teal;
+					border-top: 1px solid #dddddd;
+					border-bottom: 1px solid #dddddd;
+					padding: 10px 0px;
+					text-transform: capitalize;
+					margin-bottom: 7px;
+					font-weight: bold;
+					font-family: 'Open Sans';
+				}
+
+				.item{
+					color: #bbb;
+					font-size: 20px;
+					height: 36px;
+					width: 36px;
+					padding: 8px;
+					border-radius: 5px;
+					transition: background-color .10s cubic-bezier(0.52, 0.02, 0.19, 1.02),
+				 				color .10s cubic-bezier(0.52, 0.02, 0.19, 1.02);
+					cursor: grab;
+					display: flex;
+					justify-content: center;
+					align-items: center;
+
+					&:hover{
+						background-color: teal;
+						color: white;
+					}
+				}
 			}
 		}
 	}

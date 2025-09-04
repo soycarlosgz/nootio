@@ -13,6 +13,7 @@
 		const BI = <?= json_encode($currentBoardData) ?>;
 		const BD = <?= json_encode($boards) ?>;
 		const CL = <?= json_encode($cardList) ?>;
+		const TB = <?= json_encode($toolbox) ?>;
 	</script>
 
 <?= $this->endSection() ?>

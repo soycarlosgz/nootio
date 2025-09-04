@@ -3,19 +3,50 @@
 	<HeaderNav></HeaderNav>
 
 	<div id="notebook">
+
 		<div id="toolbox">
 			<div class="tools-area">
-				<span v-for="tool in toolBox"
-					class="item"
-				 	:alt="tool.title"
-					@mousedown="(e) => createCard(e, tool.ID)">
-						<i :class="tool.icon"></i>
-				</span>
+
+				<div class="tools-controls">
+					<div class="prevTool" @click="previousCategory()">
+						<i class="fa-solid fa-caret-left"></i>
+					</div>
+					<div class="toolslistBtn"
+						@click="toogleToolboxDropdown()"
+						ref="dropdown"
+						>
+						<i class="fa-solid fa-bars"></i>
+						<div class="toolsDrowpdown" v-if="isToolDropdownShowing">
+							<h2>Select Toolbox Category</h2>
+							<div class="catsList">
+								<span v-for="(toolCat, index) in toolBox" @click="changeToolboxCategory(index)">
+									{{ index }}
+								</span>
+							</div>
+						</div>
+					</div>
+					<div class="nextTool" @click="nextCategory()">
+						<i class="fa-solid fa-caret-right"></i>
+					</div>
+				</div>
+
+				<div class=toolbox-display>
+					<div class="tool-category" v-for="(toolCat, index) in toolBox">
+						<h2 class="toolCatTitle">{{ index }}</h2>
+						<span v-for="tool in toolCat"
+							class="item"
+						 	:alt="tool.name"
+							@mousedown="(e) => createCard(e, tool.ID)">
+								<i :class="tool.icon"></i>
+						</span>
+					</div>
+				</div>
 			</div>
 			<div class="trash trashcan" :class="{ 'deleting' : isDeleting }">
 				<i class="fa-solid fa-trash-can"></i>
 			</div>
 		</div>
+
 		<div class="writable-area">
 
 			<Card v-for="card in cards"
@@ -30,7 +61,7 @@
 </template>
 
 <script setup>
-	import { ref, provide } from 'vue';
+	import { ref, provide, useTemplateRef } from 'vue';
 
 	import HeaderNav from './header.vue';
 	import NoteIcon from './components/noteicon.vue';
@@ -39,26 +70,71 @@
 
 	const baseUrl = import.meta.env.VITE_API_URL;
 
-	const toolBox = [
-		{
-			ID: '1',
-			title: 'Note',
-			icon: 'fa-regular fa-note-sticky',
-		},
-		{
-			ID: 2,
-			title: 'Checklist',
-			icon: 'fa-solid fa-list-ul',
-		},
-	];
+	
+	/*
+	* ==============================
+	*  		TOOLBOX
+	* ==============================
+	*/
 
-	const cards = ref(CL);
+	const toolBox = TB;
+	const categories = Object.keys(toolBox)
+	const isToolDropdownShowing = ref(false);
+	const currentToolIndex = ref(0)
+	const dropdownElement = useTemplateRef('dropdown');
+
+	function toogleToolboxDropdown(){
+		isToolDropdownShowing.value = !isToolDropdownShowing.value;
+		toolboxScroll();
+
+		// Attach listener to close dropdown on clickoutside
+		if (isToolDropdownShowing.value === true) {
+			document.addEventListener('click', handleClickOutside);
+		}
+
+	}
+
+	// Handles click outside the dropdowns
+	function handleClickOutside(e) {
+		if (dropdownElement.value && !dropdownElement.value.contains(e.target)) {
+			isToolDropdownShowing.value = false;
+			document.removeEventListener('click', handleClickOutside);
+		}
+	}
+
+
+	function changeToolboxCategory(category){
+		currentToolIndex.value = categories.indexOf(category);
+		toolboxScroll();
+	}
+
+	function previousCategory(){
+		currentToolIndex.value = (currentToolIndex.value - 1 + categories.length) % categories.length;
+		toolboxScroll();
+
+	}
+
+	function nextCategory(){
+		currentToolIndex.value = (currentToolIndex.value + 1) % categories.length;
+		toolboxScroll();
+	}
+
+	function toolboxScroll(){
+
+		let offset = currentToolIndex.value * 36;
+		document.querySelector('.toolbox-display').scrollTo({
+			left: offset, behavior: 'smooth'
+		})
+	}
+
 
 	/*
 	* ==============================
 	*  		CARD CREATION
 	* ==============================
 	*/
+
+	const cards = ref(CL);
 
 	function createCard(e, type) {
 		var newCard = {
@@ -158,9 +234,13 @@
 			currentMovingCard.value.class = currentMovingCard.value.class.filter(c => c != 'shouldDelete');
 		}
 
-		// Mouse position on doc - the clicked position inside the card - the header height
-		var newTop = e.clientY - dragStartInfo.value.insideTop - dragStartInfo.value.headerHeight,
-			newLeft = e.clientX - dragStartInfo.value.insideLeft,
+		// Mouse position within document
+		var mouseY = e.pageY;
+    	var mouseX = e.pageX;
+
+		// Mouse position - the clicked position inside the card - the header height
+		var newTop  = mouseY - dragStartInfo.value.insideTop - dragStartInfo.value.headerHeight,
+			newLeft = mouseX - dragStartInfo.value.insideLeft,
 			areaMargins = { top: 10, left : 20 };
 
 		// Limit positionable Area
@@ -175,7 +255,7 @@
 
 		// Set values
 		currentMovingCard.value.position_top  = newTop;
-	  	currentMovingCard.value.position_left  = newLeft;
+	  	currentMovingCard.value.position_left = newLeft;
 
 	}
 

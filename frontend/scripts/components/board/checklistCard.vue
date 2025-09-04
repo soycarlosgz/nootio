@@ -36,6 +36,7 @@
 						@change="updateContent()"
 						@paste="onPaste"
 						@keydown="onKeypress($event, index)"
+						@keyup="onKeyUp($event, index)"
 						contenteditable
 					>
 						{{ item.value }}
@@ -106,7 +107,7 @@
 
 	}
 
-	// Handles click outside the droṕdowns
+	// Handles click outside the dropdowns
 	function handleClickOutside(e) {
 		if (dropdownElement.value && !dropdownElement.value.contains(e.target)) {
 			isDropdownMainOpen.value = false;
@@ -172,12 +173,17 @@
 
 		}
 
+	}
+
+
+	function onKeyUp(e, index){
+
 		// Updates array with written div value 
 		checklist.value[index].value = e.target.innerText;
 
 		updateContent();
-
 	}
+
 
 	function onPaste(e) {
 		console.log('Ctrl + V detected!');

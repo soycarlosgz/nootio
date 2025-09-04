@@ -89,7 +89,7 @@
 
 	}
 
-	// Handles click outside the droṕdowns
+	// Handles click outside the dropdowns
 	function handleClickOutside(e) {
 		if (dropdownElement.value && !dropdownElement.value.contains(e.target)) {
 			isDropdownMainOpen.value = false;
