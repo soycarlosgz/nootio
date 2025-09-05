@@ -22,7 +22,6 @@ class ChecklistModel extends Model
     public function createCard($rawData){
 
         $data = [
-            'content'   => '',
             'type'   => 2,
             'parent_ID' => $rawData['parent_ID'],
         ];

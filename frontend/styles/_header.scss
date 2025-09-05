@@ -1,15 +1,15 @@
 header{
     background-color: white;
+    width: 2000px;
 
 	.wrapper{
-		width: 1080px;
-		margin: 0 auto;
+		width: 96vw;
 		display: flex;
 	}
 
 	.nav-header{
 		display: flex;
-		padding: 25px 0px;
+		padding: 25px 10px;
 		font-family: 'Raleway', sans-serif;;
 
 		.logo{
@@ -29,7 +29,7 @@ header{
 	}
 
 	.nav-breadcrumbs{
-    	padding: 12px 0;
+    	padding: 12px 10px;
 	    font-family: Open Sans;
 	    font-size: 18px;
 	    background-color: #f3f3f3;

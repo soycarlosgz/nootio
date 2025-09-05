@@ -99,9 +99,10 @@ class APIBoardController extends BaseController
         $data = [
             'owner_ID' => $this->currentUser,
             'type' => $arrData['type'],
-            'content' => $arrData['content'],
             'parent_ID' => $arrData['parent_ID'],
         ];
+
+        $data['content'] = (isset($arrData['content'])) ? $arrData['content'] : '';
 
         // Special property for: Board, Note
         if(isset($arrData['color']) && !empty($arrData['color'])){

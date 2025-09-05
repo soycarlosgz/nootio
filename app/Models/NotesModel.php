@@ -22,7 +22,6 @@ class NotesModel extends Model
     public function createCard($rawData){
 
         $data = [
-            'content'   => $rawData['content'],
             'type'   => 1,
             'parent_ID' => $rawData['parent_ID'],
         ];
@@ -31,6 +30,7 @@ class NotesModel extends Model
 
         $this->db->table('card_note')
             ->insert([
+                'content'   => $rawData['content'],
                 'card_ID' => $entityID,
                 'color'   => $rawData['color']
             ]);
@@ -46,7 +46,6 @@ class NotesModel extends Model
         // Base item
         $this->where('ID', $ID)
         	->set([
-				'content' => $rawData['content'],
 				'position_top' => $rawData['position_top'],
 				'position_left' => $rawData['position_left'],
              ])
@@ -56,6 +55,7 @@ class NotesModel extends Model
         $this->db->table('card_note')
         	->where('card_ID', $ID)
             ->set([
+                'content' => $rawData['content'],
                 'color'   => $rawData['color']
             ])
             ->update();

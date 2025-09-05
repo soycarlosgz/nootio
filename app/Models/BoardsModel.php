@@ -77,8 +77,10 @@ class BoardsModel extends Model
         $arrCards = $this->select(
             $this->table . '.ID,
             CASE
+                WHEN type = 0 THEN cb.content
+                WHEN type = 1 THEN cn.content
                 WHEN type = 2 THEN cc.checklist
-                ELSE content
+                ELSE NULL
             END as content,
             type,
             parent_id,
@@ -139,8 +141,6 @@ class BoardsModel extends Model
         // Base item
         $this->where('ID', $ID)
         	->set([
-	         	'ID' => $rawData['ID'],
-				'content' => $rawData['content'],
 				'position_top' => $rawData['position_top'],
 				'position_left' => $rawData['position_left'],
              ])
@@ -150,6 +150,7 @@ class BoardsModel extends Model
         $this->db->table('card_board')
         	->where('card_ID', $ID)
             ->set([
+                'content' => $rawData['content'],
                 'color'   => $rawData['color'],
                 'icon_ID' => $rawData['icon_ID']
             ])
