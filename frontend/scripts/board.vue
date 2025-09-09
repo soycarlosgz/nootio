@@ -362,7 +362,7 @@
 		    .replace(/<br\s*\/?>/gi, '\n')
 		    .replace(/\u00a0/g, ' ');
 
-		console.log(clean);
+		console.log('Cleaned ' + property + ' to: ' + newValue);
 
 		cards.value.forEach(card => {
 			if(card.ID == cardID) {

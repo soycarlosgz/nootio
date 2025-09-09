@@ -12,26 +12,31 @@ class CardLibrary {
 
 	private static array $cardList = [
 		0 => [
-			'key'	=> 'board',
+			'ID'	 => 0,
+			'key'	 => 'board',
 			'name'   => 'Board',
 			'icon'   => 'fa-solid fa-book',
 			'model'  => BoardsModel::class,
-			'group'  => 'WIP',
 		],
 		1 => [
+			'ID'	=> 1,
 			'key'   => 'note',
 			'name'  => 'Note',
 			'icon'  => 'fa-regular fa-note-sticky',
 			'model' => NotesModel::class,
-			'group' => 'basic',
 		],
 		2 => [
+			'ID'	 => 2,
 			'key'   => 'checklist',
 			'name'  => 'Checklist',
 			'icon'  => 'fa-solid fa-list-ul',
 			'model' => ChecklistModel::class,
-			'group' => 'basic',
 		]
+	];
+
+	private static array $arrGroups = [
+	    'basic' => ['note', 'checklist'],
+	    'WIP'   => ['board', 'note'],
 	];
 
 	// Returns the base cards class
@@ -46,10 +51,12 @@ class CardLibrary {
 	* Retriving card by id
 	*/
 	public static function getCardConfig(int $id): array {
-		if (!isset(self::$cardList[$id])) {
-			throw new Exception("Tipo de carta desconocido: $id");
+		foreach (self::$cardList as $item) {
+			if ($item['ID'] === $id) {
+				return $item;
+			}
 		}
-		return self::$cardList[$id];
+		throw new Exception("Card ID not found: $id");
 	}
 
 	public static function getCardModelByID(int $id) {
@@ -67,7 +74,7 @@ class CardLibrary {
 				return $item;
 			}
 		}
-		throw new Exception("Tipo de carta desconocido: $key");
+		throw new Exception("Card key not found: $key");
 	}
 
 	public static function getCardModelByKey(string $key) {
@@ -82,7 +89,7 @@ class CardLibrary {
 	public static function getPublicList(): array {
 		return array_map(function($item, $ID) {
 			return [
-				'ID'   => $ID, // index
+				'ID'   => $item['ID'],
 				'key'  => $item['key'],
 				'name' => $item['name'],
 				'icon' => $item['icon'],
@@ -94,27 +101,28 @@ class CardLibrary {
 
 		$grouped = [];
 
+		// Create an indexed card group for fast lookup
+	    $cardsByKey = [];
+	    foreach (self::$cardList as $card) {
+	        $cardsByKey[$card['key']] = $card;
+	    }
+
 		// Set Items with content viewable by public
-		foreach (self::$cardList as $ID => $item) {
-			$grouped[$item['group']][] = [
-				'ID'   => $ID, // index
-				'key'  => $item['key'],
-				'name' => $item['name'],
-				'icon' => $item['icon'],
-			];
-		}
+		foreach(self::$arrGroups as $groupName => $arrKeys) {
+			foreach ($arrKeys as $key) {
 
-		$ordered = [];
+				$card = $cardsByKey[$key];
 
-		// Order Items based on arrayOrder
-		$arrayOrder = ['basic', 'WIP'];
-		foreach ($arrayOrder as $groupName) {
-			if (isset($grouped[$groupName])) {
-				$ordered[$groupName] = $grouped[$groupName];
-				unset($grouped[$groupName]);
+				$grouped[$groupName][] = [
+					'ID'   => $card['ID'],
+					'key'  => $card['key'],
+					'name' => $card['name'],
+					'icon' => $card['icon'],
+				];
+
 			}
 		}
 
-		return $ordered;
+		return $grouped;
 	}
 }

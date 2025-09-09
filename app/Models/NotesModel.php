@@ -11,9 +11,7 @@ class NotesModel extends Model
     protected $returnType  = 'object';
 
     protected $allowedFields = [
-    	'icon_ID',
         'type',
-        'content',
         'parent_ID',
         'position_top',
         'position_left',
@@ -73,7 +71,5 @@ class NotesModel extends Model
             ->delete();
 
     }
-
-
 
 }
