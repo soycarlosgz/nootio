@@ -64,7 +64,7 @@
 
 	const strStyle = computed(() => {
 
-		var strStyle = (card.color != 'none') ? 'border-color: ' + card.color + ';' : '';
+		var strStyle = (card.color != 'none') ? 'border-top-color: ' + card.color + ';' : '';
 		return strStyle;
 
 	});

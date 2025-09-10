@@ -37,7 +37,7 @@ class CardLibrary {
 			'ID'	 => 3,
 			'key'   => 'color',
 			'name'  => 'Color',
-			'icon'  => 'fa-solid fa-palette',
+			'icon'  => 'fa-solid fa-paintbrush',
 			'model' => ColorModel::class,
 		]
 	];
@@ -45,7 +45,7 @@ class CardLibrary {
 	private static array $arrGroups = [
 	    'basic' => ['note', 'checklist', 'color'],
 	    'art' 	=> ['color'],
-	    'WIP'   => ['board', 'note'],
+	    'WIP'   => ['board']
 	];
 
 	// Returns the base cards class

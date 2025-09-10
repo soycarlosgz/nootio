@@ -19,33 +19,21 @@
 					</div>
 				</div>
 			</div>
-		<div class="colors-area" v-if="colors.length">
-			<template v-if="colors.length">
-				<div class="color-bar"v-for="(color, index) in colors" :style="'background-color: #' + color + ';'">
-					<div class="color-text"><span>#</span>{{color}}</div>
-					<div class="color-button add-l-color"
-						v-if="colors.length < maxColors"
-						@mousedown.stop
-						@click="addColor(index)"
-						>
-						<i class="fa-solid fa-plus"></i>
-					</div>
-					<div class="color-button delete-color"
-						@mousedown.stop
-						@click="deleteColor(index)">
-						<i class="fa-solid fa-minus"></i>
-					</div>
-					<div class="color-button add-r-color"
-						v-if="colors.length < maxColors"
-						@mousedown.stop
-						@click="addColor(index + 1)">
-						<i class="fa-solid fa-plus"></i>
-					</div>
+		<div class="colors-area">
+			<div class="color-bar" :style="'background-color: #' + color + ';'">
+				<div class="color-text"
+					@mousedown.stop>
+					<span class="hash">#</span>
+					<span class="text"
+						ref="element"
+						@blur="onBlur()"
+						@keydown="onKeypress($event)"
+						@paste="onPaste()"
+						@input="changedInput()"
+						contenteditable
+						>{{color}}</span>
 				</div>
-			</template>
-			<template v-else>
-				Please add a color!
-			</template>
+			</div>
 		</div>
 	</div>
 
@@ -58,8 +46,6 @@
 	*	 SETUP
 	*  ========== */
 
-	const maxColors = 5;
-
 	const { card } = defineProps({
 		card: {
 			type: Object,
@@ -67,13 +53,13 @@
 		}
 	});
 
-	const colors = ref((card.content) ? JSON.parse(card.content) : []);
-	console.log(colors.value);
+	const color = ref(card.content);
 
 	const strClass = computed(() => {
 
-		var strClass = card.class.join(' ') + ' ' + 'color-wrapper';
-		strClass += (isDropdownMainOpen.value) ? 'isConfigOpen' : '';
+		var strClass = card.class.join(' ') + ' color-wrapper';
+		strClass += (color.value == '') ? ' isEmpty' : '';
+		strClass += (isDropdownMainOpen.value) ? ' isConfigOpen' : '';
 
 		// Ignored classes
 		strClass = strClass.replace(/invisible|moving|shouldDelete/g, "");
@@ -88,8 +74,6 @@
 		return strStyle;
 
 	});
-
-	const colorColors = BC.list;
 
 	/* ====================
 	*	   DROPDOWNS
@@ -120,29 +104,84 @@
 	/* ====================
 	*	   FUNCTIONS
 	*  ==================== */
+	function changedInput(){
 
-	function addColor(index){
-		console.log('adding on ' + index);
-		colors.value.splice(index, 0, 'ddd');
+		if ([3,6].includes(element.value.textContent.length)) {
+			color.value = element.value.textContent;
+		}
+
 		updateContent();
+
 	}
 
-	function deleteColor(index){
-		colors.value.splice(index, 1);
-		updateContent();
+	function onBlur(){
+		if (element.value.textContent.length <= 3) {
+			element.value.textContent = color.value;
+		}
+	}
+
+
+	/* ====================
+	*	 WRITING FUNCTIONS
+	*  ==================== */
+
+	const element = useTemplateRef('element');
+	function onKeypress(e) {
+
+		console.log(e.key);
+		console.log(window.getSelection());
+
+		const allowedCharacters = /[0-9a-fA-F]/;
+		const allowedKeys = [
+			"Backspace",
+			"Delete",
+			"ArrowLeft",
+			"ArrowRight",
+			"ArrowUp",
+			"ArrowDown"
+		];
+
+		if(allowedKeys.includes(e.key)){
+			return;
+		}
+
+		if(allowedCharacters.test(e.key) &&
+			element.value.textContent.includes(window.getSelection().toString()) &&
+			window.getSelection().toString().length
+		) {
+			return;
+		}
+
+		if(allowedCharacters.test(e.key) && element.value.textContent.length < 6) {
+			return;
+		}
+
+		// Only prevents if not passed the above cases
+		e.preventDefault();
+
+	}
+
+	function onPaste(e) {
+		console.log('Ctrl + V detected!');
+		// e.clipboardData contains plain text, use text/html if html is wanted
+		var pastedText = e.clipboardData.getData('text/plain');
+
+		// Replace &nbsp; for space
+  		pastedText = pastedText.replace(/\u00a0/g, '');
+
+		e.preventDefault(); // prevents auto paste
+		document.execCommand('insertText', false, pastedText);
+		console.log('pasted:', pastedText);
 	}
 
 	/* ====================
 	*	   SAVE CONTENT
 	*  ==================== */
 	const updateCard = inject('updateCard');
-	const element = useTemplateRef('element');
 	const updateContent = debounce(() => doUpdateContent(), 300);
 	function doUpdateContent(){
 
-		// Prevents default behaviour of empty = <br>;
-
-		let value = JSON.stringify(colors.value);
+		let value = color.value;
 
 		// Save change info to parent to save (cardID, property, newValue)
 		updateCard(card.ID, 'content', value)
