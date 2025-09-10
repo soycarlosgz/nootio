@@ -1,0 +1,160 @@
+.card.moving{
+	.color-wrapper{
+		cursor: grabbing;
+	}
+}
+
+.color-wrapper{
+	background-color: white;
+	width: 330px;
+	cursor: grab;
+
+	*{
+		cursor: auto;
+	}
+
+	.colors-area{
+		display:flex;
+		aspect-ratio: 3 / 2;
+
+		.color-bar{
+			height: 100%;
+    		width: 100%;
+    		display: flex;
+    		align-items: end;
+    		position: relative;
+
+    		&:hover{
+    			.color-text{
+					background-color: #e3e3e3;
+					color: #333;
+				}
+				.color-button{
+					display: flex;
+				}
+    		}
+
+    		.color-text{
+				font-family: 'Open Sans';
+				padding: 15px 0px;
+				width: 100%;
+				text-align: center;
+				background-color: white;
+				font-size: 12px;
+				letter-spacing: 1px;
+				color: #a1a1a1;
+
+
+				span{
+					opacity: 0.8;
+				}
+			}
+
+			.color-button{
+				display: none;
+				align-items: center;
+    			justify-content: center;
+				width: 24px;
+				height: 24px;
+				border-radius: 50%;
+				background-color: #999;
+				font-size: 12px;
+				mix-blend-mode: multiply;
+				color: white;
+				position: absolute;
+				bottom: 50px;
+
+				*{
+					cursor: pointer;
+				}
+			}
+
+			.add-l-color{
+				left: 8px;
+			}
+
+			.add-r-color{
+				right: 8px;
+			}
+
+
+			.add-l-color, .add-r-color{
+				bottom: calc(40% - 15px);
+
+				&:hover{
+					mix-blend-mode: normal;
+					color: white;
+				}
+			}
+
+
+			.delete-color{
+				left: calc(50% - 12px);
+
+				&:hover{
+					background-color: #ff8484;
+					mix-blend-mode: normal;
+					color: white;
+				}
+			}
+		}
+	}
+
+	&:hover, &.isConfigOpen{
+		.card_config{
+			display: block;
+		}
+	}
+	.card_config{
+		display: none;
+		position: absolute;
+		top: 9px;
+		right: 5px;
+
+		.toggle_buton{
+			color: #a1a1a1;
+			i { cursor: pointer; }
+		}
+
+		.options_dropdown{
+			position: absolute;
+			top: 22px;
+			width: 230px;
+			padding: 10px;
+		    padding-bottom: 20px;
+			background-color: white;
+			box-shadow: 0px 2px 10px -2px #00000042;
+			font-family: 'Open Sans';
+			font-size: 14px;
+			z-index:2147483646;
+
+			.options_block{
+				padding-top: 10px;
+				.options_title{
+					border-bottom: 1px solid #cfcfcf;
+					padding-bottom: 8px;
+				}
+				.options{
+					padding-top: 10px;
+					display: flex;
+					gap: 5px;
+					flex-wrap: wrap;
+
+					.colorPick{
+						width: 15px;
+						height: 15px;
+						border-radius: 3px;
+						cursor: pointer;
+						border: 2px solid white;
+						box-sizing: content-box;
+
+						&:hover{
+							border-color: black;
+						}
+					}
+				}
+			}
+		}
+	}
+
+}

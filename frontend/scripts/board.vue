@@ -192,6 +192,11 @@
 		// Set variables
 		var headerElement = document.getElementsByTagName('header')[0];
 		var writableArea = document.querySelector('.writable-area');
+		var cardElement = document.getElementById('card-' + card.ID);
+
+		// Get card starting position
+		let currentCardTop = (cardElement) ? cardElement.getBoundingClientRect().top : e.clientY;
+		let currentCardLeft = (cardElement) ? cardElement.getBoundingClientRect().left : e.clientX;		
 
 		// Add class
 		currentMovingCard.value.class.push('moving');
@@ -199,8 +204,8 @@
 		dragStartInfo.value = {
 			initialTop : card.position_top,
 			initialLeft : card.position_left,
-			insideTop : e.offsetY, // Click position inside element
-			insideLeft : e.offsetX, // Click position inside element
+			insideTop: e.clientY - currentCardTop,
+			insideLeft: e.clientX - currentCardLeft,
 			headerHeight : headerElement.offsetHeight,
 			writableAreaWidth: writableArea.offsetWidth,
 			writableAreaHeight: writableArea.offsetHeight

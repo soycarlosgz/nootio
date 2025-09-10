@@ -7,6 +7,7 @@ use App\Models\CardsModel;
 use App\Models\BoardsModel;
 use App\Models\NotesModel;
 use App\Models\ChecklistModel;
+use App\Models\ColorModel;
 
 class CardLibrary {
 
@@ -31,11 +32,19 @@ class CardLibrary {
 			'name'  => 'Checklist',
 			'icon'  => 'fa-solid fa-list-ul',
 			'model' => ChecklistModel::class,
+		],
+		3 => [
+			'ID'	 => 3,
+			'key'   => 'color',
+			'name'  => 'Color',
+			'icon'  => 'fa-solid fa-palette',
+			'model' => ColorModel::class,
 		]
 	];
 
 	private static array $arrGroups = [
-	    'basic' => ['note', 'checklist'],
+	    'basic' => ['note', 'checklist', 'color'],
+	    'art' 	=> ['color'],
 	    'WIP'   => ['board', 'note'],
 	];
 

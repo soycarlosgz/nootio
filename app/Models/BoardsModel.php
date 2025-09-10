@@ -80,6 +80,7 @@ class BoardsModel extends Model
                 WHEN type = 0 THEN cb.content
                 WHEN type = 1 THEN cn.content
                 WHEN type = 2 THEN cc.checklist
+                WHEN type = 3 THEN ccl.content
                 ELSE NULL
             END as content,
             type,
@@ -99,6 +100,7 @@ class BoardsModel extends Model
             ->join('card_board cb', $this->table . '.ID = cb.card_ID', 'LEFT')
             ->join('card_note cn', $this->table . '.ID = cn.card_ID', 'LEFT')
             ->join('card_checklist cc', $this->table . '.ID = cc.card_ID', 'LEFT')
+            ->join('card_color ccl', $this->table . '.ID = ccl.card_ID', 'LEFT')
             ->join('icons i', 'cb.icon_id = i.ID', 'LEFT')
             ->findAll();
 

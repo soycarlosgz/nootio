@@ -19,6 +19,7 @@
 
 	import NoteCard from './noteCard.vue';
 	import ChecklistCard from './checklistCard.vue';
+	import ColorCard from './colorCard.vue';
 
 	const { card } = defineProps({
 		card: {
@@ -45,7 +46,8 @@
 
 	const componentMap = {
       1: NoteCard,
-      2: ChecklistCard
+      2: ChecklistCard,
+      3: ColorCard
       //9999: HeaderCard,
       //9999: LinkCard,
       //9999: ImageCard,

@@ -115,18 +115,18 @@
 		}
 	}
 
+	/* ========================
+	*	 CHECKLIST FUNCTIONS
+	*  ======================== */
+	
+	function toggleStatus(index){
+		checklist.value[index].status = !checklist.value[index].status;
+		updateContent();
+	}
 
 	function addRow(){
 		checklist.value.push(generateItem());
 		updateContent()
-	}
-
-	/* ========================
-	*	 CHECKLIST FUNCTIONS
-	*  ======================== */
-	function toggleStatus(index){
-		checklist.value[index].status = !checklist.value[index].status;
-		updateContent();
 	}
 
 	function deleteRow(index){
