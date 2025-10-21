@@ -115,6 +115,10 @@
 
 	function onPaste(e) {
 		console.log('Ctrl + V detected!');
+
+		// Prevents propagation to parent
+		e.stopPropagation();
+
 		// e.clipboardData contains plain text, use text/html if html is wanted
 		var pastedText = e.clipboardData.getData('text/plain');
 

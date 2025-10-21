@@ -118,7 +118,7 @@
 	/* ========================
 	*	 CHECKLIST FUNCTIONS
 	*  ======================== */
-	
+
 	function toggleStatus(index){
 		checklist.value[index].status = !checklist.value[index].status;
 		updateContent();
@@ -178,7 +178,7 @@
 
 	function onKeyUp(e, index){
 
-		// Updates array with written div value 
+		// Updates array with written div value
 		checklist.value[index].value = e.target.innerText;
 
 		updateContent();
@@ -187,6 +187,10 @@
 
 	function onPaste(e) {
 		console.log('Ctrl + V detected!');
+
+		// Prevents propagation to parent
+		e.stopPropagation();
+
 		// e.clipboardData contains plain text, use text/html if html is wanted
 		var pastedText = e.clipboardData.getData('text/plain');
 

@@ -47,7 +47,9 @@
 			</div>
 		</div>
 
-		<div class="writable-area">
+		<div class="writable-area"
+			@dragover.prevent
+			@drop="handleDrop">
 
 			<Card v-for="card in cards"
 				:card
@@ -61,7 +63,7 @@
 </template>
 
 <script setup>
-	import { ref, provide, useTemplateRef } from 'vue';
+	import { ref, provide, useTemplateRef, onMounted } from 'vue';
 
 	import HeaderNav from './header.vue';
 	import NoteIcon from './components/noteicon.vue';
@@ -140,16 +142,22 @@
 		var newCard = {
 			ID : 'new',
 			type : type,
-			content: '',
-			position_top: -1000,
-			position_left: -1000,
+			content: (e.content)?? '',
+			position_top: (e.top)?? -1000,
+			position_left: (e.left)?? -1000,
 			class: [],
 			parent_ID : BI.ID,
 			color: BC.default
 		}
 
+		console.log(newCard);
+
 		cards.value.push(newCard);
-		onDragStart(e, newCard);
+
+		// If created via mousedown
+		if (e.type == 'mousedown') {
+			onDragStart(e, newCard);
+		}
 
 		fetch(baseUrl +  "/createCard", {
 			method: "POST",
@@ -326,6 +334,81 @@
 
 
 		});
+	}
+
+	/*
+	* ==============================
+	*  		COPY PASTE
+	* ==============================
+	*/
+
+	// Registering events
+	onMounted(() => {
+		window.addEventListener('paste', handleGlobalPaste);
+		window.addEventListener('drop', handleGlobalDrop);
+	});
+
+	// For dropping events of files from PC desktop
+	function handleGlobalDrop(e) {
+		const active = document.activeElement;
+		console.log('Dragged file detected on dash!');
+		console.log(e.target.classList);
+		e.preventDefault();
+
+		// If dropped in a card or anywhere that is not the dash
+		if (!e.target.classList.contains('writable-area')) {
+			 return;
+		}
+
+		// Proceed as in normal paste
+		handleGlobalPaste(e);
+	}
+
+	// For pasting stuff cases:
+	// - directly from Ctrl + V
+	// - dropped trough handleGlobalDrop()
+	function handleGlobalPaste(e) {
+
+		let clipboard = e.clipboardData || e.dataTransfer;
+		e.preventDefault(); // prevents auto paste
+		console.log('\nCtrl + V detected on dash!');
+
+		// Plain Text
+		const text = clipboard.getData('text/plain');
+		if (text) {
+			console.log("Pasted text:\n" + text);
+
+			console.log(e);
+			let newCard = {
+				content: text,
+				type: 'pasted',
+				left: 310,
+				top: 125
+			};
+
+			createCard(newCard, 1); // 1 == 'note'
+			return;
+		}
+
+		// Files (images & others)
+		if (clipboard.files && clipboard.files.length > 0) {
+			console.log('Pasted files:', clipboard.files);
+			for (let i = 0; i < clipboard.files.length; i++) {
+				const file = clipboard.files[i];
+				console.log('File type:', file.type, 'Name:', file.name);
+
+				if (['image/jpeg', 'image/png', 'image/webp', 'image/gif'].includes(file.type)) {
+					console.log('Image case');
+				} else if (['application/pdf'].includes(file.type)) {
+					console.log('PDF type');
+				} else {
+					console.log('Unsupported file type: ' + file.type);
+				}
+			}
+			e.preventDefault(); // opcional, si quieres controlar manualmente el paste
+			return;
+		}
+
 	}
 
 	/*
