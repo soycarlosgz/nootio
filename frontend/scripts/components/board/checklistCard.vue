@@ -21,8 +21,10 @@
 			</div>
 		</div>
 
-		<div class="check-text">
+		<div class="check-text"
+			ref="element">
 			<div v-for="(item, index) in checklist"
+				:data-id="item.ID"
 				class="check-item"
 				@mousedown.stop
 				:key="item.ID"
@@ -36,7 +38,7 @@
 						@change="updateContent()"
 						@paste="onPaste"
 						@keydown="onKeypress($event, index)"
-						@keyup="onKeyUp($event, index)"
+						@input="updateContent()"
 						contenteditable
 					>
 						{{ item.value }}
@@ -147,17 +149,19 @@
 	*  ==================== */
 	function onKeypress(e, index) {
 
+		// Needs to improve to prevent loosing cursor position
 		// Move up with arrow
-		if(event.key == "ArrowUp" && index > 0){
+		/*if(event.key == "ArrowUp" && index > 0){
             document.querySelectorAll('#card-' + card.ID + ' .check-item .text')[index - 1].focus();
             return;
         }
 
+        // Needs to improve to prevent loosing cursor position
         // Move down with arrow
         if(event.key == "ArrowDown" && index <= (checklist.value.length - 2)){
             document.querySelectorAll('#card-' + card.ID + ' .check-item .text')[index + 1].focus();
             return;
-        }
+        }*/
 
         // Press enter
 		if (e.key === 'Enter') {
@@ -174,16 +178,6 @@
 		}
 
 	}
-
-
-	function onKeyUp(e, index){
-
-		// Updates array with written div value
-		checklist.value[index].value = e.target.innerText;
-
-		updateContent();
-	}
-
 
 	function onPaste(e) {
 		console.log('Ctrl + V detected!');
@@ -212,8 +206,19 @@
 	const updateContent = debounce(() => doUpdateContent(), 300);
 	function doUpdateContent(){
 
+		// We re-create the current checklist into an array,
+		// to prevent redrawing and mouse moving
+		let finalChecklist = [];
+		element.value.querySelectorAll('.check-item').forEach(item => {
+			finalChecklist.push({
+			 	ID: item.dataset.id,
+				status: item.classList.contains('checked'),
+			 	value: item.querySelector('.text').innerHTML
+			});
+		});
+
 		// Save change info to parent to save (cardID, property, newValue)
-		updateCard(card.ID, 'content', JSON.stringify(checklist.value))
+		updateCard(card.ID, 'content', JSON.stringify(finalChecklist))
 
 	}
 
