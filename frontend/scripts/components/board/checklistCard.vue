@@ -149,19 +149,29 @@
 	*  ==================== */
 	function onKeypress(e, index) {
 
-		// Needs to improve to prevent loosing cursor position
-		// Move up with arrow
-		/*if(event.key == "ArrowUp" && index > 0){
-            document.querySelectorAll('#card-' + card.ID + ' .check-item .text')[index - 1].focus();
-            return;
-        }
+		// This block is to control arrow movement witouth
+		// affecting the internal cursor index movement
+		// If we are inside a checkbox (has 'text' class)
+		if (window.getSelection().anchorNode.parentElement.classList  == 'text') {
 
-        // Needs to improve to prevent loosing cursor position
-        // Move down with arrow
-        if(event.key == "ArrowDown" && index <= (checklist.value.length - 2)){
-            document.querySelectorAll('#card-' + card.ID + ' .check-item .text')[index + 1].focus();
-            return;
-        }*/
+			let currentCursorPosition = window.getSelection().anchorOffset,
+				currentAnchorText = window.getSelection().anchorNode,
+				rowSize = 33,
+				isMoveUp = ((currentCursorPosition - rowSize) <= 0) ? true : false,
+				isMoveDown = ((currentCursorPosition + rowSize) >= currentAnchorText.length) ? true : false;
+
+			// Move up with arrow
+			if (e.key == "ArrowUp" && index > 0 && isMoveUp) {
+				document.querySelectorAll('#card-' + card.ID + ' .check-item .text')[index - 1].focus();
+				return;
+			}
+
+			if(e.key == "ArrowDown" && index <= (checklist.value.length - 2) && isMoveDown){
+	            document.querySelectorAll('#card-' + card.ID + ' .check-item .text')[index + 1].focus();
+	            return;
+	        }
+
+        }
 
         // Press enter
 		if (e.key === 'Enter') {
