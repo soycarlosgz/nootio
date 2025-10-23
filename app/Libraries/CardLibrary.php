@@ -11,42 +11,40 @@ use App\Models\ColorModel;
 
 class CardLibrary {
 
-	private static array $cardList = [
-		0 => [
-			'ID'	 => 0,
-			'key'	 => 'board',
-			'name'   => 'Board',
-			'icon'   => 'fa-solid fa-book',
-			'model'  => BoardsModel::class,
-		],
-		1 => [
-			'ID'	=> 1,
-			'key'   => 'note',
-			'name'  => 'Note',
-			'icon'  => 'fa-regular fa-note-sticky',
-			'model' => NotesModel::class,
-		],
-		2 => [
-			'ID'	 => 2,
-			'key'   => 'checklist',
-			'name'  => 'Checklist',
-			'icon'  => 'fa-solid fa-list-ul',
-			'model' => ChecklistModel::class,
-		],
-		3 => [
-			'ID'	 => 3,
-			'key'   => 'color',
-			'name'  => 'Color',
-			'icon'  => 'fa-solid fa-paintbrush',
-			'model' => ColorModel::class,
-		]
-	];
-
 	private static array $arrGroups = [
 	    'basic' => ['note', 'checklist', 'color'],
 	    'art' 	=> ['color'],
 	    'WIP'   => ['board']
 	];
+
+	public static function getCardsCatalogue()
+	{
+		$noteModel = model(CardsModel::class);
+		$arrCards = $noteModel->getCardsCatalogue();
+
+		// Generating the library
+		$arrLibrary = [];
+		foreach($arrCards as $oCard){
+
+			$model = "App\\Models\\" . ucfirst($oCard->name) ."Model";
+
+			// Class Verification
+			if (!class_exists($model)) {
+				$model = Null;
+			}
+
+			$arrLibrary[$oCard->ID] = [
+				'ID' => $oCard->ID,
+				'key' => $oCard->name,
+				'name' => $oCard->displayName,
+				'icon' => $oCard->icon,
+				'model' => $model
+			];
+		}
+
+		return $arrLibrary;
+
+	}
 
 	// Returns the base cards class
 	public static function getBaseCardModel(){
@@ -56,12 +54,13 @@ class CardLibrary {
 
 	}
 
-	/* 
+	/*
 	* Retriving card by id
 	*/
 	public static function getCardConfig(int $id): array {
-		foreach (self::$cardList as $item) {
-			if ($item['ID'] === $id) {
+
+		foreach (self::getCardsCatalogue() as $item) {
+			if ($item['ID'] == $id) {
 				return $item;
 			}
 		}
@@ -74,11 +73,11 @@ class CardLibrary {
 		return new $config['model']($db);
 	}
 
-	/* 
+	/*
 	* Retriving card by key
 	*/
 	public static function getCardConfigByKey(string $key): array {
-		foreach (self::$cardList as $item) {
+		foreach (self::getCardsCatalogue() as $item) {
 			if ($item['key'] === $key) {
 				return $item;
 			}
@@ -103,7 +102,7 @@ class CardLibrary {
 				'name' => $item['name'],
 				'icon' => $item['icon'],
 			];
-		}, self::$cardList, array_keys(self::$cardList));
+		}, self::getCardsCatalogue(), array_keys(self::getCardsCatalogue()));
 	}
 
 	public static function getPublicListGrouped(): array {
@@ -112,7 +111,7 @@ class CardLibrary {
 
 		// Create an indexed card group for fast lookup
 	    $cardsByKey = [];
-	    foreach (self::$cardList as $card) {
+	    foreach (self::getCardsCatalogue() as $card) {
 	        $cardsByKey[$card['key']] = $card;
 	    }
 

@@ -8,9 +8,17 @@
 
 ## Installation & Setup
 
+### Environment Variables
 Set up Codeigniter's `.env` on root.
 Set up NPM `.env` on frontend folder.
-Run `composer install`
-For compilation of assets, run `npm run watch`
+
+### Installing dependencies
+
+* **Dependencies:** (on root) Run `composer install`
+* **Assets compilation:** (on root) Run `npm run watch`
+
 Run `artisan` for database creation.
 
+### Spark commands:
+
+*

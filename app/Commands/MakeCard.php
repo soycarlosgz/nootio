@@ -7,7 +7,8 @@ use CodeIgniter\CLI\CLI;
 
 class MakeCard extends BaseCommand
 {
-    protected $group       = 'Custom';
+	// z: is to show at last on the php spark list command
+    protected $group       = 'z:Nootio';
     protected $name        = 'make:card';
     protected $description = 'Create base for new Card (Model + Vue + SCSS)';
 

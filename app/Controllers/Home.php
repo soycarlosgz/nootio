@@ -108,7 +108,8 @@ class Home extends BaseController
 		$arrCards = $this->getBoardChildren($arrCurrentBoard->ID);
 		$arrCards = $this->processCardList($arrCards);
 
-		$getToolbox = CardLibrary::getPublicListGrouped();
+		$arrToolbox = CardLibrary::getPublicListGrouped();
+		$arrToolsCataloge = CardLibrary::getCardsCatalogue();
 
         //Data
         $data = [
@@ -117,7 +118,8 @@ class Home extends BaseController
             "description" => "The home of the Notes",
             "section" => "board",
             "noteColors" => $noteColors,
-            "toolbox" => $getToolbox,
+            "toolbox" => $arrToolbox,
+            "toolscatalog" => $arrToolsCataloge,
             "session" => [
                 "username" => $user->username,
                 "display" => $user->displaytitle,

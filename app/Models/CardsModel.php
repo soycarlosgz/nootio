@@ -30,4 +30,12 @@ class CardsModel extends Model
         return $cardData;
     }
 
+
+	public function getCardsCatalogue()
+	{
+		return $this->db->table('cards_types')
+		->get()
+        ->getResult();
+	}
+
 }

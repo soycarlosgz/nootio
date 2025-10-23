@@ -4,7 +4,7 @@ namespace App\Models;
 
 use CodeIgniter\Model;
 
-class BoardsModel extends Model
+class BoardModel extends Model
 {
     protected $table = 'cards';
 
@@ -58,7 +58,7 @@ class BoardsModel extends Model
             ->where(
                 ['uc.user_id' => $user_id,
                 'parent_id' => 0,
-                'type' => 0 // board
+                'type' => 1 // board
             ])
             ->join('user_card uc', $this->table . '.ID = uc.card_ID', 'LEFT')
             ->join('card_board cb', $this->table . '.ID = cb.card_ID', 'LEFT')
@@ -77,10 +77,10 @@ class BoardsModel extends Model
         $arrCards = $this->select(
             $this->table . '.ID,
             CASE
-                WHEN type = 0 THEN cb.content
-                WHEN type = 1 THEN cn.content
-                WHEN type = 2 THEN cc.checklist
-                WHEN type = 3 THEN ccl.content
+                WHEN type = 1 THEN cb.content
+                WHEN type = 2 THEN cn.content
+                WHEN type = 3 THEN cc.checklist
+                WHEN type = 4 THEN ccl.content
                 ELSE NULL
             END as content,
             type,
@@ -88,8 +88,8 @@ class BoardsModel extends Model
             position_top,
             position_left,
             CASE
-                WHEN type = 0 THEN cb.color
-                WHEN type = 1 THEN cn.color
+                WHEN type = 1 THEN cb.color
+                WHEN type = 2 THEN cn.color
                 ELSE NULL
             END as color,
             i.ID as icon_ID,
@@ -111,7 +111,7 @@ class BoardsModel extends Model
 
         $data = [
             'content'   => $rawData['content'],
-            'type'   => 0,
+            'type'   => 1,
             'parent_ID' => $rawData['parent_ID'],
         ];
 

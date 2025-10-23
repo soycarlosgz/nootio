@@ -45,13 +45,12 @@
 	});
 
 	const componentMap = {
-      1: NoteCard,
-      2: ChecklistCard,
-      3: ColorCard
+      2: NoteCard,
+      3: ChecklistCard,
+      4: ColorCard
       //9999: HeaderCard,
       //9999: LinkCard,
       //9999: ImageCard,
-      //9999: CHecklistCard,
     }
 
 	function getComponent(type) {

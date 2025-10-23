@@ -21,7 +21,7 @@ class ColorModel extends Model
     public function createCard($rawData){
 
         $data = [
-            'type'   => 3,
+            'type'   => 4,
             'parent_ID' => $rawData['parent_ID'],
         ];
 
