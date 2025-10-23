@@ -5,6 +5,8 @@ namespace App\Commands;
 use CodeIgniter\CLI\BaseCommand;
 use CodeIgniter\CLI\CLI;
 
+// Uasge: php spark make:card CARDNAME
+
 class MakeCard extends BaseCommand
 {
 	// z: is to show at last on the php spark list command
@@ -19,6 +21,11 @@ class MakeCard extends BaseCommand
             CLI::error('Base Name missing, expected command format: php spark make:card Note');
             return;
         }
+
+        // Get newest card ID
+        $db = \Config\Database::connect();
+        $builder = $db->table('cards_types');
+        $numNewID = $builder->orderBy('ID', 'DESC')->get()->getRow()->ID + 1;
 
         // Filenames
         $baseName = strtolower($name);
@@ -35,6 +42,7 @@ class MakeCard extends BaseCommand
         $this->generateFromStub('cardModel.stub', $modelPath, [
             '{{ModelName}}' => $modelFilename,
             '{{name}}'     => $name,
+            '{{newID}}'		=> $numNewID
         ]);
 
         // Vue
@@ -56,7 +64,6 @@ class MakeCard extends BaseCommand
         CLI::write("- Añadir la nueva tool en app/Libraries/CardLibrary la nueva card: '{name}'", 'light_gray');
         CLI::write("Model:", 'yellow');
         CLI::write("- Crear la tabla de 'card_{name}'", 'light_gray');
-        CLI::write("- Reemplazar el ID en createCard() para '{modelName}'.php", 'light_gray');
         CLI::write("Vue:", 'yellow');
         CLI::write("- Añadir: import ". ucfirst($name) . " from './{vueName}.vue'; en card.vue", 'light_gray');
         CLI::write("Scss:", 'yellow');
