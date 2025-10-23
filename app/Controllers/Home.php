@@ -18,7 +18,7 @@ class Home extends BaseController
 
     public function __construct()
     {
-  
+
     	$this->usersModel = new UsersModel();
     	$this->currentUser = 1;
 
@@ -109,7 +109,6 @@ class Home extends BaseController
 		$arrCards = $this->processCardList($arrCards);
 
 		$arrToolbox = CardLibrary::getPublicListGrouped();
-		$arrToolsCataloge = CardLibrary::getCardsCatalogue();
 
         //Data
         $data = [
@@ -119,7 +118,6 @@ class Home extends BaseController
             "section" => "board",
             "noteColors" => $noteColors,
             "toolbox" => $arrToolbox,
-            "toolscatalog" => $arrToolsCataloge,
             "session" => [
                 "username" => $user->username,
                 "display" => $user->displaytitle,
