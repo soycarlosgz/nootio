@@ -31,6 +31,5 @@ All run on root
 * **Automated file creation** Run on root: Run: `php spark make:card CARDNAME`, this will autocreate the model file, new card.vue, and new card .scss.
 * **Controller** Add it to the controller library: `app/Libraries/CardLibrary`
 * **Table** Create new table on DB with format `card_{CARDNAME}`
-* **Cataloge** Add the new card type on database table `card_types`.
 * **Vue** Add `import CARDNAME from './{vueName}.vue';` on `card.vue`, and update its componentMap array.
 * **Scss**: Add `@use '{scssName}'` on `board/_card.scss.`
