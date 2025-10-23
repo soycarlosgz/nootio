@@ -22,10 +22,15 @@ class MakeCard extends BaseCommand
             return;
         }
 
-        // Get newest card ID
+        // Creates row on DB and retrieves new ID
         $db = \Config\Database::connect();
         $builder = $db->table('cards_types');
-        $numNewID = $builder->orderBy('ID', 'DESC')->get()->getRow()->ID + 1;
+        $builder->insert([
+            'name'   => $name,
+            'displayName' => ucfirst($name),
+            'icon' => 'fa-solid fa-question',
+        ]);
+        $numNewID = $db->insertID();
 
         // Filenames
         $baseName = strtolower($name);
