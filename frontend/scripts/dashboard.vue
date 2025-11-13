@@ -76,6 +76,7 @@
 
 	// Startup
 	const initialBoards = BD;
+	const boardTypeID = 1;
 	const arrIcons = ref([]);
 	const arrCurrentBoards = ref(initialBoards);
 	const oEditingBoard = ref({});
@@ -159,13 +160,15 @@
 			method: "POST",
 			headers: {"Content-Type": "application/json",},
 			body: JSON.stringify(
-				{ ID: oEditingBoard.value.ID,
-				content: oEditingBoard.value.content,
-				color: oEditingBoard.value.color,
-				icon_ID : oEditingBoard.value.icon.ID,
-				type: 0,
-				position_top: 0,
-				position_left: 0}
+				{
+					ID: oEditingBoard.value.ID,
+					content: oEditingBoard.value.content,
+					color: oEditingBoard.value.color,
+					icon_ID : oEditingBoard.value.icon.ID,
+					type: boardTypeID,
+					position_top: 0,
+					position_left: 0
+				}
 			),
 		}).then(response => { return response.json();
 		}).then(data => {
@@ -203,27 +206,17 @@
 
 	function createBoard() {
 
-		/* // Fake
-		arrCurrentBoards.value.push(
-		{
-			"ID": Math.floor(Math.random() * 99999),
-			"content" : oEditingBoard.value,
-			"color": oEditingBoard.value.color,
-			"guid" : oEditingBoard.value,
-			"icon": oEditingBoard.value.icon
-		});
-		isAddModalOpen.value = false;
-		console.log(arrCurrentBoards.value);*/
-
 		fetch(baseUrl + "/createCard", {
 			method: "POST",
 			headers: {"Content-Type": "application/json",},
 			body: JSON.stringify(
-				{ content: oEditingBoard.value.content,
-				color: oEditingBoard.value.color,
-				icon_ID : oEditingBoard.value.icon.ID,
-				parent_ID : 0,
-				type: 0 }
+				{
+					content: oEditingBoard.value.content,
+					color: oEditingBoard.value.color,
+					icon_ID : oEditingBoard.value.icon.ID,
+					parent_ID : 0,
+					type: boardTypeID
+				}
 			),
 		}).then(response => { return response.json();
 		}).then(data => {

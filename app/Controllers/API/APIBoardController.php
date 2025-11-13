@@ -72,7 +72,7 @@ class APIBoardController extends BaseController
         return $this->response->setJSON($json);
 	}
 
-    
+
 
     public function getIconsList(){
 
@@ -115,7 +115,7 @@ class APIBoardController extends BaseController
         }
 
         // Special property for: Board
-        if($arrData['type'] == 0){
+        if($arrData['type'] == 1){
             $data['guid'] = $this->generateGUID($arrData['content']);
         }
 

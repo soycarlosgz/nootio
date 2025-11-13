@@ -109,13 +109,10 @@ class BoardModel extends Model
 
     public function createCard($rawData){
 
-        $data = [
-            'content'   => $rawData['content'],
+        $entityID = $this->insert([
             'type'   => 1,
             'parent_ID' => $rawData['parent_ID'],
-        ];
-
-        $entityID = $this->insert($data);
+        ]);
 
         $this->db->table('user_card')
             ->insert([
@@ -126,10 +123,11 @@ class BoardModel extends Model
 
         $this->db->table('card_board')
             ->insert([
-                'guid' => $rawData['guid'],
                 'card_ID' => $entityID,
+                'content'   => $rawData['content'],
                 'color'   => $rawData['color'],
-                'icon_ID' => $rawData['icon_ID']
+                'icon_ID' => $rawData['icon_ID'],
+                'guid' => $rawData['guid'],
             ]);
 
         return $entityID;
