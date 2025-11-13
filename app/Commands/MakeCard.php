@@ -66,7 +66,7 @@ class MakeCard extends BaseCommand
         CLI::write("Dont Forget!", 'yellow');
         CLI::newLine();
         CLI::write("Controllers:", 'yellow');
-        CLI::write("- Añadir la nueva tool en app/Libraries/CardLibrary la nueva card: '{name}'", 'light_gray');
+        CLI::write("- Añadir la nueva tool en arrGroups app/Libraries/CardLibrary la nueva card: '{name}'", 'light_gray');
         CLI::write("Model:", 'yellow');
         CLI::write("- Crear la tabla de 'card_{name}'", 'light_gray');
         CLI::write("Vue:", 'yellow');

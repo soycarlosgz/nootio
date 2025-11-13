@@ -49,7 +49,7 @@ class {{ModelName}} extends Model
              ])
             ->update();
 
-        // Note table
+        // {{name}} table
         $this->db->table('card_{{name}}')
         	->where('card_ID', $ID)
             ->set([
@@ -64,7 +64,7 @@ class {{ModelName}} extends Model
         $this->where('ID', $ID)
             ->delete();
 
-        // Note info
+        // {{name}} info
         $this->db->table('card_{{name}}')
             ->where('card_ID', $ID)
             ->delete();
