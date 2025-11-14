@@ -6,20 +6,24 @@ use CodeIgniter\Model;
 
 class BoardModel extends Model
 {
+
     protected $table = 'cards';
 
     protected $returnType  = 'object';
 
     protected $allowedFields = [
-    	'color',
-    	'icon_ID',
         'type',
-        'content',
         'parent_ID',
         'position_top',
         'position_left',
     ];
 
+    protected $tableFields = [
+		'content',
+		'color',
+		'icon_ID',
+		'guid'
+	];
 
     public function getBoardInfoByID($ID){
 
@@ -170,9 +174,9 @@ class BoardModel extends Model
         $this->db->table('card_board')
             ->insert([
                 'card_ID' => $entityID,
-                'content'   => $rawData['content'],
-                'color'   => $rawData['color'],
-                'icon_ID' => $rawData['icon_ID'],
+                'content'   => $rawData['content'] ?? '',
+                'color'   => $rawData['color'] ?? 'teal',
+                'icon_ID' => $rawData['icon_ID'] ?? '',
                 'guid' => $rawData['guid'],
             ]);
 
@@ -193,14 +197,13 @@ class BoardModel extends Model
             ->update();
 
         // Board table
-        $this->db->table('card_board')
-        	->where('card_ID', $ID)
-            ->set([
-                'content' => $rawData['content'],
-                'color'   => $rawData['color'],
-                'icon_ID' => $rawData['icon_ID']
-            ])
-            ->update();
+        $arrDataToUpdate = array_intersect_key($rawData, array_flip($this->tableFields));
+        if (!empty($arrDataToUpdate)) {
+			$this->db->table('card_board')
+				->where('card_ID', $ID)
+				->set($arrDataToUpdate)
+				->update();
+		}
 	}
 
     public function deleteCard($ID){
