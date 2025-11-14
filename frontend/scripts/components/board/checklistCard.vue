@@ -71,10 +71,10 @@
 
 	onMounted(() => {
 
-		if(card.content == ''){
+		if(card.checklist == ''){
 			checklist.value.push(generateItem());
 		}else{
-			checklist.value = JSON.parse(card.content);
+			checklist.value = JSON.parse(card.checklist);
 		}
 
 	});
@@ -228,7 +228,7 @@
 		});
 
 		// Save change info to parent to save (cardID, property, newValue)
-		updateCard(card.ID, 'content', JSON.stringify(finalChecklist))
+		updateCard(card.ID, 'checklist', JSON.stringify(finalChecklist))
 
 	}
 
