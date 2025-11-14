@@ -18,6 +18,10 @@ class {{ModelName}} extends Model
         'position_left',
     ];
 
+    protected $tableFields = [
+
+	];
+
     public function createCard($rawData){
 
         $data = [
@@ -50,12 +54,13 @@ class {{ModelName}} extends Model
             ->update();
 
         // {{name}} table
-        $this->db->table('card_{{name}}')
-        	->where('card_ID', $ID)
-            ->set([
-                'content' => $rawData['content'],
-            ])
-            ->update();
+        $arrDataToUpdate = array_intersect_key($rawData, array_flip($this->tableFields));
+		if (!empty($arrDataToUpdate)) {
+			$this->db->table('card_{{name}}')
+				->where('card_ID', $ID)
+				->set($arrDataToUpdate )
+				->update();
+		}
 	}
 
     public function deleteCard($ID){

@@ -72,7 +72,7 @@
 
 	const baseUrl = import.meta.env.VITE_API_URL;
 
-	
+
 	/*
 	* ==============================
 	*  		TOOLBOX
@@ -142,12 +142,10 @@
 		var newCard = {
 			ID : 'new',
 			type : type,
-			content: (e.content)?? '',
 			position_top: (e.top)?? -1000,
 			position_left: (e.left)?? -1000,
 			class: [],
-			parent_ID : BI.ID,
-			color: BC.default
+			parent_ID : BI.ID
 		}
 
 		console.log(newCard);
@@ -204,7 +202,7 @@
 
 		// Get card starting position
 		let currentCardTop = (cardElement) ? cardElement.getBoundingClientRect().top : e.clientY;
-		let currentCardLeft = (cardElement) ? cardElement.getBoundingClientRect().left : e.clientX;		
+		let currentCardLeft = (cardElement) ? cardElement.getBoundingClientRect().left : e.clientX;
 
 		// Add class
 		currentMovingCard.value.class.push('moving');

@@ -45,14 +45,17 @@
 		}
 	});
 
+	const noteColors = BC.list;
+	const color = ref(BC.default);
+
 	onMounted(() => {
-		element.value.innerHTML = card.content;
+		element.value.innerHTML = card.content ?? '';
 	});
 
 	const strClass = computed(() => {
 
 		var strClass = card.class.join(' ') + ' ' + 'note-wrapper';
-		strClass += (card.color != 'none') ? ' has-border ' : '';
+		strClass += (color.value != 'none') ? ' has-border ' : '';
 		strClass += (isDropdownMainOpen.value) ? 'isConfigOpen' : '';
 
 		// Ignored classes
@@ -64,12 +67,10 @@
 
 	const strStyle = computed(() => {
 
-		var strStyle = (card.color != 'none') ? 'border-top-color: ' + card.color + ';' : '';
+		var strStyle = (color.value != 'none') ? 'border-top-color: ' + color.value + ';' : '';
 		return strStyle;
 
 	});
-
-	const noteColors = BC.list;
 
 	/* ====================
 	*	   DROPDOWNS
@@ -97,9 +98,10 @@
 		}
 	}
 
-	function updateColor(color) {
-		// Save change info to parent to save (cardID, property, newValue)
-		updateCard(card.ID, 'color', color);
+	function updateColor(newColor) {
+		console.log(newColor); console.log(color.value);
+		color.value = newColor;
+		updateCard(card.ID, 'color', color.value);
 		isDropdownMainOpen.value = false;
 	}
 

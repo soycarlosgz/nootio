@@ -40,7 +40,7 @@
 </template>
 
 <script setup>
-	import { defineProps, ref, useTemplateRef, computed, inject } from 'vue';
+	import { defineProps, ref, useTemplateRef, computed, inject, onMounted } from 'vue';
 
 	/* ==========
 	*	 SETUP
@@ -53,7 +53,11 @@
 		}
 	});
 
-	const color = ref(card.content);
+	const color = ref('');
+
+	onMounted(() => {
+		color.value = card.color ?? '';
+	});
 
 	const strClass = computed(() => {
 
@@ -184,7 +188,7 @@
 		let value = color.value;
 
 		// Save change info to parent to save (cardID, property, newValue)
-		updateCard(card.ID, 'content', value)
+		updateCard(card.ID, 'color', value)
 	}
 
 	/* =======================

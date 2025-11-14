@@ -96,28 +96,26 @@ class APIBoardController extends BaseController
             return $this->response->setJSON($this->generateResponse($response));
         }
 
-        $data = [
+        // Filter
+        $arrBaseFields = ['ID', 'position_top', 'position_left', 'type', 'parent_ID', 'owner_ID' ];
+        $arrTypeSchemas = [
+            '1' => ['content', 'color', 'icon_ID'], // Board
+            '2' => ['content', 'color'], // Note
+            '3' => ['checklist'], // Checklist
+            '4' => ['content', 'color'], // Color
+            '5' => ['title', 'url', 'link_type', 'image', 'showimage', 'description'], // Link
+        ];
+
+        // Create the allowed fields
+		$arrAllowedFields = array_merge($arrBaseFields, $arrTypeSchemas[$arrData['type']] ?? []);
+
+		// Process data array with the allowed fields only
+		$arrData = [
             'owner_ID' => $this->currentUser,
             'type' => $arrData['type'],
             'parent_ID' => $arrData['parent_ID'],
         ];
-
-        $data['content'] = (isset($arrData['content'])) ? $arrData['content'] : '';
-
-        // Special property for: Board, Note
-        if(isset($arrData['color']) && !empty($arrData['color'])){
-            $data['color'] = $arrData['color'];
-        }
-
-        // Special property for: Board
-        if(isset($arrData['icon_ID']) && !empty($arrData['icon_ID'])){
-            $data['icon_ID'] = $arrData['icon_ID'];
-        }
-
-        // Special property for: Board
-        if($arrData['type'] == 1){
-            $data['guid'] = $this->generateGUID($arrData['content']);
-        }
+		$data = array_intersect_key($arrData, array_flip($arrAllowedFields));
 
         // Get model
         $model = CardLibrary::getCardModelByID($arrData['type']);
@@ -146,31 +144,21 @@ class APIBoardController extends BaseController
             return $this->response->setJSON($this->generateResponse($response));
         }
 
-		$data = [
-			'ID' => $arrData['ID'],
-			'position_top' => $arrData['position_top'],
-			'position_left' => $arrData['position_left'],
-		];
+        // Filter
+        $arrBaseFields = ['ID', 'position_top', 'position_left'];
+        $arrTypeSchemas = [
+            '1' => ['content', 'color', 'icon_ID'], // Board
+            '2' => ['content', 'color'], // Note
+            '3' => ['checklist'], // Checklist
+            '4' => ['content', 'color'], // Color
+            '5' => ['title', 'url', 'link_type', 'image', 'showimage', 'description'], // Link
+        ];
 
-		// Special property for: Checklist
-        if(isset($arrData['checklist']) && !empty($arrData['checklist'])){
-            $data['checklist'] = $arrData['checklist'];
-        }
+        // Create the allowed fields
+		$arrAllowedFields = array_merge($arrBaseFields, $arrTypeSchemas[$arrData['type']] ?? []);
 
-        // Special property for: Board, Note, Color
-        if(isset($arrData['content']) && !empty($arrData['content'])){
-            $data['content'] = $arrData['content'];
-        }
-
-        // Special property for: Board, Note
-        if(isset($arrData['color']) && !empty($arrData['color'])){
-            $data['color'] = $arrData['color'];
-        }
-
-        // Special property for: Board
-        if(isset($arrData['icon_ID']) && !empty($arrData['icon_ID'])){
-            $data['icon_ID'] = $arrData['icon_ID'];
-        }
+		// Process data array with the allowed fields only
+		$data = array_intersect_key($arrData, array_flip($arrAllowedFields));
 
         // Get model
         $model = CardLibrary::getCardModelByID($arrData['type']);

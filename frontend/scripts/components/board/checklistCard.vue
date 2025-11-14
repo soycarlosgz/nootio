@@ -71,7 +71,7 @@
 
 	onMounted(() => {
 
-		if(card.checklist == ''){
+		if(!card.checklist){
 			checklist.value.push(generateItem());
 		}else{
 			checklist.value = JSON.parse(card.checklist);

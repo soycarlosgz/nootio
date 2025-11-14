@@ -18,6 +18,10 @@ class ColorModel extends Model
         'position_left',
     ];
 
+    protected $tableFields = [
+		'color',
+	];
+
     public function createCard($rawData){
 
         $data = [
@@ -29,7 +33,7 @@ class ColorModel extends Model
 
         $this->db->table('card_color')
             ->insert([
-                'content'   => $rawData['content'],
+                'color'   => $rawData['color'] ?? '',
                 'card_ID' => $entityID,
             ]);
 
@@ -50,12 +54,13 @@ class ColorModel extends Model
             ->update();
 
         // Note table
-        $this->db->table('card_color')
-        	->where('card_ID', $ID)
-            ->set([
-                'content' => $rawData['content'],
-            ])
-            ->update();
+        $arrDataToUpdate = array_intersect_key($rawData, array_flip($this->tableFields));
+		if (!empty($arrDataToUpdate)) {
+			$this->db->table('card_color')
+				->where('card_ID', $ID)
+				->set($arrDataToUpdate)
+				->update();
+		}
 	}
 
     public function deleteCard($ID){
