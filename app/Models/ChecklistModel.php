@@ -55,7 +55,7 @@ class ChecklistModel extends Model
         $this->db->table('card_checklist')
             ->where('card_ID', $ID)
             ->set([
-                'checklist'   => $rawData['content']
+                'checklist'   => $rawData['checklist']
             ])
             ->update();
 	}

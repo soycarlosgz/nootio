@@ -74,37 +74,83 @@ class BoardModel extends Model
             return null;
         }
 
-        $arrCards = $this->select(
-            $this->table . '.ID,
-            CASE
-                WHEN type = 1 THEN cb.content
-                WHEN type = 2 THEN cn.content
-                WHEN type = 3 THEN cc.checklist
-                WHEN type = 4 THEN ccl.content
-                ELSE NULL
-            END as content,
-            type,
-            parent_id,
-            position_top,
-            position_left,
-            CASE
-                WHEN type = 1 THEN cb.color
-                WHEN type = 2 THEN cn.color
-                ELSE NULL
-            END as color,
-            i.ID as icon_ID,
-            i.filename as icon_filename,
-            guid', false
-            )
-            ->where('parent_id', $ID)
-            ->join('card_board cb', $this->table . '.ID = cb.card_ID', 'LEFT')
-            ->join('card_note cn', $this->table . '.ID = cn.card_ID', 'LEFT')
-            ->join('card_checklist cc', $this->table . '.ID = cc.card_ID', 'LEFT')
-            ->join('card_color ccl', $this->table . '.ID = ccl.card_ID', 'LEFT')
-            ->join('icons i', 'cb.icon_id = i.ID', 'LEFT')
-            ->findAll();
+        // Get all cards from board
+        $arrCardsBase = $this->select('*')
+        ->where('parent_id', $ID)
+        ->findAll();
 
-            return $arrCards;
+        // Group them by type;
+        $cardsByType = [];
+		foreach ($arrCardsBase as $card) {
+			$cardsByType[$card->type][$card->ID] = $card->ID;
+		}
+
+		// Now We get the individual card type data
+
+		// Checklists
+		if(!empty($cardsByType[1])){
+			$arrBoards = $this->db->table('card_board')
+				->whereIn('card_id', $cardsByType[1] ?? [])
+				->get()->getResult();
+		}
+
+		// Checklists
+		if(!empty($cardsByType[2])){
+			$arrNotes = $this->db->table('card_note')
+				->whereIn('card_id', $cardsByType[2] ?? [])
+				->get()->getResult();
+		}
+
+        // Checklists
+        if(!empty($cardsByType[3])){
+			$arrChecklists = $this->db->table('card_checklist')
+				->whereIn('card_id', $cardsByType[3] ?? [])
+				->get()->getResult();
+        }
+
+		// Color
+		if (!empty($cardsByType[4])) {
+			$arrColors = $this->db->table('card_color')
+				->whereIn('card_id', $cardsByType[4] ?? [])
+				->get()->getResult();
+		}
+
+		// Links
+		if (!empty($cardsByType[5])) {
+			$arrLinks = $this->db->table('card_link')
+				->whereIn('card_id', $cardsByType[5] ?? [])
+				->get()->getResult();
+		}
+
+		// Merging the queries
+		$arrCards = [];
+		foreach ($arrCardsBase as $baseCard) {
+
+			// Switch per card type
+			$checkCard = match ($baseCard->type) {
+				'1' => $arrBoards,
+				'2' => $arrNotes,
+				'3' => $arrChecklists,
+				'4' => $arrColors,
+				'5' => $arrLinks
+			};
+
+			// Merge type card into base card
+			foreach($checkCard as $card){
+				if($baseCard->ID == $card->card_ID){
+
+					// Merge key and value
+					foreach ($card as $key => $value) {
+						$baseCard->$key = $value;
+					}
+					$arrCards[] = $baseCard;
+				}
+			}
+
+		}
+
+		return $arrCards;
+
     }
 
     public function createCard($rawData){

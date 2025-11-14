@@ -148,10 +148,19 @@ class APIBoardController extends BaseController
 
 		$data = [
 			'ID' => $arrData['ID'],
-			'content' => $arrData['content'],
 			'position_top' => $arrData['position_top'],
 			'position_left' => $arrData['position_left'],
 		];
+
+		// Special property for: Checklist
+        if(isset($arrData['checklist']) && !empty($arrData['checklist'])){
+            $data['checklist'] = $arrData['checklist'];
+        }
+
+        // Special property for: Board, Note, Color
+        if(isset($arrData['content']) && !empty($arrData['content'])){
+            $data['content'] = $arrData['content'];
+        }
 
         // Special property for: Board, Note
         if(isset($arrData['color']) && !empty($arrData['color'])){

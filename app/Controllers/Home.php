@@ -166,16 +166,8 @@ class Home extends BaseController
 		$arrCards = [];
 		foreach ($arrRawCards as $oCard) {
 			$oNewCard = new \stdClass();
-			$oNewIcon = new \stdClass();
 
-			$oNewCard->ID = $oCard->ID;
-			$oNewCard->content = $oCard->content;
-			$oNewCard->position_top = $oCard->position_top;
-			$oNewCard->position_left = $oCard->position_left;
-			$oNewCard->parent = $oCard->parent_id;
-			$oNewCard->color = $oCard->color;
-
-			$oNewCard->type = $oCard->type;
+			$oNewCard = clone $oCard;
 
 			$oNewCard->class = [];
 
