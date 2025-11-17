@@ -35,7 +35,7 @@
 					opacity: 0.4;
 				}
 			}
-		
+
 			.status{
 				padding-top: 3px;
 				color: teal;
@@ -54,7 +54,8 @@
 				outline: none;
 				border: none;
 				background-color: transparent;
-				flex: 1;
+				display: flex;
+				align-items: center;
 
 				&:empty{
 					&::before{
