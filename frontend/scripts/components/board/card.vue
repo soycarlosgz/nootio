@@ -20,6 +20,14 @@
 	import NoteCard from './noteCard.vue';
 	import ChecklistCard from './checklistCard.vue';
 	import ColorCard from './colorCard.vue';
+	import LinkCard from './linkCard.vue';
+
+	const componentMap = {
+      2: NoteCard,
+      3: ChecklistCard,
+      4: ColorCard,
+      5: LinkCard
+    }
 
 	const { card } = defineProps({
 		card: {
@@ -43,15 +51,6 @@
 		return strClass;
 
 	});
-
-	const componentMap = {
-      2: NoteCard,
-      3: ChecklistCard,
-      4: ColorCard
-      //9999: HeaderCard,
-      //9999: LinkCard,
-      //9999: ImageCard,
-    }
 
 	function getComponent(type) {
 		return componentMap[type] || "div" // fallback a <div>

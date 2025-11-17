@@ -8,6 +8,9 @@ use App\Models\UsersModel;
 use App\Models\IconsModel;
 use App\Libraries\CardLibrary;
 
+use DOMDocument;
+use DOMXPath;
+
 class APIBoardController extends BaseController
 {
 
@@ -150,7 +153,7 @@ class APIBoardController extends BaseController
             '2' => ['content', 'color'], // Note
             '3' => ['checklist'], // Checklist
             '4' => ['color'], // Color
-            '5' => ['title', 'url', 'link_type', 'image', 'showimage', 'description'], // Link
+            '5' => ['title', 'url', 'link_type', 'image', 'showimage', 'description', 'color'], // Link
         ];
 
         // Create the allowed fields
@@ -221,5 +224,80 @@ class APIBoardController extends BaseController
 
         return strtolower($slug);
     }
+
+    /*
+    * Endpoint to return information of an URL
+    * for the link card
+    */
+	public function urlParse(){
+
+		// https://www.youtube.com/watch?v=FdL2GorGdKc
+		$arrData = $this->request->getJSON(true);
+
+		$strURL = $arrData['url'];
+		//$strURL = 'https://www.youtube.com/watch?v=FdL2GorGdKc';
+
+		// Check embed type
+		$isYoutube = (preg_match('/youtube\.com\/watch/m', $strURL, $matches)) ? true : false;
+
+		// Curl page
+		$client = \Config\Services::curlrequest();
+        $usrAgent = 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/112.0.0.0 Safari/537.36';
+        $oPage = $client->request('GET', $strURL,[
+            'user_agent' => $usrAgent,
+            'allow_redirects' => true
+        ]);
+
+        // Extract data from curled page
+        $arrPageData = $this->extractDataFromPage($oPage->getBody());
+
+		$data = [
+			'url' => $arrData['url'],
+			'title' => $arrPageData['title'],
+			'description' => $arrPageData['description'],
+			'isYoutube' => $isYoutube,
+			'image' => $arrPageData['image']
+		];
+
+		$json = $this->generateResponse($data);
+		return $this->response->setJSON($json);
+
+	}
+
+	/*
+	* Extracts page info for the links
+	* Title, image, & description
+	*/
+	private function extractDataFromPage($strPage)
+	{
+
+		libxml_use_internal_errors(true);
+		$dom = new DOMDocument();
+		$dom->loadHTML($strPage);
+		$xpath = new DOMXPath($dom);
+
+		$getMeta = function($property) use ($xpath) {
+			$nodes = $xpath->query("//meta[@property='$property' or @name='$property']");
+			return $nodes->length ? $nodes->item(0)->getAttribute("content") : null;
+		};
+
+		$strTitle = $getMeta("og:title") ?? $getMeta("title");
+		$strDescription = $getMeta("og:description") ?? $getMeta("description");
+		$strImage = $getMeta("og:image");
+
+		if (!$strTitle) {
+			$titles = $dom->getElementsByTagName("title");
+			if ($titles->length) {
+				$strTitle = $titles->item(0)->nodeValue;
+			}
+		}
+
+		return [
+			'title' => $strTitle,
+			'description' => $strDescription,
+			'image' => $strImage
+		];
+
+	}
 
 }

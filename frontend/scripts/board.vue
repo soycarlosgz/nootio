@@ -438,8 +438,10 @@
 	* ==============================
 	*/
 	provide('updateCard', updateCard);
-	function updateCard(cardID, property, newValue) {
-		console.log('updating ' + cardID + ' ' + property + ' ' + newValue);
+	function updateCard(cardID, property, newValue, options = {}) {
+
+		const { save = true } = options;
+		console.log('updating ' + cardID + ' ' + property + ' to: ' + newValue);
 
 		// clean
 		const clean = newValue
@@ -454,7 +456,7 @@
 			if(card.ID == cardID) {
 
 				card[property] = clean;
-				saveCardData(card);
+				if (save) { saveCardData(card); }
 			}
 		})
 

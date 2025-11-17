@@ -11,8 +11,9 @@ use App\Models\ColorModel;
 
 class CardLibrary {
 
+	// Groups hardcoded for now
 	private static array $arrGroups = [
-	    'basic' => ['note', 'checklist', 'color'],
+	    'basic' => ['note', 'checklist', 'color', 'link'],
 	    'art' 	=> ['color'],
 	    'WIP'   => ['board']
 	];

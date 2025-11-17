@@ -185,7 +185,8 @@ class Home extends BaseController
 		$noteColors = [
             'default' => 'teal',
             'list' => [
-            '#cbceb2', 'teal', '#d58558', '#5882f8', '#e1dcc9', '#7cd651', '#ff94df', '#ff8d48', '#ff5757', '#ffd14d', '#777', "#86d8e1", '#51d69f', '#37cb72']
+            '#cbceb2', 'teal', '#d58558', '#5882f8', '#e1dcc9', '#7cd651', '#ff94df', '#ff8d48', '#ff5757', '#ffd14d', '#777', "#86d8e1", '#51d69f', '#37cb72'],
+            'links' => ['teal', '#353535', '#ff8d48', '#d9ffd0', '#4b3ca8']
         ];
 
 		return $noteColors;
