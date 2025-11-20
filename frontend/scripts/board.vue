@@ -36,7 +36,7 @@
 						<span v-for="tool in toolCat"
 							class="item"
 						 	:alt="tool.name"
-							@mousedown="(e) => createCard(e, tool.ID)">
+							@mousedown="(e) => createCard(e, { type : tool.ID })">
 								<i :class="tool.icon"></i>
 						</span>
 					</div>
@@ -138,14 +138,17 @@
 
 	const cards = ref(CL);
 
-	function createCard(e, type) {
+	function createCard(e, params = {}) {
+
+		if (!params.type) { console.log('type missing'); return; }
+
 		var newCard = {
 			ID : 'new',
-			type : type,
 			position_top: (e.top)?? -1000,
 			position_left: (e.left)?? -1000,
 			class: [],
-			parent_ID : BI.ID
+			parent_ID : BI.ID,
+			...params
 		}
 
 		cards.value.push(newCard);
@@ -370,19 +373,12 @@
 		console.log('\nCtrl + V detected on dash!');
 
 		// Plain Text
+		let type;
 		const text = clipboard.getData('text/plain');
 		if (text) {
 			console.log("Pasted text:\n" + text);
 
-			console.log(e);
-			let newCard = {
-				content: text,
-				type: 'pasted',
-				left: 310,
-				top: 125
-			};
-
-			createCard(newCard, 2); // 2 == 'note'
+			handleTextPaste(e, text);
 			return;
 		}
 
@@ -404,6 +400,45 @@
 			e.preventDefault(); // opcional, si quieres controlar manualmente el paste
 			return;
 		}
+
+	}
+
+	async function handleTextPaste(e, text) {
+
+		let newCard = {
+			position_left: 310,
+			position_top: 125
+		},
+			type;
+
+		try {
+
+			new URL(text);
+
+			const response = await fetch(baseUrl + "/urlParse", {
+				method: "POST",
+				headers: { "Content-Type": "application/json" },
+				body: JSON.stringify({ url: text }),
+			});
+
+			const data = await response.json();
+
+			newCard = {
+				... newCard,
+				url : text,
+				type : 5 ,
+				... data.data
+			}
+
+		} catch {
+			newCard.content = text;
+			newCard.type = 2; // 2 == 'note'
+		}
+
+		console.log('created on text paste:')
+		console.log(newCard);
+
+		createCard(e, newCard);
 
 	}
 

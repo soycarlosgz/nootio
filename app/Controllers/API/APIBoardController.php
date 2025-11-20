@@ -256,7 +256,8 @@ class APIBoardController extends BaseController
 			'title' => $arrPageData['title'],
 			'description' => $arrPageData['description'],
 			'link_type' => $link_type,
-			'image' => $arrPageData['image']
+			'image' => $arrPageData['image'],
+			'showImage' => ($arrPageData['image']) ? true : false,
 		];
 
 		$json = $this->generateResponse($data);

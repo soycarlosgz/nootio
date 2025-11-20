@@ -175,9 +175,8 @@
 		var pastedText = e.clipboardData.getData('text/plain');
 
 		e.preventDefault(); // prevents auto paste
-		console.log(link.value);
 		link.value = pastedText;
-		console.log(link.value);
+
 		console.log('Ctrl + V pasted:', pastedText);
 	}
 
