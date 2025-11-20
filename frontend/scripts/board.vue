@@ -440,22 +440,25 @@
 	provide('updateCard', updateCard);
 	function updateCard(cardID, property, newValue, options = {}) {
 
-		const { save = true } = options;
+		const { save = true, clean = true } = options;
 		console.log('updating ' + cardID + ' ' + property + ' to: ' + newValue);
 
 		// clean
-		const clean = newValue
-		    .replace(/<div>/gi, '\n')
-		    .replace(/<\/div>/gi, '')
-		    .replace(/<br\s*\/?>/gi, '\n')
-		    .replace(/\u00a0/g, ' ');
+		if (typeof newValue != 'boolean' && clean) {
+			newValue = newValue
+				.replace(/<div>/gi, '\n')
+				.replace(/<\/div>/gi, '')
+				.replace(/<br\s*\/?>/gi, '\n')
+				.replace(/\u00a0/g, ' ');
 
-		console.log('Cleaned ' + property + ' to: ' + newValue);
+			console.log('Cleaned ' + property + ' to: ' + newValue);
+
+		}
 
 		cards.value.forEach(card => {
 			if(card.ID == cardID) {
 
-				card[property] = clean;
+				card[property] = newValue;
 				if (save) { saveCardData(card); }
 			}
 		})

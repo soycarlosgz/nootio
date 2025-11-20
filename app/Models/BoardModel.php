@@ -124,6 +124,11 @@ class BoardModel extends Model
 			$arrLinks = $this->db->table('card_link')
 				->whereIn('card_id', $cardsByType[5] ?? [])
 				->get()->getResult();
+
+				// Mapping booleans
+				foreach ($arrLinks as $link) {
+					$link->showImage = (bool) $link->showImage;
+				}
 		}
 
 		// Merging the queries

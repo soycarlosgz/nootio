@@ -9,6 +9,9 @@
 			<div class="toggle_buton" @click="toggleDrowpdown('main')"><i class="fa-solid fa-gear"></i></div>
 			<div class="options_dropdown" v-show="isDropdownMainOpen">
 				<div class="options_block">
+					<div class="options_title" @click="toggleImage()">Toggle Image</div>
+				</div>
+				<div class="options_block">
 					<div class="options_title">Change Color</div>
 					<div class="options">
 						<div class="colorPick"
@@ -32,7 +35,13 @@
 			class="page-link"
 			v-else-if="card.link_type == 0 && card.url != ''"
 		>
-			case for link
+			<div class="image" v-if="card.showImage">
+				<img :src="card.image" :alt="card.title">
+			</div>
+			<a :href="card.url" target="_BLANK" class="content">
+				<div class="title">{{ card.title }}</div>
+				<div class="desc">{{ card.description }}</div>
+			</a>
 		</div>
 		<div class="no-link"
 			v-else
@@ -71,7 +80,7 @@
 		}
 	});
 
-console.log(card);
+	console.log(card);
 
 	const link = ref(card.url);
 	const isUrlValid = ref(true);
@@ -91,6 +100,9 @@ console.log(card);
 
 		var strClass = card.class.join(' ') + ' ' + 'link-wrapper';
 		strClass += (isDropdownMainOpen.value) ? ' isConfigOpen' : '';
+
+		strClass += (card.link_type == '0' && card.url == '') ? ' no-link' : '';
+		strClass += (card.link_type == '0'  && card.url != '') ? ' page' : '';
 		strClass += (card.link_type == '1') ? ' youtube' : '';
 
 		// Ignored classes
@@ -111,6 +123,10 @@ console.log(card);
 
 	function updateColor(color) {
 		updateCard(card.ID, 'color', color );
+	}
+
+	function toggleImage() {
+		updateCard(card.ID, 'showImage', !card.showImage, { clean: false } );
 	}
 
 	/* ====================
@@ -159,7 +175,9 @@ console.log(card);
 		var pastedText = e.clipboardData.getData('text/plain');
 
 		e.preventDefault(); // prevents auto paste
-		document.execCommand('insertText', false, pastedText);
+		console.log(link.value);
+		link.value = pastedText;
+		console.log(link.value);
 		console.log('Ctrl + V pasted:', pastedText);
 	}
 
@@ -185,17 +203,14 @@ console.log(card);
 		}).then(response => { return response.json();
 		}).then(data => {
 
-			let parsedInfo = data.data,
-				linktype = '0';
-			console.log(parsedInfo);
-
-			linktype = (parsedInfo.isYoutube) ? '1' : linktype;
+			let parsedInfo = data.data;
 
 			updateCard(card.ID, 'description', parsedInfo.description, { save: false });
 			updateCard(card.ID, 'url', parsedInfo.url, { save: false });
 			updateCard(card.ID, 'image', parsedInfo.image, { save: false });
 			updateCard(card.ID, 'title', parsedInfo.title, { save: false });
-			updateCard(card.ID, 'link_type', linktype );
+			updateCard(card.ID, 'showImage', true, { save: false });
+			updateCard(card.ID, 'link_type', parsedInfo.link_type );
 
 			console.log(card);
 

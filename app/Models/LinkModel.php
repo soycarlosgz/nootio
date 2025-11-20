@@ -22,6 +22,7 @@ class LinkModel extends Model
 		'url',
 		'link_type',
 		'showImage',
+		'title',
 		'image',
 		'description',
 		'color'
@@ -63,6 +64,11 @@ class LinkModel extends Model
         // Link table
         $arrDataToUpdate = array_intersect_key($rawData, array_flip($this->tableFields));
 		if (!empty($arrDataToUpdate)) {
+
+			if (isset($arrDataToUpdate['showImage'])) {
+				$arrDataToUpdate['showImage'] ? 1 : 0;
+			}
+
 			$this->db->table('card_link')
 				->where('card_ID', $ID)
 				->set($arrDataToUpdate)

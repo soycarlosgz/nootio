@@ -23,6 +23,45 @@
 		}
 	}
 
+	&.page{
+		padding: 15px 0px 0px;
+		width: 300px;
+
+		.image{
+			width: 100%;
+
+			img{
+				width: 100%;
+				display: block;
+			}
+		}
+
+		.content {
+			padding: 15px 20px;
+			font-family: 'Open Sans';
+			display: block;
+			cursor: pointer;
+			background-color: white;
+
+			*{ cursor: pointer; }
+
+			.title{
+				color: teal;
+				font-size: 18px;
+				line-height: 22px;
+				font-weight: bold;
+				margin-bottom: 10px;
+			}
+
+			.desc {
+				font-size: 15px;
+				line-height: 20px;
+				color: #888;
+				overflow: hidden;
+			}
+		}
+	}
+
 	.no-link{
 		border: 2px dashed #dcdcdc;
 		border-radius: 8px;

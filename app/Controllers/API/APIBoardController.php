@@ -106,7 +106,7 @@ class APIBoardController extends BaseController
             '2' => ['content', 'color'], // Note
             '3' => ['checklist'], // Checklist
             '4' => ['color'], // Color
-            '5' => ['title', 'url', 'link_type', 'image', 'showimage', 'description'], // Link
+            '5' => ['title', 'url', 'link_type', 'image', 'showImage', 'description'], // Link
         ];
 
         // Create the allowed fields
@@ -153,7 +153,7 @@ class APIBoardController extends BaseController
             '2' => ['content', 'color'], // Note
             '3' => ['checklist'], // Checklist
             '4' => ['color'], // Color
-            '5' => ['title', 'url', 'link_type', 'image', 'showimage', 'description', 'color'], // Link
+            '5' => ['title', 'url', 'link_type', 'image', 'showImage', 'description', 'color'], // Link
         ];
 
         // Create the allowed fields
@@ -228,34 +228,34 @@ class APIBoardController extends BaseController
     /*
     * Endpoint to return information of an URL
     * for the link card
+    * @return string (json)
     */
 	public function urlParse(){
 
-		// https://www.youtube.com/watch?v=FdL2GorGdKc
+		// https://www.youtube.com/watch?v=FdL2GorGdKc youtube
+		// https://www.artstation.com/artwork/YeG4ad artstation
 		$arrData = $this->request->getJSON(true);
 
 		$strURL = $arrData['url'];
-		//$strURL = 'https://www.youtube.com/watch?v=FdL2GorGdKc';
 
 		// Check embed type
 		$isYoutube = (preg_match('/youtube\.com\/watch/m', $strURL, $matches)) ? true : false;
+		$isArtstation = (preg_match('#artstation\.com/(?:artwork|projects)/([A-Za-z0-9]+)#', $strURL, $matches)) ? true : false;
 
-		// Curl page
-		$client = \Config\Services::curlrequest();
-        $usrAgent = 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/112.0.0.0 Safari/537.36';
-        $oPage = $client->request('GET', $strURL,[
-            'user_agent' => $usrAgent,
-            'allow_redirects' => true
-        ]);
-
-        // Extract data from curled page
-        $arrPageData = $this->extractDataFromPage($oPage->getBody());
+        // Extract data from page
+        $link_type = '0';
+		if ($isArtstation) {
+			$arrPageData = $this->extractDataFromArtstation($strURL);
+		}else{
+        	$arrPageData = $this->extractDataFromPage($strURL);
+			$link_type = $isYoutube ? '1' : $link_type;
+		}
 
 		$data = [
 			'url' => $arrData['url'],
 			'title' => $arrPageData['title'],
 			'description' => $arrPageData['description'],
-			'isYoutube' => $isYoutube,
+			'link_type' => $link_type,
 			'image' => $arrPageData['image']
 		];
 
@@ -265,11 +265,44 @@ class APIBoardController extends BaseController
 	}
 
 	/*
+	* Extracts page info for the links (artstation specific case)
+	* Title, image, & description
+	* @param $strUrl String
+	* @return array
+	*/
+	private function extractDataFromArtstation(string $strURL) {
+
+		// Extract art id
+		preg_match('#artstation\.com/(?:artwork|projects)/([A-Za-z0-9]+)#', $strURL, $m);
+		$id = $m[1];
+
+		$apiUrl = "https://www.artstation.com/projects/$id.json";
+		$json = $this->curlPage($apiUrl);
+
+		if (!$json) {
+	        return ['error' => "page $apiUrl not found"];
+	    }
+
+		$data = json_decode($json, true);
+
+		return [
+			'title' => $data['title'],
+			'description' => strip_tags($data['description']),
+			'image' => $data['cover_url'],
+			'type' => 'artstation'
+		];
+	}
+
+	/*
 	* Extracts page info for the links
 	* Title, image, & description
+	* @param $strUrl String
+	* @return array
 	*/
-	private function extractDataFromPage($strPage)
+	private function extractDataFromPage(string $strURL) : array
 	{
+
+		$strPage = $this->curlPage($strURL);
 
 		libxml_use_internal_errors(true);
 		$dom = new DOMDocument();
@@ -298,6 +331,33 @@ class APIBoardController extends BaseController
 			'image' => $strImage
 		];
 
+	}
+
+	/*
+	* Curls page for the links
+	*
+	* @param $strUrl String
+	* @return string (page)
+	*/
+	private function curlPage($strUrl) : string
+	{
+
+		$curlOptions = [
+			'headers' => [
+				'User-Agent'      => 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/124.0.0.0 Safari/537.36',
+				'Accept'          => 'text/html,application/xhtml+xml,application/xml;q=0.9,*/*;q=0.8',
+				'Accept-Language' => 'en-US,en;q=0.5',
+				'Referer'         => 'https://www.google.com/',   // Important to skip 403
+			],
+			'allow_redirects' => true,
+			'verify'          => false,
+			'timeout'         => 10,
+		];
+
+		$client = \Config\Services::curlrequest();
+		$oPage = $client->request('GET', $strUrl, $curlOptions);
+
+		return $oPage->getBody();
 	}
 
 }
