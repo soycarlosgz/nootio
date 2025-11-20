@@ -148,8 +148,6 @@
 			parent_ID : BI.ID
 		}
 
-		console.log(newCard);
-
 		cards.value.push(newCard);
 
 		// If created via mousedown
@@ -384,7 +382,7 @@
 				top: 125
 			};
 
-			createCard(newCard, 1); // 1 == 'note'
+			createCard(newCard, 2); // 2 == 'note'
 			return;
 		}
 
