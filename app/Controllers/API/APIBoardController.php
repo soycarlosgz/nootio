@@ -14,6 +14,8 @@ use DOMXPath;
 class APIBoardController extends BaseController
 {
 
+	protected $session;
+
     protected UsersModel $usersModel;
     protected IconsModel $iconsModel;
 
@@ -22,8 +24,10 @@ class APIBoardController extends BaseController
     public function __construct()
     {
 
+        $this->session = session();
+        $this->currentUser = $this->session->get('ID');
+
         $this->usersModel = new UsersModel();
-        $this->currentUser = 1;
 
         $this->iconsModel = new IconsModel();
     }
