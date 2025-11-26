@@ -9,7 +9,7 @@ header{
 	.nav-header{
 		display: flex;
 		padding: 25px 10px;
-		font-family: 'Raleway', sans-serif;;
+		font-family: 'Raleway', sans-serif;
 
 		.logo{
 		    font-size: 40px;
@@ -24,6 +24,18 @@ header{
 			margin-left: auto;
 			font-weight: bold;
     		font-size: 20px;
+		}
+
+		.logout{
+			margin-left: 10px;
+			font-size: 20px;
+			color: #CCC;
+			cursor: pointer;
+			transition: color 100ms ease-in;
+
+			&:hover{
+				color: #ff5d5d;
+			}
 		}
 	}
 

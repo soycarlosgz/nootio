@@ -57,6 +57,6 @@
 
 	// Go to board
 	function goToBoard(){
-		window.location.href = document.location.href + board.guid;
+		window.location.href = document.location.href + '/' + board.guid;
 	}
 </script>

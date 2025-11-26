@@ -4,6 +4,7 @@
 			<div class="wrapper">
 				<a class="logo"><i class="fa-solid fa-note-sticky"></i>Nootio</a>
 				<div class="user-area">Hi {{ username }}</div>
+				<i @click="logout" class="logout fa-solid fa-power-off"></i>
 			</div>
 		</div>
 		<div class="nav-breadcrumbs">
@@ -29,10 +30,19 @@
 
 	const username = sessionData.display;
 
+	const baseUrl = import.meta.env.VITE_BASE_URL;
+
     function editCurrentBoard(){
         if (currentBoardData.value.ID != 0) {
             alert('Editing title of ' + currentBoardData.value.ID + '!!');
         }
     }
+
+    function logout() {
+		fetch('/auth/logout')
+	    .then(() => {
+			window.location.href = baseUrl + '/login';
+	    });
+	}
 
 </script>

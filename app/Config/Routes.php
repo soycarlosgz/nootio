@@ -6,23 +6,40 @@ use CodeIgniter\Router\RouteCollection;
  * @var RouteCollection $routes
  */
 
-// SITE
-$routes->get('/', 'Home::index');
-$routes->get('/(:segment)', 'Home::board/$1');
+// LOGIN
+$routes->get('login', 'Login::index');
 
+// AUTH
+$routes->group('auth', function($routes) {
+	$routes->post('googleFrontend', 'Auth::googleFrontend'); // Auth (frontend based)
+	$routes->get('logout', 'Auth::logout');
+});
 
 // API
-$routes->get('api', 'API\APIBoardController::index');
-$routes->get('api/getIconsList', 'API\APIBoardController::getIconsList');
+$routes->group('api', function($routes) {
+	$routes->get('/', 'API\APIBoardController::index');
+	$routes->get('getIconsList', 'API\APIBoardController::getIconsList');
 
-// API/Boards
-$routes->post('api/createBoard', 'API\APIBoardController::createCardBoard');
-$routes->post('api/updateCardBoard', 'API\APIBoardController::updateCardBoard');
+	// API/Boards
+	$routes->post('createBoard', 'API\APIBoardController::createCardBoard');
+	$routes->post('updateCardBoard', 'API\APIBoardController::updateCardBoard');
 
-// API/Cards
-$routes->post('api/updateCardData', 'API\APIBoardController::updateCardData');
-$routes->post('api/createCard', 'API\APIBoardController::createCard');
-$routes->post('api/deleteCard', 'API\APIBoardController::deleteCard');
+	// API/Cards
+	$routes->post('updateCardData', 'API\APIBoardController::updateCardData');
+	$routes->post('createCard', 'API\APIBoardController::createCard');
+	$routes->post('deleteCard', 'API\APIBoardController::deleteCard');
 
-// API/Helpers
-$routes->post('api/urlParse', 'API\APIBoardController::urlParse');
+	// API/Links
+	$routes->post('urlParse', 'API\APIBoardController::urlParse');
+});
+
+// SITE
+
+//$routes->get('/', 'Home::index');
+//$routes->get('/profile', 'Profile::index');
+$routes->group('u', ['filter' => 'auth'], function($routes) {
+	$routes->get('(:segment)', 'Dashboard::index/$1');
+	$routes->get('(:segment)/(:segment)', 'Dashboard::board/$1/$2');
+});
+//Redirect to dashboard if user only
+//$routes->addRedirect('/(:segment)', '/');

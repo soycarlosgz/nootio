@@ -66,12 +66,12 @@
 	import { ref, watch, computed, provide } from 'vue';
 
 	import HeaderNav from './header.vue';
-	import Notebook from './components/home/notebook.vue';
+	import Notebook from './components/dashboard/notebook.vue';
 	import NoteIcon from './components/noteicon.vue';
 
-	import DeleteModal from './components/home/delete-board-modal.vue';
-	import NewModal from './components/home/new-board-modal.vue';
-	import EditModal from './components/home/edit-board-modal.vue';
+	import DeleteModal from './components/dashboard/delete-board-modal.vue';
+	import NewModal from './components/dashboard/new-board-modal.vue';
+	import EditModal from './components/dashboard/edit-board-modal.vue';
 
 
 	// Startup

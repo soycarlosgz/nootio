@@ -8,21 +8,26 @@ use App\Models\UsersModel;
 use App\Models\IconsModel;
 use App\Libraries\CardLibrary;
 
-class Home extends BaseController
+class Dashboard extends BaseController
 {
 
     protected UsersModel $usersModel;
     protected IconsModel $iconsModel;
 
+	protected $session;
     protected int $currentUser;
 
     public function __construct()
     {
 
+    	// Verify session done automatically via filters on routes
+    	$this->session = session();
+
     	$this->usersModel = new UsersModel();
-    	$this->currentUser = 1;
+    	$this->currentUser = $this->session->get('ID');
 
         $this->iconsModel = new IconsModel();
+
     }
 
     public function index(): string
@@ -80,7 +85,7 @@ class Home extends BaseController
         return view("home", $data);
     }
 
-    public function board(string $strBoard = "0")
+    public function board(string $strUser = "0", string $strBoard = "0")
     {
 
         // Get user
@@ -137,6 +142,7 @@ class Home extends BaseController
 	{
 
 		$arrBreadcrumbs = [];
+		$strUserKey = 'u/' . $this->session->get('public_key');
 
 		// If its home, return empty
 		if($arrCurrentBoard == 'home'){
@@ -147,12 +153,18 @@ class Home extends BaseController
 		$parentID = $arrCurrentBoard->parent_ID;
 		while($parentID != 0){
 			$arrParentInfo = $this->cardsModel->getBoardInfoByID($parentID);
-			array_unshift($arrBreadcrumbs, ['guid' => $arrParentInfo->guid, 'title' => $arrParentInfo->content]);
+			array_unshift($arrBreadcrumbs, [
+				'guid' => $strUserKey . '/' . $arrParentInfo->guid,
+				'title' => $arrParentInfo->content
+			]);
 			$parentID = $arrParentInfo->parent_ID;
 		}
 
 		// Add home by default, array_unshift to prepend it.
-		array_unshift($arrBreadcrumbs, ['guid' => str_replace('index.php', '', site_url()), 'title' => '<i class="fa-solid fa-house"></i>']);
+		array_unshift($arrBreadcrumbs, [
+			'guid' => str_replace('index.php', '', site_url()) . $strUserKey,
+			'title' => '<i class="fa-solid fa-house"></i>'
+		]);
 
 		// We have to reverse it becouse we added everything at the end.
 
