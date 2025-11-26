@@ -2,4 +2,42 @@
 
 header{
 
+	padding: 10px 0px;
+	border-bottom: 1px solid #dbdbdb;
+	background-color: #f6f6f6;
+
+	.wrapper{
+		margin: 0 auto;
+		width: 1080px;
+		max-width: 100vw;
+		padding: 10px 15px;
+
+		display:flex;
+		font-size: 22px;
+		font-family: 'Raleway';
+		justify-content: space-between;
+		align-items: center;
+
+		.logo{
+
+		}
+
+		.userarea{
+			display: flex;
+			gap: 15px;
+
+			.login.btn{
+				background-color: teal;
+				color: white;
+				font-size: 16px;
+				padding: 10px 20px;
+				transition: background-color 100ms ease-in;
+
+				&:hover{
+					background-color: #0a5858;
+				}
+			}
+		}
+
+	}
 }

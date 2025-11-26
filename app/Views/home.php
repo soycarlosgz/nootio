@@ -19,7 +19,7 @@
 			<a href="/login" class="login btn"> Login </a>
 		</div>
 	</div>
-<header>
+</header>
 
 <section id="hero">hero<section>
 <section id="something1">something1<section>
