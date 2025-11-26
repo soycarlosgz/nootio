@@ -82,7 +82,7 @@ class Dashboard extends BaseController
             'currentBoardData' => $currentBoardData
         ];
 
-        return view("home", $data);
+        return view("dashboard", $data);
     }
 
     public function board(string $strUser = "0", string $strBoard = "0")

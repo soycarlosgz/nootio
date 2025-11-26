@@ -41,7 +41,7 @@
     function logout() {
 		fetch('/auth/logout')
 	    .then(() => {
-			window.location.href = baseUrl + '/login';
+			window.location.href = baseUrl;
 	    });
 	}
 

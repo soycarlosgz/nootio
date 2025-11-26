@@ -6,20 +6,28 @@
 	<title><?= $title ?></title>
 	<meta name="description" content="The small framework with powerful features">
 	<link rel="stylesheet" href="<?= base_url('build/assets/'.$section.'.css') ?>">
-	<script type="module" src="<?= base_url('build/assets/'.$section.'.js') ?>"></script>
-
-	<script type="text/javascript">
-		const BX = <?= json_encode($session) ?>;
-		const BC = <?= json_encode($noteColors) ?>;
-		const BI = <?= json_encode($currentBoardData) ?>;
-		const BD = <?= json_encode($boards) ?>;
-	</script>
 
 <?= $this->endSection() ?>
 
 
 <?= $this->section('body') ?>
 
-<div id="dashboard"></div>
+<header>
+	<div class="wrapper">
+		<div class="logo">Logo</div>
+		<div class="userarea">
+			<a href="/login" class="login btn"> Login </a>
+		</div>
+	</div>
+<header>
+
+<section id="hero">hero<section>
+<section id="something1">something1<section>
+<section id="something2">something2<section>
+<section id="somethin3">somethin3<section>
+
+<footer>
+	Copy, terms, privacy and bla bla bla
+</footer>
 
 <?= $this->endSection() ?>

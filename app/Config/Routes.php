@@ -33,13 +33,14 @@ $routes->group('api', function($routes) {
 	$routes->post('urlParse', 'API\APIBoardController::urlParse');
 });
 
-// SITE
+// HOME
+$routes->get('/', 'Home::index');
 
-//$routes->get('/', 'Home::index');
-//$routes->get('/profile', 'Profile::index');
+// PROFILE
+$routes->get('/profile', 'Profile::index', ['filter' => 'auth']);
+
+// NOTES !
 $routes->group('u', ['filter' => 'auth'], function($routes) {
 	$routes->get('(:segment)', 'Dashboard::index/$1');
 	$routes->get('(:segment)/(:segment)', 'Dashboard::board/$1/$2');
 });
-//Redirect to dashboard if user only
-//$routes->addRedirect('/(:segment)', '/');
