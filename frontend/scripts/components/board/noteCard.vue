@@ -3,22 +3,12 @@
 	<div :class="strClass"
 		:style="strStyle"
 		>
-			<div class="card_config"
-				ref="dropdown"
-				@mousedown.stop>
-				<div class="toggle_buton" @click="toggleDrowpdown('main')"><i class="fa-solid fa-gear"></i></div>
-				<div class="options_dropdown" v-show="isDropdownMainOpen">
-					<div class="options_block">
-						<div class="options_title">Change Color</div>
-						<div class="options">
-							<div class="colorPick"
-								v-for="(color, index) in noteColors" :key="index"
-								:style="'background-color:' + color + ';'"
-								@click="updateColor(color)"></div>
-						</div>
-					</div>
-				</div>
-			</div>
+
+		<dropdown
+			:card-id = "card.ID"
+			:options = "options"
+		></dropdown>
+
 		<div class="note-text"
 			@mousedown.stop
 			@keydown="onKeypress"
@@ -34,6 +24,8 @@
 <script setup>
 	import { defineProps, ref, useTemplateRef, computed, inject, onMounted } from 'vue';
 
+	import Dropdown from './dropdown.vue';
+
 	/* ==========
 	*	 SETUP
 	*  ========== */
@@ -45,8 +37,14 @@
 		}
 	});
 
-	const noteColors = BC.list;
-	const color = ref(BC.default);
+	const options = [
+		{
+			type: 'list',
+			title: 'Select Color',
+			parameter: 'color',
+			choices : BC.list
+		}
+	];
 
 	onMounted(() => {
 		element.value.innerHTML = card.content ?? '';
@@ -55,8 +53,7 @@
 	const strClass = computed(() => {
 
 		var strClass = card.class.join(' ') + ' ' + 'note-wrapper';
-		strClass += (color.value != 'none') ? ' has-border ' : '';
-		strClass += (isDropdownMainOpen.value) ? 'isConfigOpen' : '';
+		strClass += (card.color != 'none') ? ' has-border ' : '';
 
 		// Ignored classes
 		strClass = strClass.replace(/invisible|moving|shouldDelete/g, "");
@@ -67,43 +64,10 @@
 
 	const strStyle = computed(() => {
 
-		var strStyle = (color.value != 'none') ? 'border-top-color: ' + color.value + ';' : '';
+		var strStyle = (card.color != 'none') ? 'border-top-color: ' + card.color + ';' : '';
 		return strStyle;
 
 	});
-
-	/* ====================
-	*	   DROPDOWNS
-	*  ==================== */
-	const isDropdownMainOpen = ref(false);
-	const dropdownElement = useTemplateRef('dropdown')
-	function toggleDrowpdown(dropdown) {
-
-		if (dropdown == 'main') {
-			isDropdownMainOpen.value = !isDropdownMainOpen.value;
-		}
-
-		// Attach listener to close dropdown on clickoutside
-		if (isDropdownMainOpen.value === true) {
-			document.addEventListener('click', handleClickOutside);
-		}
-
-	}
-
-	// Handles click outside the dropdowns
-	function handleClickOutside(e) {
-		if (dropdownElement.value && !dropdownElement.value.contains(e.target)) {
-			isDropdownMainOpen.value = false;
-			document.removeEventListener('click', handleClickOutside);
-		}
-	}
-
-	function updateColor(newColor) {
-		console.log(newColor); console.log(color.value);
-		color.value = newColor;
-		updateCard(card.ID, 'color', color.value);
-		isDropdownMainOpen.value = false;
-	}
 
 	/* ====================
 	*	 WRITING FUNCTIONS
@@ -146,7 +110,7 @@
 		}
 
 		// Save change info to parent to save (cardID, property, newValue)
-		updateCard(card.ID, 'content', element.value.innerHTML)
+		updateCard(card.ID, 'content', element.value.innerHTML);
 	}
 
 	/* =======================

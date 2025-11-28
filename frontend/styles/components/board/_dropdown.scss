@@ -1,0 +1,51 @@
+.card_config{
+		display: none;
+		position: absolute;
+		top: 9px;
+		right: 5px;
+
+		.toggle_buton{
+			color: #a1a1a1;
+			i { cursor: pointer; }
+		}
+
+		.options_dropdown{
+			position: absolute;
+			top: 22px;
+			width: 230px;
+			padding: 10px;
+		    padding-bottom: 20px;
+			background-color: white;
+			box-shadow: 0px 2px 10px -2px #00000042;
+			font-family: 'Open Sans';
+			font-size: 14px;
+			z-index:2147483646;
+
+			.options_block{
+				padding-top: 10px;
+				.options_title{
+					border-bottom: 1px solid #cfcfcf;
+					padding-bottom: 8px;
+				}
+				.options{
+					padding-top: 10px;
+					display: flex;
+					gap: 5px;
+					flex-wrap: wrap;
+
+					.colorPick{
+						width: 15px;
+						height: 15px;
+						border-radius: 3px;
+						cursor: pointer;
+						border: 2px solid white;
+						box-sizing: content-box;
+
+						&:hover{
+							border-color: black;
+						}
+					}
+				}
+			}
+		}
+	}

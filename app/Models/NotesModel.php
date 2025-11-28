@@ -17,6 +17,11 @@ class NotesModel extends Model
         'position_left',
     ];
 
+    protected $tableFields = [
+		'color',
+		'content'
+	];
+
     public function createCard($rawData){
 
         $data = [
@@ -49,14 +54,14 @@ class NotesModel extends Model
              ])
             ->update();
 
-        // Note table
-        $this->db->table('card_note')
-        	->where('card_ID', $ID)
-            ->set([
-                'content' => $rawData['content'],
-                'color'   => $rawData['color']
-            ])
-            ->update();
+            // Color table
+        $arrDataToUpdate = array_intersect_key($rawData, array_flip($this->tableFields));
+		if (!empty($arrDataToUpdate)) {
+			$this->db->table('card_note')
+				->where('card_ID', $ID)
+				->set($arrDataToUpdate)
+				->update();
+		}
 	}
 
     public function deleteCard($ID){

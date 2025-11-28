@@ -53,7 +53,7 @@ class ColorModel extends Model
              ])
             ->update();
 
-        // Note table
+        // Color table
         $arrDataToUpdate = array_intersect_key($rawData, array_flip($this->tableFields));
 		if (!empty($arrDataToUpdate)) {
 			$this->db->table('card_color')

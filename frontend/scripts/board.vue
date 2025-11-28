@@ -470,6 +470,7 @@
 	*  		 CHILDREN TOOLS
 	* ==============================
 	*/
+	// Changing data (and saving)
 	provide('updateCard', updateCard);
 	function updateCard(cardID, property, newValue, options = {}) {
 
@@ -493,6 +494,24 @@
 
 				card[property] = newValue;
 				if (save) { saveCardData(card); }
+			}
+		})
+
+	}
+
+	// Class handling
+	provide('toggleCardClass', toggleCardClass);
+	function toggleCardClass(cardID, strClass, options = {}) {
+
+		cards.value.forEach(card => {
+			if(card.ID == cardID) {
+
+				const index = card.class.indexOf(strClass);
+				if (index === -1) {
+					card.class.push(strClass);
+				} else{
+					card.class.splice(index, 1);
+				}
 			}
 		})
 
