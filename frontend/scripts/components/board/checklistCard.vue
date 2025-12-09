@@ -112,7 +112,14 @@
 	}
 
 	function deleteRow(index){
+
 		checklist.value.splice(index, 1);
+
+		// If it ended up empty, add an item
+		if (checklist.value.length == 0) {
+			checklist.value.push(generateItem());
+	 	}
+
 		updateContent();
 	}
 
