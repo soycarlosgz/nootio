@@ -3,25 +3,11 @@
 	<div :class="strClass"
 		:style="strStyle"
 		>
-		<div class="card_config"
-			ref="dropdown"
-			@mousedown.stop>
-			<div class="toggle_buton" @click="toggleDrowpdown('main')"><i class="fa-solid fa-gear"></i></div>
-			<div class="options_dropdown" v-show="isDropdownMainOpen">
-				<div class="options_block">
-					<div class="options_title" @click="toggleImage()">Toggle Image</div>
-				</div>
-				<div class="options_block">
-					<div class="options_title">Change Color</div>
-					<div class="options">
-						<div class="colorPick"
-							v-for="(color, index) in linkColors" :key="index"
-							:style="'background-color:' + color + ';'"
-							@click="updateColor(color)"></div>
-					</div>
-				</div>
-			</div>
-		</div>
+
+		<dropdown
+			:card-id = "card.ID"
+			:options = "dropdownOptions"
+		></dropdown>
 
 		<div class="youtube"
 			v-if="card.link_type == 1"
@@ -31,8 +17,8 @@
 				frameborder="0"
 				allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>
 		</div>
-		<div
-			class="page-link"
+
+		<div class="page-link"
 			v-else-if="card.link_type == 0 && card.url != ''"
 		>
 			<div class="image" v-if="card.showImage">
@@ -67,7 +53,9 @@
 </template>
 
 <script setup>
-	import { defineProps, ref, useTemplateRef, computed, watch, inject } from 'vue';
+	import { defineProps, ref, useTemplateRef, computed, watch, provide, inject } from 'vue';
+
+	import Dropdown from './dropdown.vue';
 
 	/* ==========
 	*	 SETUP
@@ -80,10 +68,34 @@
 		}
 	});
 
-	console.log(card);
-
 	const link = ref(card.url);
 	const isUrlValid = ref(true);
+
+	/* ============
+	*	 DROPDOWN
+	*  ============ */
+
+	const dropdownOptions = [
+		{
+			type: 'button',
+			title: 'Toggle Image',
+			action: 'toggleImage'
+		},
+		{
+			type: 'list',
+			title: 'Select Color',
+			action: 'update',
+			parameter: 'color',
+			choices : BC.links
+		}
+	];
+
+	const dropdownActions = { toggleImage };
+	provide('dropdownActions', dropdownActions);
+
+	/* ==================
+	*	 INIT FUNCTIONS
+	*  ================== */
 
 	watch(() => link.value,(val) => {
 		try {
@@ -99,7 +111,6 @@
 	const strClass = computed(() => {
 
 		var strClass = card.class.join(' ') + ' ' + 'link-wrapper';
-		strClass += (isDropdownMainOpen.value) ? ' isConfigOpen' : '';
 
 		strClass += (card.link_type == '0' && card.url == '') ? ' no-link' : '';
 		strClass += (card.link_type == '0'  && card.url != '') ? ' page' : '';
@@ -119,40 +130,12 @@
 
 	});
 
-	const linkColors = BC.links;
-
 	function updateColor(color) {
 		updateCard(card.ID, 'color', color );
 	}
 
 	function toggleImage() {
 		updateCard(card.ID, 'showImage', !card.showImage, { clean: false } );
-	}
-
-	/* ====================
-	*	   DROPDOWNS
-	*  ==================== */
-	const isDropdownMainOpen = ref(false);
-	const dropdownElement = useTemplateRef('dropdown')
-	function toggleDrowpdown(dropdown) {
-
-		if (dropdown == 'main') {
-			isDropdownMainOpen.value = !isDropdownMainOpen.value;
-		}
-
-		// Attach listener to close dropdown on clickoutside
-		if (isDropdownMainOpen.value === true) {
-			document.addEventListener('click', handleClickOutside);
-		}
-
-	}
-
-	// Handles click outside the dropdowns
-	function handleClickOutside(e) {
-		if (dropdownElement.value && !dropdownElement.value.contains(e.target)) {
-			isDropdownMainOpen.value = false;
-			document.removeEventListener('click', handleClickOutside);
-		}
 	}
 
 	/* ====================

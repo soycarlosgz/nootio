@@ -4,22 +4,10 @@
 		:style="strStyle"
 		>
 
-		<div class="card_config"
-			ref="dropdown"
-			@mousedown.stop>
-			<div class="toggle_buton" @click="toggleDrowpdown('main')"><i class="fa-solid fa-gear"></i></div>
-			<div class="options_dropdown" v-show="isDropdownMainOpen">
-				<div class="options_block">
-					<div class="options_title">Operations</div>
-					<div class="options">
-						<div class="option"
-							@click="addRow(), toggleDrowpdown('main')">
-								<i class="fa-solid fa-plus"></i> Nuevo elemento
-						</div>
-					</div>
-				</div>
-			</div>
-		</div>
+		<dropdown
+			:card-id = "card.ID"
+			:options = "dropdownOptions"
+		></dropdown>
 
 		<div class="check-text"
 			ref="element">
@@ -53,7 +41,9 @@
 </template>
 
 <script setup>
-	import { defineProps, ref, useTemplateRef, computed, inject, onMounted, nextTick } from 'vue';
+	import { defineProps, ref, useTemplateRef, computed, provide, inject, onMounted, nextTick } from 'vue';
+
+	import Dropdown from './dropdown.vue';
 
 	/* ==========
 	*	 SETUP
@@ -66,8 +56,25 @@
 		}
 	});
 
-
 	const checklist = ref([]);
+
+	/* ============
+	*	 DROPDOWN
+	*  ============ */
+	const dropdownOptions = [
+		{
+			type: 'button',
+			title: '<i class="fa-solid fa-plus"></i> Nuevo elemento',
+			action: 'addRow',
+		}
+	];
+
+	const dropdownActions = { addRow };
+	provide('dropdownActions', dropdownActions);
+
+	/* ==================
+	*	 INIT FUNCTIONS
+	*  ================== */
 
 	onMounted(() => {
 
@@ -82,7 +89,6 @@
 	const strClass = computed(() => {
 
 		var strClass = card.class.join(' ') + ' ' + 'checklist-wrapper ';
-		strClass += (isDropdownMainOpen.value) ? 'isConfigOpen' : '';
 
 		// Ignored classes
 		strClass = strClass.replace(/invisible|moving|shouldDelete/g, "");
@@ -90,32 +96,6 @@
 		return strClass;
 
 	});
-
-	/* ====================
-	*	   DROPDOWNS
-	*  ==================== */
-	const isDropdownMainOpen = ref(false);
-	const dropdownElement = useTemplateRef('dropdown')
-	function toggleDrowpdown(dropdown) {
-
-		if (dropdown == 'main') {
-			isDropdownMainOpen.value = !isDropdownMainOpen.value;
-		}
-
-		// Attach listener to close dropdown on clickoutside
-		if (isDropdownMainOpen.value === true) {
-			document.addEventListener('click', handleClickOutside);
-		}
-
-	}
-
-	// Handles click outside the dropdowns
-	function handleClickOutside(e) {
-		if (dropdownElement.value && !dropdownElement.value.contains(e.target)) {
-			isDropdownMainOpen.value = false;
-			document.removeEventListener('click', handleClickOutside);
-		}
-	}
 
 	/* ========================
 	*	 CHECKLIST FUNCTIONS

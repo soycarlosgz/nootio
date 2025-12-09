@@ -8,16 +8,23 @@
 
 		<div class="options_dropdown" v-show="isDropdownOpen">
 
-			<div v-for="(option, index) in options" class="options_block">
-				<div class="options_title">{{ option.title }}</div>
+			<div v-for="(option, index) in options"
+			:class="['options_block', option.title.toLowerCase().replace(/\s+/g,'') ]">
 
+				<div v-if="['list'].includes(option.type)"
+				class="options_title">{{ option.title }}</div>
 
 				<div v-if="option.type =='list'" class="options">
 					<div class="colorPick"
 						v-for="(choice, cindex) in option.choices" :key="cindex"
 						:style="'background-color:' + choice + ';'"
-						@click="doChoice(choice, option.parameter)"></div>
+						@click="doChoice(option, choice)"></div>
 				</div>
+
+				<div v-if="option.type =='button'" class="options_button"
+					@click="doChoice(option)" v-html="option.title">
+				</div>
+
 			</div>
 
 		</div>
@@ -30,7 +37,11 @@
 
 	import { defineProps, ref, useTemplateRef, inject } from 'vue';
 
-	const { cardId } = defineProps({
+	/* ==========
+	*	 SETUP
+	*  ========== */
+
+	const { cardId, options } = defineProps({
 		cardId: {
 			type: Number,
 			required: true
@@ -41,7 +52,39 @@
 		}
 	});
 
-	const noteColors = BC.list;
+	/*
+		HOW TO IMPLEMENT
+		Add at the start of the card div:
+
+		<dropdown
+			:card-id = "card.ID"
+			:options = "dropdownOptions"
+		></dropdown>
+
+		Options format on cardType:
+
+		const dropdownOptions = [
+			{
+				type: String: item/list,
+				title: String,
+				action: String for card fn or 'update'
+
+				parameter: 'color', parameter to be saved for 'update' action only
+
+				choices : array, with the list of choices for type: list
+			}
+		];
+
+		In the case that we need custom functions defined on the cardType add this:
+
+		const dropdownActions = { myFn };
+		provide('dropdownActions', dropdownActions);
+
+	*/
+
+	/* ===========
+	*	 TOGGLES
+	*  =========== */
 
 	const toggleCardClass = inject('toggleCardClass');
 
@@ -69,11 +112,24 @@
 		}
 	}
 
-	const updateCard = inject('updateCard');
-	function doChoice(choice, parameter) {
+	/* ====================
+	*	 ACTION FUNCTIONS
+	*  ==================== */
 
-		updateCard(cardId, parameter, choice);
-		isDropdownOpen.value = false;
+	const updateCard = inject('updateCard');
+	const dropdownActions = inject('dropdownActions', null);
+	function doChoice(option, choice) {
+
+		// Triggers board.vue common updateCard function
+		if (option.action == 'update' && option.parameter) {
+			updateCard(cardId, option.parameter, choice);
+			isDropdownOpen.value = false;
+
+		// Triggers an action defined on a cardType
+		} else {
+			dropdownActions[option.action]();
+		}
+
 	}
 
 </script>

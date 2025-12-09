@@ -6,7 +6,7 @@
 
 		<dropdown
 			:card-id = "card.ID"
-			:options = "options"
+			:options = "dropdownOptions"
 		></dropdown>
 
 		<div class="note-text"
@@ -37,14 +37,23 @@
 		}
 	});
 
-	const options = [
+	/* ============
+	*	 DROPDOWN
+	*  ============ */
+
+	const dropdownOptions = [
 		{
 			type: 'list',
 			title: 'Select Color',
+			action: 'update',
 			parameter: 'color',
 			choices : BC.list
 		}
 	];
+
+	/* ==================
+	*	 INIT FUNCTIONS
+	*  ================== */
 
 	onMounted(() => {
 		element.value.innerHTML = card.content ?? '';
