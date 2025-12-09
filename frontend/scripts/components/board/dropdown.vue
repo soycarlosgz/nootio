@@ -109,6 +109,7 @@
 		if (dropdownElement.value && !dropdownElement.value.contains(e.target)) {
 			isDropdownOpen.value = false;
 			document.removeEventListener('click', handleClickOutside);
+			toggleCardClass(cardId, 'isConfigOpen');
 		}
 	}
 

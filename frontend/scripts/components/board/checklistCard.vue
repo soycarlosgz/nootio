@@ -64,7 +64,7 @@
 	const dropdownOptions = [
 		{
 			type: 'button',
-			title: '<i class="fa-solid fa-plus"></i> Nuevo elemento',
+			title: '<i class="fa-solid fa-plus"></i>Nuevo elemento',
 			action: 'addRow',
 		}
 	];

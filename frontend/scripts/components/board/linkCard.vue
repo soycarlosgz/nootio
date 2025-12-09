@@ -78,7 +78,7 @@
 	const dropdownOptions = [
 		{
 			type: 'button',
-			title: 'Toggle Image',
+			title: '<i class="fa-solid fa-toggle-off"></i>Toggle Image',
 			action: 'toggleImage'
 		},
 		{

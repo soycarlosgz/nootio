@@ -6,12 +6,17 @@
 
 	.toggle_buton{
 		color: #a1a1a1;
+		background-color: white;
+		padding: 5px;
+		border-radius: 50%;
+
 		i { cursor: pointer; }
 	}
 
 	.options_dropdown{
 		position: absolute;
-		top: 22px;
+		top: 13px;
+		left: 13px;
 		width: 230px;
 		padding: 10px;
 		background-color: white;
@@ -53,9 +58,9 @@
 				color: #333;
 				display: flex;
 				align-items: center;
+				cursor: pointer;
 
 				&:hover{
-					cursor: pointer;
 					color: teal;
 				}
 
