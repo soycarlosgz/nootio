@@ -4,6 +4,8 @@
 		:style="strStyle"
 		>
 
+		<loading v-if="isloading"></loading>
+
 		<dropdown
 			:card-id = "card.ID"
 			:options = "dropdownOptions"
@@ -56,6 +58,7 @@
 	import { defineProps, ref, useTemplateRef, computed, watch, provide, inject } from 'vue';
 
 	import Dropdown from './dropdown.vue';
+	import Loading from '../loading.vue';
 
 	/* ==========
 	*	 SETUP
@@ -70,6 +73,8 @@
 
 	const link = ref(card.url);
 	const isUrlValid = ref(true);
+
+	const isloading = ref(false);
 
 	/* ============
 	*	 DROPDOWN
@@ -98,10 +103,15 @@
 	*  ================== */
 
 	watch(() => link.value,(val) => {
+
+		if (link.value == '') {
+			isUrlValid.value = true;
+			return;
+		}
+
 		try {
 			new URL(link.value);
 			isUrlValid.value = true;
-			console.log('all good')
 			fetchLink();
 		} catch {
 			isUrlValid.value = false;
@@ -171,7 +181,8 @@
 	const updateContent = debounce(() => doUpdateContent(), 300);
 	const baseUrl = import.meta.env.VITE_API_URL;
 	function fetchLink() {
-		//https://www.youtube.com/watch?v=FdL2GorGdKc
+
+		isloading.value = true;
 
 		// Fetch Url
 		fetch(baseUrl + "/urlParse", {
@@ -195,6 +206,7 @@
 			updateCard(card.ID, 'link_type', parsedInfo.link_type );
 
 			console.log(card);
+			isloading.value = false;
 
 		});
 
