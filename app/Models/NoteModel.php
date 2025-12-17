@@ -20,6 +20,8 @@ class NoteModel extends Model
     protected $tableFields = [
 		'content',
 		'color',
+		'width',
+		'height'
 	];
 
     public function createCard($rawData){

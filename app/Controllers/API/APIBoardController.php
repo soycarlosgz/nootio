@@ -154,7 +154,7 @@ class APIBoardController extends BaseController
         $arrBaseFields = ['ID', 'position_top', 'position_left'];
         $arrTypeSchemas = [
             '1' => ['content', 'color', 'icon_ID', 'guid'], // Board
-            '2' => ['content', 'color'], // Note
+            '2' => ['content', 'color', 'width', 'height'], // Note
             '3' => ['checklist'], // Checklist
             '4' => ['color'], // Color
             '5' => ['title', 'url', 'link_type', 'image', 'showImage', 'description', 'color'], // Link

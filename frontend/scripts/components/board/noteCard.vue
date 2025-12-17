@@ -9,6 +9,12 @@
 			:options = "dropdownOptions"
 		></dropdown>
 
+		<resize
+			:card = "card"
+			:options = "config.resize"
+			:sizes = "config.sizes"
+		></resize>
+
 		<div class="note-text"
 			@mousedown.stop
 			@keydown="onKeypress"
@@ -17,14 +23,16 @@
 			ref="element"
 			contenteditable>
 		</div>
+
 	</div>
 
 </template>
 
 <script setup>
-	import { defineProps, ref, useTemplateRef, computed, inject, onMounted } from 'vue';
+	import { defineProps, ref, useTemplateRef, computed, inject, onMounted, watch } from 'vue';
 
 	import Dropdown from './dropdown.vue';
+	import Resize from './resize.vue';
 
 	/* ==========
 	*	 SETUP
@@ -36,6 +44,23 @@
 			required: true
 		}
 	});
+
+	const config = {
+		resize: {
+			enabled: true,
+			mode: 'free'
+		},
+		sizes: {
+			minWidth: 200,
+			baseWidth: 330,
+			maxWidth: 500,
+			minHeight: 64,
+			baseHeight: 'auto',
+			maxHeight: 700
+		}
+	}
+
+	const isResized = ref(true);
 
 	/* ============
 	*	 DROPDOWN
@@ -57,12 +82,30 @@
 
 	onMounted(() => {
 		element.value.innerHTML = card.content ?? '';
+
+		if (card.width == null || card.width == 0) {
+			updateCard(card.ID, 'width', config.sizes.baseWidth, { clean: false, save: false });
+		}
+
+		if (card.height == null || card.height == 0) {
+			updateCard(card.ID, 'height', config.sizes.baseHeight, { clean: false, save: false });
+		}
+
+		if (card.width != config.sizes.baseWidth || card.height != config.sizes.baseHeight) {
+			isResized.value = true;
+		}
+
+	});
+
+	watch(() => [card.width, card.height], ([newW, newH]) => {
+		isResized.value = !(newW == config.sizes.baseWidth && newH == config.sizes.baseHeight)
 	});
 
 	const strClass = computed(() => {
 
 		var strClass = card.class.join(' ') + ' ' + 'note-wrapper';
 		strClass += (card.color != 'none') ? ' has-border ' : '';
+		strClass += (isResized.value) ? ' resized ' : '';
 
 		// Ignored classes
 		strClass = strClass.replace(/invisible|moving|shouldDelete/g, "");
@@ -74,6 +117,10 @@
 	const strStyle = computed(() => {
 
 		var strStyle = (card.color != 'none') ? 'border-top-color: ' + card.color + ';' : '';
+
+		strStyle += 'width:' + card.width + 'px;';
+		strStyle += 'height:' + card.height + 'px;';
+
 		return strStyle;
 
 	});
