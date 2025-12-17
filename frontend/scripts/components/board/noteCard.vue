@@ -29,7 +29,7 @@
 </template>
 
 <script setup>
-	import { defineProps, ref, useTemplateRef, computed, inject, onMounted, watch } from 'vue';
+	import { defineProps, ref, useTemplateRef, computed, provide, inject, onMounted, watch } from 'vue';
 
 	import Dropdown from './dropdown.vue';
 	import Resize from './resize.vue';
@@ -68,6 +68,11 @@
 
 	const dropdownOptions = [
 		{
+			type: 'button',
+			title: '<i class="fa-solid fa-toggle-off"></i>Reset Size',
+			action: 'resetSize'
+		},
+		{
 			type: 'list',
 			title: 'Select Color',
 			action: 'update',
@@ -75,6 +80,9 @@
 			choices : BC.list
 		}
 	];
+
+	const dropdownActions = { resetSize };
+	provide('dropdownActions', dropdownActions);
 
 	/* ==================
 	*	 INIT FUNCTIONS
@@ -167,6 +175,11 @@
 
 		// Save change info to parent to save (cardID, property, newValue)
 		updateCard(card.ID, 'content', element.value.innerHTML);
+	}
+
+	function resetSize() {
+		updateCard(card.ID, 'width', config.sizes.baseWidth, { clean: false });
+		updateCard(card.ID, 'height', config.sizes.baseHeight, { clean: false });
 	}
 
 	/* =======================
