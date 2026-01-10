@@ -37,7 +37,7 @@ $routes->group('api', function($routes) {
 $routes->get('/', 'Home::index');
 
 // PROFILE
-$routes->get('/profile', 'Profile::index', ['filter' => 'auth']);
+$routes->get('/myprofile', 'Profile::index', ['filter' => 'auth']);
 
 // NOTES !
 $routes->group('u', ['filter' => 'auth'], function($routes) {

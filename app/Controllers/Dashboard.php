@@ -5,14 +5,12 @@ namespace App\Controllers;
 use App\Controllers\BaseController;
 
 use App\Models\UsersModel;
-use App\Models\IconsModel;
 use App\Libraries\CardLibrary;
 
 class Dashboard extends BaseController
 {
 
     protected UsersModel $usersModel;
-    protected IconsModel $iconsModel;
 
 	protected $session;
     protected int $currentUser;
@@ -25,8 +23,6 @@ class Dashboard extends BaseController
 
     	$this->usersModel = new UsersModel();
     	$this->currentUser = $this->session->get('ID');
-
-        $this->iconsModel = new IconsModel();
 
     }
 

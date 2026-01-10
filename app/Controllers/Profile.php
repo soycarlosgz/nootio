@@ -5,11 +5,13 @@ namespace App\Controllers;
 use App\Controllers\BaseController;
 
 use App\Models\UsersModel;
+use App\Models\IconsModel;
 
 class Profile extends BaseController
 {
 
 	protected UsersModel $usersModel;
+	protected IconsModel $iconsModel;
 
 	protected $session;
 	protected int $currentUser;
@@ -17,24 +19,25 @@ class Profile extends BaseController
 	public function __construct()
     {
 
-    	$this->usersModel = new UsersModel();
+		$this->session = session();
 
-     	$this->session = session();
-      	$this->currentUser = $this->session->get('ID');
+		$this->usersModel = new UsersModel();
+		$this->currentUser = $this->session->get('ID');
+
+		$this->iconsModel = new IconsModel();
 
     }
 
 	public function index(): string
 	{
 
-		$user = $this->usersModel->getUsers($this->currentUser);
-
-		unset($user->ID);
+		// Get user
+        $user = $this->usersModel->getUsers($this->currentUser);
 
 		//Data
         $data = [
-            "title" => "Nootio | Homepage",
-            "description" => "The home of the Notes",
+            "title" => "Nootio | " . $user->username,
+            "description" => "My profile",
             "user"		=> $user,
             "section" => "profile", // for assets (css/js)
         ];

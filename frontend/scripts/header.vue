@@ -3,7 +3,7 @@
 		<div class="nav-header">
 			<div class="wrapper">
 				<a class="logo"><i class="fa-solid fa-note-sticky"></i>Nootio</a>
-				<div class="user-area">Hi {{ username }}</div>
+				<a href="/myprofile" class="user-area">Hi {{ username }}</a>
 				<i @click="logout" class="logout fa-solid fa-power-off"></i>
 			</div>
 		</div>

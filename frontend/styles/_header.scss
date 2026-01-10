@@ -23,7 +23,13 @@ header{
 		.user-area{
 			margin-left: auto;
 			font-weight: bold;
-    		font-size: 20px;
+			font-size: 20px;
+			color: #222;
+			transition: color 100ms ease-in;
+
+			&:hover{
+				color: teal;
+			}
 		}
 
 		.logout{
