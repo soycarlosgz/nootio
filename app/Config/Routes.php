@@ -31,6 +31,9 @@ $routes->group('api', function($routes) {
 
 	// API/Links
 	$routes->post('urlParse', 'API\APIBoardController::urlParse');
+
+	// API/USER
+	$routes->post('updateProfile', 'API\APIBoardController::updateProfile');
 });
 
 // HOME

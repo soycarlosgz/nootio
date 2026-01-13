@@ -365,4 +365,31 @@ class APIBoardController extends BaseController
 		return $oPage->getBody();
 	}
 
+	/* ======================
+			USER STUFF
+	====================== */
+	function updateProfile(){
+
+		$arrRawData = $this->request->getJSON(true);
+
+		// Validate if its the actual user
+		if ($arrRawData['ID'] != $this->currentUser ){
+			$json = $this->generateResponse('You do not have permission to edit the selected user, this will be reported.');
+			return $this->response->setJSON($json);
+		}
+
+		// Create data
+		$arrData = [
+			'ID' => $this->currentUser,
+			'displaytitle' => $arrRawData['displaytitle'],
+			'email' => $arrRawData['email'],
+		];
+
+		// Update
+		$this->usersModel->updateUserData($arrData);
+
+		$json = $this->generateResponse($arrData);
+		return $this->response->setJSON($json);
+	}
+
 }

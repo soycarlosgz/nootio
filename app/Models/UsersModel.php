@@ -10,7 +10,7 @@ class UsersModel extends Model
 
     protected $allowedFields = [
         'username',
-        'dispplaytitle',
+        'displaytitle',
         'google_id',
         'email',
         'public_key'
@@ -47,12 +47,12 @@ class UsersModel extends Model
 	{
 		if ($id === false || $google_id === false) {
 			return ['error' => 'no email or valid google_id provided'];
-        }
+		}
 
-        $this->where('ID', $id)
-        	->set([
-				'google_id' => $google_id,
-             ])->update();
+		$this->where('ID', $id)
+			->set([
+			'google_id' => $google_id,
+		])->update();
 
 	}
 
@@ -108,6 +108,16 @@ class UsersModel extends Model
 	    }
 
 	    return $finalUsername;
+	}
+
+	public function updateUserData($arrData){
+
+		$this->where('ID', $arrData['ID'])
+			->set([
+			'displaytitle' => $arrData['displaytitle'],
+			//'email' => $arrData['email']
+		])->update();
+
 	}
 
 }

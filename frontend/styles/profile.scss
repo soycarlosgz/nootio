@@ -5,10 +5,11 @@ body{
 }
 
 #profile{
-	padding: 20px;
-	margin: 60px auto;
-	max-width: 700px;
-	height: 670px;
+	padding: 10px;
+    margin: 20px auto;
+    height: 95dvh;
+    width: 100%;
+    max-width: 900px;
 
 	.loading{
 		position: absolute;
@@ -43,30 +44,60 @@ body{
 		flex-direction: column;
 
 		.headline{
+			position: relative;
 			background-color: teal;
 			color: white;
 			font-family: 'Lato' ,sans-serif;
-			padding: 10px 20px;
+			padding: 30px 0px 30px 30px;
 			display: flex;
-			align-items: center;
+			align-items: end;
 
 			i.logo{
-				font-size: 40px;
+				font-size: 75px;
 				margin-right: 20px;
 			}
 
 			h2{
-				font-size: 23px;
+				font-size: 18px;
 
 				span{
-					font-weight: bold;
+					font-weight: 400;
+					display: block;
+					font-size: 50px;
+					line-height: 16px;
+					padding: 7px 0px 15px;
 				}
 			}
 
-			a{
+			.header_links{
 				margin-left: auto;
-				font-size:30px;
-				color: #003636;
+				width: 40px;
+				height: 100%;
+				position: relative;
+
+				a{
+					font-family: 'Raleway';
+					padding: 6px 13px;
+					font-size: 16px;
+					line-height: 10px;
+					background: #002f2f;
+					color: white;
+					display: flex;
+					align-items: end;
+					white-space: nowrap;
+					width: 250px;
+					white-space: nowrap;
+					transition: margin-left 200ms ease-in;
+
+					i{
+						font-size: 14px;
+						padding-right: 12px;
+					}
+
+					&:hover{
+						margin-left: -210px;
+					}
+				}
 			}
 		} // headline
 
@@ -115,6 +146,11 @@ body{
 					border-radius: 10px;
 					background-color: #eff6f9;
 					margin-bottom: 15px;
+					width: 60%;
+
+					&.invalid{
+						background-color: #ffcaca;
+					}
 
 					legend{
 						padding-bottom: 10px;
@@ -126,6 +162,10 @@ body{
 						border: none;
 						border-bottom: 1px solid #d0d0d0;
 						font-size: 16px;
+
+						&:disabled{
+							background: #acb7bb;
+						}
 					}
 
 					&.google{
@@ -178,6 +218,11 @@ body{
 							&:hover{
 								background-color: #ff5d5d;
 							}
+						}
+
+						&.invalid{
+							background-color: #bfbfbf;
+							color: grey;
 						}
 					}
 				}
