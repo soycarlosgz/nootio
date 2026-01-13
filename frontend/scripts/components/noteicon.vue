@@ -1,5 +1,9 @@
 <template>
-    <span :class="iconClass" v-html="svgContent"></span>
+	<span
+		:class="iconClass"
+		:style="{'color': iconColor}"
+		v-html="svgContent"
+	></span>
 </template>
 
 <script setup>
@@ -13,8 +17,9 @@ import { ref } from 'vue';
 */
 
 const props = defineProps({
-    iconClass: String,
-    icon: Object
+	iconClass: String,
+	icon: Object,
+	iconColor: String
 })
 
 const svgContent = ref('');

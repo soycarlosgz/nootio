@@ -3,8 +3,20 @@
 		<div class="nav-header">
 			<div class="wrapper">
 				<a class="logo"><i class="fa-solid fa-note-sticky"></i>Nootio</a>
-				<a href="/myprofile" class="user-area">Hi {{ username }}</a>
-				<i @click="logout" class="logout fa-solid fa-power-off"></i>
+				<div class="user-area">
+					<NoteIcon
+						icon-color="#f1ba2a"
+						:icon-class="['level icon']"
+						:icon="level_icon">
+					</NoteIcon>
+					<NoteIcon
+						:icon-class="['user icon']"
+						:icon="user_icon">
+					</NoteIcon>
+					<a href="/myprofile" class="user-profile">
+						Hi {{ username }}</a>
+					<i @click="logout" class="logout fa-solid fa-power-off"></i>
+				</div>
 			</div>
 		</div>
 		<div class="nav-breadcrumbs">
@@ -22,6 +34,9 @@
 </template>
 
 <script setup>
+
+	import NoteIcon from './components/noteicon.vue';
+
 	import { ref } from 'vue';
 
 	const sessionData = BX;
@@ -29,6 +44,10 @@
 	const arrBreadcrumbs = BI.Tree;
 
 	const username = sessionData.display;
+	const level = sessionData.level;
+
+	const level_icon = sessionData.user_icon;
+	const user_icon = sessionData.user_icon;
 
 	const baseUrl = import.meta.env.VITE_BASE_URL;
 

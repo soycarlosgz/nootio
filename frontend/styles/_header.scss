@@ -22,18 +22,27 @@ header{
 
 		.user-area{
 			margin-left: auto;
-			font-weight: bold;
-			font-size: 20px;
-			color: #222;
-			transition: color 100ms ease-in;
+			display: flex;
+			gap: 10px;
 
-			&:hover{
-				color: teal;
+			.icon{
+				display: block;
+				width: 20px;
+			}
+
+			.user-profile{
+				font-weight: bold;
+				font-size: 20px;
+				color: #222;
+				transition: color 100ms ease-in;
+
+				&:hover{
+					color: teal;
+				}
 			}
 		}
 
 		.logout{
-			margin-left: 10px;
 			font-size: 20px;
 			color: #CCC;
 			cursor: pointer;

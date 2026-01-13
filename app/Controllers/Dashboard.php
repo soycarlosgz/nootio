@@ -29,7 +29,7 @@ class Dashboard extends BaseController
     public function index(): string
     {
         // Get user
-        $user = $this->usersModel->getUsers($this->currentUser);
+        $user = $this->usersModel->getUser($this->currentUser);
 
         // Board
         $boardsModel = CardLibrary::getCardModelByKey('board');
@@ -66,14 +66,20 @@ class Dashboard extends BaseController
 
         //Data
         $data = [
-            "boards" => $arrBoardData,
-            "title" => "Nootio | Home",
-            "description" => "The home of the Notes",
-            "section" => "dashboard", // for assets (css/js)
-            "noteColors" => $noteColors,
-            "session" => [
-                "username" => $user->username,
-                "display" => $user->displaytitle,
+			"boards" => $arrBoardData,
+			"title" => "Nootio | Home",
+			"description" => "The home of the Notes",
+			"section" => "dashboard", // for assets (css/js)
+			"noteColors" => $noteColors,
+			"session" => [
+				"username" => $user->username,
+				"display" => $user->displaytitle,
+				"user_icon" => [
+					"ID" => $user->icon_id,
+					"filename" => $user->icon_filename,
+					"title" => $user->icon_title
+				],
+				"level" => $user->level
             ],
             'currentBoardData' => $currentBoardData
         ];
@@ -85,7 +91,7 @@ class Dashboard extends BaseController
     {
 
         // Get user
-        $user = $this->usersModel->getUsers($this->currentUser);
+        $user = $this->usersModel->getUser($this->currentUser);
 
         $boardsModel = CardLibrary::getCardModelByKey('board');
         $arrCurrentBoard = $boardsModel->getBoardByGUID($strBoard);
@@ -120,8 +126,14 @@ class Dashboard extends BaseController
             "noteColors" => $noteColors,
             "toolbox" => $arrToolbox,
             "session" => [
-                "username" => $user->username,
-                "display" => $user->displaytitle,
+				"username" => $user->username,
+				"display" => $user->displaytitle,
+				"user_icon" => [
+					"ID" => $user->icon_id,
+					"filename" => $user->icon_filename,
+					"title" => $user->icon_title
+				],
+				"level" => $user->level
             ],
             "currentBoardData" => $currentBoardData,
             "cardList" => $arrCards

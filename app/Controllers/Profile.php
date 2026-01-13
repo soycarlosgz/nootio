@@ -32,7 +32,7 @@ class Profile extends BaseController
 	{
 
 		// Get user
-        $user = $this->usersModel->getUsers($this->currentUser);
+        $user = $this->usersModel->getUser($this->currentUser);
 
 		//Data
         $data = [

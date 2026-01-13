@@ -16,13 +16,18 @@ class UsersModel extends Model
         'public_key'
     ];
 
-    public function getUsers($id = false)
+    public function getUser($id = false)
     {
         if ($id === false) {
-            return $this->findAll();
+            return;
         }
 
-        return $this->where(['ID' => $id])->asObject()->first();
+        $arrUser = $this->select($this->table . '.ID, username, displaytitle, level, email, public_key, i.ID as icon_id, i.filename as icon_filename, i.title as icon_title')
+        	->where([$this->table . '.ID' => $id])
+        	->join('icons i', $this->table . '.icon = i.ID', 'LEFT')
+        	->asObject()->first();
+
+        return $arrUser;
     }
 
     public function getUserByGoogle($id = false)
