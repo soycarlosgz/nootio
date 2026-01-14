@@ -24,7 +24,7 @@
 						<div class="board_icon" :style="'background-color:' + data.color">
 							<NoteIcon v-if="data.icon.ID"
 								:key="data.icon.ID"
-								icon-class="icon_area"
+								class="icon_area"
 								:icon="data.icon">
 							</NoteIcon>
 						</div>

@@ -77,7 +77,9 @@ class Dashboard extends BaseController
 				"user_icon" => [
 					"ID" => $user->icon_id,
 					"filename" => $user->icon_filename,
-					"title" => $user->icon_title
+					"title" => $user->icon_title,
+					'color' => $user->icon_color,
+					'bg_color' => $user->icon_bg_color,
 				],
 				"level" => $user->level
             ],
@@ -131,7 +133,9 @@ class Dashboard extends BaseController
 				"user_icon" => [
 					"ID" => $user->icon_id,
 					"filename" => $user->icon_filename,
-					"title" => $user->icon_title
+					"title" => $user->icon_title,
+					'color' => $user->icon_color,
+					'bg_color' => $user->icon_bg_color,
 				],
 				"level" => $user->level
             ],

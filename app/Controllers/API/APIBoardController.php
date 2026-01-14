@@ -368,7 +368,7 @@ class APIBoardController extends BaseController
 	/* ======================
 			USER STUFF
 	====================== */
-	function updateProfile(){
+	function updateProfileData(){
 
 		$arrRawData = $this->request->getJSON(true);
 
@@ -387,6 +387,31 @@ class APIBoardController extends BaseController
 
 		// Update
 		$this->usersModel->updateUserData($arrData);
+
+		$json = $this->generateResponse($arrData);
+		return $this->response->setJSON($json);
+	}
+
+	function updateProfileIcon(){
+
+		$arrRawData = $this->request->getJSON(true);
+
+		// Validate if its the actual user
+		if ($arrRawData['ID'] != $this->currentUser ){
+			$json = $this->generateResponse('You do not have permission to edit the selected user, this will be reported.');
+			return $this->response->setJSON($json);
+		}
+
+		// Create data
+		$arrData = [
+			'ID' => $this->currentUser,
+			'icon' => $arrRawData['icon_ID'],
+			'icon_color' => $arrRawData['icon_color'],
+			'icon_bg_color' => $arrRawData['icon_bg_color'],
+		];
+
+		// Update
+		$this->usersModel->updateUserIcon($arrData);
 
 		$json = $this->generateResponse($arrData);
 		return $this->response->setJSON($json);

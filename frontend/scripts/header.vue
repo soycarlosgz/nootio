@@ -5,12 +5,15 @@
 				<a class="logo"><i class="fa-solid fa-note-sticky"></i>Nootio</a>
 				<div class="user-area">
 					<NoteIcon
+						icon-background-color="transparent"
 						icon-color="#f1ba2a"
-						:icon-class="['level icon']"
+						:class="['level icon']"
 						:icon="level_icon">
 					</NoteIcon>
 					<NoteIcon
-						:icon-class="['user icon']"
+						:icon-background-color="user_icon.bg_color"
+						:icon-color="user_icon.color"
+						:class="['user icon']"
 						:icon="user_icon">
 					</NoteIcon>
 					<a href="/myprofile" class="user-profile">

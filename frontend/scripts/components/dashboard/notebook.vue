@@ -8,7 +8,7 @@
 
 		<div class="board_icon" :style="'background-color:' + board.color">
 			<NoteIcon v-if="board.icon.filename"
-				icon-class="icon_area"
+				class="icon_area"
 				:key="board.icon.ID"
 				:icon="board.icon">
 			</NoteIcon>

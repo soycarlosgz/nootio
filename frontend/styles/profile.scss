@@ -45,19 +45,27 @@ body{
 
 		.headline{
 			position: relative;
-			background-color: teal;
-			color: white;
+			background-color: #f3f3f3;
 			font-family: 'Lato' ,sans-serif;
 			padding: 30px 0px 30px 30px;
 			display: flex;
 			align-items: end;
 
-			i.logo{
-				font-size: 75px;
+			.icon{
+				width: 75px;
+				height: 75px;
+				border-radius: 50%;
 				margin-right: 20px;
+				display: flex;
+				justify-content: center;
+
+				svg{
+					width: 70%;
+				}
 			}
 
 			h2{
+				color: #333;
 				font-size: 18px;
 
 				span{
@@ -65,7 +73,7 @@ body{
 					display: block;
 					font-size: 50px;
 					line-height: 16px;
-					padding: 7px 0px 15px;
+					padding: 12px 0px 15px;
 				}
 			}
 
@@ -77,10 +85,12 @@ body{
 
 				a{
 					font-family: 'Raleway';
-					padding: 6px 13px;
+					padding: 12px 12px;
 					font-size: 16px;
+					border-top-left-radius: 5px;
+					border-bottom-left-radius: 5px;
 					line-height: 10px;
-					background: #002f2f;
+					background: teal;
 					color: white;
 					display: flex;
 					align-items: end;
@@ -91,7 +101,7 @@ body{
 
 					i{
 						font-size: 14px;
-						padding-right: 12px;
+						padding: 0px 10px 0px 2px;
 					}
 
 					&:hover{
@@ -107,25 +117,31 @@ body{
 			position: relative;
 
 			.sidebar{
-				background-color: #d8dce1;
+				background-color: #d3d4d9;
 				display: flex;
+				align-items: flex-start;
 				flex-direction: column;
-				padding: 40px 20px;
-				gap: 20px;
-				cursor: pointer;
+				padding: 40px 0px;
+				gap: 10px;
 				color: #333;
-				width: 150px;
-				font-family: 'Lato';
+				width: 180px;
+				font-family: 'Raleway';
 				font-size: 18px;
 
-				.active{
-					padding-left: 5px;
-					font-weight: bold;
+				.item{
+					cursor: pointer;
+					position: relative;
+					padding-left: 20px;
+					background-color: teal;
+					color: white;
+					padding: 12px 15px;
+					border-top-right-radius: 5px;
+					border-bottom-right-radius: 5px;
+					transition: padding-left 100ms ease-in;
 
-					&:before{
-						content : '.';
-						color: teal;
-						margin-right: 5px;
+					&.active{
+						padding-left: 25px;
+						font-weight: bold;
 					}
 				}
 			}
@@ -178,6 +194,74 @@ body{
 						i:nth-child(2){
 							color: #73cd6e;
 							font-size: 25px;
+						}
+					}
+
+					.color_area{
+						display: flex;
+						gap: 5px;
+
+						.color_item{
+							width: 25px;
+							height: 25px;
+							border: 2px solid transparent;
+							border-radius: 50%;
+
+							&.active{
+								border-color: #333;
+							}
+
+							&:hover{
+								cursor: pointer;
+								border-color: #666;
+							}
+						}
+					}
+
+					.bg_area{
+						display: flex;
+						gap: 5px;
+
+						.color_item{
+							width: 25px;
+							height: 25px;
+							border: 2px solid transparent;
+							border-radius: 50%;
+
+							&.active{
+								border-color: #333;
+							}
+
+							&:hover{
+								cursor: pointer;
+								border-color: #666;
+							}
+						}
+					}
+
+					.icons_area{
+						display: flex;
+						gap: 5px;
+
+						.icon{
+							padding: 5px;
+							width: 50px;
+							height: 50px;
+							border-radius: 3px;
+							border: 3px solid transparent;
+
+							&.active{
+								border-color: #333;
+							}
+
+							&:hover{
+								cursor: pointer;
+								border-color: #666;
+							}
+
+							svg{
+								width: 100%;
+							}
 						}
 					}
 				}

@@ -28,12 +28,18 @@ header{
 
 			.icon{
 				display: block;
-				width: 25px;
-				height:25px;
+				width: 30px;
+				height: 30px;
+				display: flex;
+				justify-content: center;
 
 				&.user{
 					background-color: #bce8e8;
 					border-radius: 50%;
+				}
+
+				svg{
+					width: 70%;
 				}
 			}
 

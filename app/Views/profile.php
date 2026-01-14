@@ -13,6 +13,9 @@
 
 	<script type="text/javascript">
 		const USR = <?= json_encode($user) ?>;
+		const IC = <?= json_encode($icons) ?>;
+		const ICC = <?= json_encode($icon_colors) ?>;
+		const ICB = <?= json_encode($icon_background_colors) ?>;
 	</script>
 
 <?= $this->endSection() ?>

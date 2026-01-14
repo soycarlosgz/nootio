@@ -29,7 +29,7 @@
 	                        <NoteIcon v-for="icon in arrIcons"
 								:key="icon.ID"
 	                            @click="$emit('click-changeIcon', icon)"
-	                            :icon-class="['icon_item ', {'selected' : (oEditingBoard.icon.ID == icon.ID)}]"
+	                            :class="['icon_item ', {'selected' : (oEditingBoard.icon.ID == icon.ID)}]"
 	                            :icon="icon">
 	                        </NoteIcon>
 	                    </div>

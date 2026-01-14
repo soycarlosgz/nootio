@@ -13,7 +13,10 @@ class UsersModel extends Model
         'displaytitle',
         'google_id',
         'email',
-        'public_key'
+        'public_key',
+        'icon',
+        'icon_color',
+        'icon_bg_color',
     ];
 
     public function getUser($id = false)
@@ -22,7 +25,7 @@ class UsersModel extends Model
             return;
         }
 
-        $arrUser = $this->select($this->table . '.ID, username, displaytitle, level, email, public_key, i.ID as icon_id, i.filename as icon_filename, i.title as icon_title')
+        $arrUser = $this->select($this->table . '.ID, username, displaytitle, level, email, public_key, i.ID as icon_id, i.filename as icon_filename, i.title as icon_title, icon_color, icon_bg_color')
         	->where([$this->table . '.ID' => $id])
         	->join('icons i', $this->table . '.icon = i.ID', 'LEFT')
         	->asObject()->first();

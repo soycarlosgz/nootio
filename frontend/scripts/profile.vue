@@ -2,12 +2,17 @@
 
 	<div class="wrapper">
 		<div class="headline">
-			<i class="fa-solid fa-note-sticky logo"></i>
-			<h2>My profile: <span>{{ userOriginal.username }}</span></h2>
+			<NoteIcon
+				:icon-background-color="userBase.icon.bg_color"
+				:icon-color="userBase.icon.color"
+				:class="['user icon']"
+				:icon="userBase.icon">
+			</NoteIcon>
+			<h2>{{ userBase.displaytitle }} <span>{{ userBase.username }}</span></h2>
 
 			<div class="header_links">
-				<a :href="'/u/' + userOriginal.public_key" title="Return to dashboard" class="tab">
-					<i class="fa-solid fa-house"></i> Return to Dashboard
+				<a :href="'/u/' + userBase.public_key" title="Return to dashboard" class="tab">
+					<i class="fa-solid fa-house"></i> My Dashboard
 				</a>
 			</div>
 		</div>
@@ -18,13 +23,43 @@
 			<loading v-if="isLoading"></loading>
 
 			<div class="sidebar">
-				<p @click="currentPage = 0" :class="{ 'active': currentPage == 0 }">General</p>
-				<p @click="currentPage = 1" :class="{ 'active': currentPage == 1 }">My icon</p>
-				<p @click="currentPage = 2" :class="{ 'active': currentPage == 2 }">Subscription</p>
+				<div @click="currentPage = 0" class="item"
+					:class="{ 'active': currentPage == 0 }">General</div>
+				<div @click="currentPage = 1" class="item"
+					:class="{ 'active': currentPage == 1 }">My icon</div>
+				<div @click="currentPage = 2" class="item"
+					:class="{ 'active': currentPage == 2 }">Subscription</div>
 			</div>
 			<div class="page icons" v-if="currentPage == 1">
 				<div class="icon_list">
-					icon_list
+					<fieldset class="fieldset">
+						<label>Colors:</label>
+						<div class="color_area">
+							<div class="color_item" :class="{'active' : color == currentSelectedColor}"
+								v-for="color in iconColors"
+								:style="{'background-color' : color}"
+							></div>
+						</div>
+					</fieldset>
+					<fieldset class="fieldset">
+						<label>Background:</label>
+						<div class="bg_area">
+							<div class="color_item" :class="{'active' : color == currentSelectedBackground}"
+								v-for="color in iconBackgrounds"
+								:style="{'background-color' : color}"
+							></div>
+						</div>
+					</fieldset>
+					<fieldset class="fieldset">
+						<label>Icons:</label>
+						<div class="icons_area">
+							<NoteIcon v-for="icon in icons"
+								:class="['user icon', {'active' : icon.ID == userBase.icon.ID}]"
+								icon-color="#333"
+								:icon="icon">
+							</NoteIcon>
+						</div>
+					</fieldset>
 				</div>
 				<div class="footer_area">
 					<div class="btn submit" @click="submit('icon')">Submit</div>
@@ -69,9 +104,14 @@
 <script setup>
 
 	import { ref, watch } from 'vue';
+
+	import NoteIcon from './components/noteicon.vue';
 	import Loading from './components/loading.vue';
 
 	// Init Variables
+	const icons = IC;
+	const iconColors = ICC;
+	const iconBackgrounds = ICB;
 	const userOriginal = {
 		ID: USR.ID,
 		username: USR.username,
@@ -79,9 +119,11 @@
 		level: USR.level,
 		email: USR.email,
 		google_id: USR.google_id,
-		public_key: USR.public_key
+		public_key: USR.public_key,
+		icon: USR.icon
 	};
 
+	const userBase = ref({ ...userOriginal });
 	const userEdit = ref({ ...userOriginal });
 	const currentPage = ref(0);
 
@@ -110,7 +152,7 @@
 
 	// Reset form
 	function reset() {
-		Object.assign(userEdit.value, userOriginal);
+		Object.assign(userEdit.value, userBase.value);
 	}
 
 	// Submit form
@@ -122,28 +164,25 @@
 		// Dont do anyuthing if form is not valid
 		if(!isDisplayTitleValid.value || !isEmailValid.value ){ return; }
 
-		isLoading.value = true;
+		isLoading.value = false;
+		isSaved.value = true;
 
-		setTimeout(() => {
-			isLoading.value = false;
-			isSaved.value = true;
-
-			fetch(baseUrl + "/updateProfile", {
-				method: "POST",
-				headers: {"Content-Type": "application/json",},
-				body: JSON.stringify(userEdit.value),
-			}).then(response => { return response.json();
-			}).then(data => {
-				let response = data.data;
-				console.log(data);
-			});
-
-			setTimeout(() => {
-				isSaved.value = false;
-			}, 600);
-
-		}, 600);
+		fetch(baseUrl + "/updateProfileData", {
+			method: "POST",
+			headers: {"Content-Type": "application/json",},
+			body: JSON.stringify(userEdit.value),
+		}).then(response => { return response.json();
+		}).then(data => {
+			let response = data.data;
+			console.log(data);
+			isSaved.value = false;
+			Object.assign(userBase.value, userEdit.value);
+		});
 
 	}
+
+	const currentSelectedColor = ref(USR.icon.color);
+	const currentSelectedBackground = ref(USR.icon.bg_color);
+	const currentSelectedIcon = ref(USR.icon.ID);
 
 </script>
