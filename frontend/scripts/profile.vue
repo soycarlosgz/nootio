@@ -3,10 +3,11 @@
 	<div class="wrapper">
 		<div class="headline">
 			<NoteIcon
-				:icon-background-color="userBase.icon.bg_color"
-				:icon-color="userBase.icon.color"
+				:key="iconBase.ID"
+				:icon-background-color="iconBase.bg_color"
+				:icon-color="iconBase.color"
 				:class="['user icon']"
-				:icon="userBase.icon">
+				:icon="iconBase">
 			</NoteIcon>
 			<h2>{{ userBase.displaytitle }} <span>{{ userBase.username }}</span></h2>
 
@@ -32,29 +33,43 @@
 			</div>
 			<div class="page icons" v-if="currentPage == 1">
 				<div class="icon_list">
-					<fieldset class="fieldset">
+					<fieldset class="fieldset float preview"
+						v-show="isIconChanged">
+						<label>Preview:</label>
+						<NoteIcon
+							:key="iconEdit.ID"
+							:icon-background-color="iconEdit.bg_color"
+							:icon-color="iconEdit.color"
+							:class="['preview icon']"
+							:icon="iconEdit">
+						</NoteIcon>
+					</fieldset>
+					<fieldset class="fieldset half">
 						<label>Colors:</label>
 						<div class="color_area">
-							<div class="color_item" :class="{'active' : color == currentSelectedColor}"
+							<div class="color_item" :class="{'active' : color == iconBase.color}"
 								v-for="color in iconColors"
+								@click="changeIconColor(color)"
 								:style="{'background-color' : color}"
 							></div>
 						</div>
 					</fieldset>
-					<fieldset class="fieldset">
+					<fieldset class="fieldset half">
 						<label>Background:</label>
 						<div class="bg_area">
-							<div class="color_item" :class="{'active' : color == currentSelectedBackground}"
+							<div class="color_item" :class="{'active' : color == iconBase.bg_color}"
 								v-for="color in iconBackgrounds"
+								@click="changeIconBG(color)"
 								:style="{'background-color' : color}"
 							></div>
 						</div>
 					</fieldset>
-					<fieldset class="fieldset">
+					<fieldset class="fieldset full">
 						<label>Icons:</label>
 						<div class="icons_area">
 							<NoteIcon v-for="icon in icons"
-								:class="['user icon', {'active' : icon.ID == userBase.icon.ID}]"
+								@click="changeIcon(icon)"
+								:class="['user icon', {'active' : icon.ID == iconBase.ID}]"
 								icon-color="#333"
 								:icon="icon">
 							</NoteIcon>
@@ -62,8 +77,8 @@
 					</fieldset>
 				</div>
 				<div class="footer_area">
-					<div class="btn submit" @click="submit('icon')">Submit</div>
-					<div class="btn reset" @click="reset">Reset</div>
+					<div class="btn submit" @click="submitIcon">Submit</div>
+					<div class="btn reset" @click="resetIcon">Reset</div>
 				</div>
 			</div>
 			<div class="page sub" v-else-if="currentPage == 2">
@@ -90,7 +105,7 @@
 					<i class="fa-solid fa-check saved" v-if="isSaved"></i>
 					<div
 						:class="['btn submit', {'invalid' : !(isDisplayTitleValid && isEmailValid)}]"
-						@click="submit('general')">Submit</div>
+						@click="submit">Submit</div>
 					<div
 						:class="['btn reset']"
 						@click="reset">Reset</div>
@@ -103,7 +118,7 @@
 
 <script setup>
 
-	import { ref, watch } from 'vue';
+	import { ref, computed, watch } from 'vue';
 
 	import NoteIcon from './components/noteicon.vue';
 	import Loading from './components/loading.vue';
@@ -123,9 +138,16 @@
 		icon: USR.icon
 	};
 
+
 	const userBase = ref({ ...userOriginal });
 	const userEdit = ref({ ...userOriginal });
-	const currentPage = ref(0);
+
+	const iconBase = ref({ ...userOriginal.icon });
+	const iconEdit = ref({ ...userOriginal.icon });
+
+	const currentPage = ref(1);
+
+	// USER SECTION
 
 	// Validating Display Title
 	const isDisplayTitleValid = ref(true);
@@ -181,8 +203,36 @@
 
 	}
 
-	const currentSelectedColor = ref(USR.icon.color);
-	const currentSelectedBackground = ref(USR.icon.bg_color);
-	const currentSelectedIcon = ref(USR.icon.ID);
+	// Icon Section
+	const isIconChanged = computed(() => {
+		const base = iconBase.value;
+		const edit = iconEdit.value;
+
+		return (
+			base.ID !== edit.ID ||
+			base.color !== edit.color ||
+			base.bg_color !== edit.bg_color
+		);
+	});
+
+	function changeIconColor(color){
+		iconEdit.value.color = color;
+	}
+
+	function changeIconBG(color){
+		iconEdit.value.bg_color = color;
+	}
+
+	function changeIcon(icon){
+		Object.assign(iconEdit.value, icon);
+	}
+
+	function resetIcon() {
+		Object.assign(iconEdit.value, iconBase.value);
+	}
+
+	function submitIcon(){
+		Object.assign(iconBase.value, iconEdit.value);
+	}
 
 </script>

@@ -49,7 +49,7 @@ body{
 			font-family: 'Lato' ,sans-serif;
 			padding: 30px 0px 30px 30px;
 			display: flex;
-			align-items: end;
+			align-items: center;
 
 			.icon{
 				width: 75px;
@@ -149,6 +149,7 @@ body{
 			.page{
 				padding: 20px 20px;
 				font-family: 'Open Sans', sans-serif;
+				position: relative;
 				flex-grow: 1;
 				display: flex;
 				flex-direction: column;
@@ -168,15 +169,16 @@ body{
 						background-color: #ffcaca;
 					}
 
-					legend{
-						padding-bottom: 10px;
+					label{
+						font-size: 12px;
+						font-weight: bold;
 					}
 
 					input{
 						padding: 10px;
 						flex-grow: 1;
 						border: none;
-						border-bottom: 1px solid #d0d0d0;
+						border-bottom: 4px solid #d3d4d9;
 						font-size: 16px;
 
 						&:disabled{
@@ -197,9 +199,44 @@ body{
 						}
 					}
 
+					&.full{
+						width: 100%;
+					}
+
+					&.half{
+						width: 60%;
+						max-width: 60%;
+					}
+
+					&.preview{
+						position: absolute;
+						right: 20px;
+						top: 20px;
+						width: 115px;
+						box-shadow: 3px 3px 4px #9e9e9e54;
+						background-color: #f3f3f3;
+						border: 5px solid #d3d4d9;
+
+						.icon{
+							border-radius: 50%;
+							width: 50px;
+							height: 50px;
+							margin: 0 auto;
+							display: flex;
+							justify-content: center;
+							align-items: center;
+							flex-shrink: 0;
+
+							svg{
+								width: 70%;
+							}
+						}
+					}
+
 					.color_area{
 						display: flex;
 						gap: 5px;
+						flex-wrap: wrap;
 
 						.color_item{
 							width: 25px;
@@ -221,6 +258,7 @@ body{
 					.bg_area{
 						display: flex;
 						gap: 5px;
+						flex-wrap: wrap;
 
 						.color_item{
 							width: 25px;
@@ -247,7 +285,7 @@ body{
 							padding: 5px;
 							width: 50px;
 							height: 50px;
-							border-radius: 3px;
+							border-radius: 5px;
 							border: 3px solid transparent;
 
 							&.active{
