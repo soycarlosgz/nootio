@@ -14,7 +14,7 @@ class UsersModel extends Model
         'google_id',
         'email',
         'public_key',
-        'icon',
+        'icon_ID',
         'icon_color',
         'icon_bg_color',
     ];
@@ -25,9 +25,9 @@ class UsersModel extends Model
             return;
         }
 
-        $arrUser = $this->select($this->table . '.ID, username, displaytitle, level, email, public_key, i.ID as icon_id, i.filename as icon_filename, i.title as icon_title, icon_color, icon_bg_color')
+        $arrUser = $this->select($this->table . '.ID, username, displaytitle, level, email, public_key, icon_ID as icon_id, i.filename as icon_filename, i.title as icon_title, icon_color, icon_bg_color')
         	->where([$this->table . '.ID' => $id])
-        	->join('icons i', $this->table . '.icon = i.ID', 'LEFT')
+        	->join('icons i', $this->table . '.icon_ID = i.ID', 'LEFT')
         	->asObject()->first();
 
         return $arrUser;
@@ -124,6 +124,17 @@ class UsersModel extends Model
 			->set([
 			'displaytitle' => $arrData['displaytitle'],
 			//'email' => $arrData['email']
+		])->update();
+
+	}
+
+	public function updateUserIcon($arrData){
+
+		$this->where('ID', $arrData['ID'])
+			->set([
+			'icon_ID' => $arrData['icon_ID'],
+			'icon_color' => $arrData['icon_color'],
+			'icon_bg_color' => $arrData['icon_bg_color'],
 		])->update();
 
 	}

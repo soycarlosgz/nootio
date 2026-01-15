@@ -178,12 +178,20 @@ body{
 						padding: 10px;
 						flex-grow: 1;
 						border: none;
-						border-bottom: 4px solid #d3d4d9;
+						border: 2px solid #d3d4d9;
 						font-size: 16px;
+						border-radius: 5px;
 
 						&:disabled{
-							background: #acb7bb;
+							background: #d3d4d9;
+							border: 0px;
 						}
+
+						&:focus{
+							outline: none;
+							border-color: teal;
+						}
+
 					}
 
 					&.google{

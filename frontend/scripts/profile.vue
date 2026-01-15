@@ -28,7 +28,7 @@
 					:class="{ 'active': currentPage == 0 }">General</div>
 				<div @click="currentPage = 1" class="item"
 					:class="{ 'active': currentPage == 1 }">My icon</div>
-				<div @click="currentPage = 2" class="item"
+				<div @click="currentPage = 2" class="item" v-show="false"
 					:class="{ 'active': currentPage == 2 }">Subscription</div>
 			</div>
 			<div class="page icons" v-if="currentPage == 1">
@@ -47,7 +47,7 @@
 					<fieldset class="fieldset half">
 						<label>Colors:</label>
 						<div class="color_area">
-							<div class="color_item" :class="{'active' : color == iconBase.color}"
+							<div class="color_item" :class="{'active' : color == iconEdit.color}"
 								v-for="color in iconColors"
 								@click="changeIconColor(color)"
 								:style="{'background-color' : color}"
@@ -57,7 +57,7 @@
 					<fieldset class="fieldset half">
 						<label>Background:</label>
 						<div class="bg_area">
-							<div class="color_item" :class="{'active' : color == iconBase.bg_color}"
+							<div class="color_item" :class="{'active' : color == iconEdit.bg_color}"
 								v-for="color in iconBackgrounds"
 								@click="changeIconBG(color)"
 								:style="{'background-color' : color}"
@@ -69,7 +69,7 @@
 						<div class="icons_area">
 							<NoteIcon v-for="icon in icons"
 								@click="changeIcon(icon)"
-								:class="['user icon', {'active' : icon.ID == iconBase.ID}]"
+								:class="['user icon', {'active' : icon.ID == iconEdit.ID}]"
 								icon-color="#333"
 								:icon="icon">
 							</NoteIcon>
@@ -198,7 +198,9 @@
 			let response = data.data;
 			console.log(data);
 			isSaved.value = false;
-			Object.assign(userBase.value, userEdit.value);
+			if(data.status == 200){
+				Object.assign(userBase.value, userEdit.value);
+			}
 		});
 
 	}
@@ -232,7 +234,24 @@
 	}
 
 	function submitIcon(){
-		Object.assign(iconBase.value, iconEdit.value);
+
+		isLoading.value = false;
+		isSaved.value = true;
+
+		fetch(baseUrl + "/updateProfileIcon", {
+			method: "POST",
+			headers: {"Content-Type": "application/json",},
+			body: JSON.stringify(iconEdit.value),
+		}).then(response => { return response.json();
+		}).then(data => {
+			let response = data.data;
+			console.log(data);
+			isSaved.value = false;
+			if(data.status == 200){
+				Object.assign(iconBase.value, iconEdit.value);
+			}
+		});
+
 	}
 
 </script>

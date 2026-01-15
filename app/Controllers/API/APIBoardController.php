@@ -3,6 +3,7 @@
 namespace App\Controllers\API;
 
 use App\Controllers\BaseController;
+use CodeIgniter\API\ResponseTrait;
 
 use App\Models\UsersModel;
 use App\Models\IconsModel;
@@ -13,6 +14,9 @@ use DOMXPath;
 
 class APIBoardController extends BaseController
 {
+
+	#https://codeigniter4.github.io/CodeIgniter4/libraries/validation.html#rules-for-general-use
+	use ResponseTrait;
 
 	protected $session;
 
@@ -203,11 +207,11 @@ class APIBoardController extends BaseController
     /*
     	HELPERS
     */
-    private function generateResponse($data){
+    private function generateResponse($data, $status = 200){
 
         $json =
         [
-            'status' => '200',
+            'status' => $status,
             'message' => 'ok',
             'data' => $data
         ];
@@ -378,7 +382,25 @@ class APIBoardController extends BaseController
 			return $this->response->setJSON($json);
 		}
 
-		// Create data
+		// Data Validation
+		$rules = [
+			'displaytitle' => [
+				'label' => 'Display Title',
+				'rules' => 'required|string|min_length[6]|max_length[30]|strip_tags|regex_match[/^[\p{L}\p{N}\s\.,_]+$/u]'
+			],
+			'email' => [
+				'label' => 'Email',
+				'rules' => 'required|valid_email'
+			]
+		];
+
+		// Validating data
+		if (!$this->validate($rules)) {
+			$arrErr = $this->generateResponse($this->validator->getErrors(), 400);
+			return $this->response->setJSON($arrErr);
+		}
+
+		// Create data for saving
 		$arrData = [
 			'ID' => $this->currentUser,
 			'displaytitle' => $arrRawData['displaytitle'],
@@ -396,18 +418,34 @@ class APIBoardController extends BaseController
 
 		$arrRawData = $this->request->getJSON(true);
 
-		// Validate if its the actual user
-		if ($arrRawData['ID'] != $this->currentUser ){
-			$json = $this->generateResponse('You do not have permission to edit the selected user, this will be reported.');
-			return $this->response->setJSON($json);
+		// Data Validation
+		$rules = [
+			'ID' => [
+				'label' => 'Icon ID',
+				'rules' => 'required|integer|greater_than[0]'
+			],
+			'color' => [
+				'label' => 'Icon Color',
+				'rules' => 'required|string|max_length[8]'
+			],
+			'bg_color' => [
+				'label' => 'Icon Background Color',
+				'rules' => 'required|string|max_length[8]'
+			]
+		];
+
+		// Validating icon
+		if (!$this->validate($rules)) {
+			$arrErr = $this->generateResponse($this->validator->getErrors(), 400);
+			return $this->response->setJSON($arrErr);
 		}
 
-		// Create data
+		// Create data for saving
 		$arrData = [
 			'ID' => $this->currentUser,
-			'icon' => $arrRawData['icon_ID'],
-			'icon_color' => $arrRawData['icon_color'],
-			'icon_bg_color' => $arrRawData['icon_bg_color'],
+			'icon_ID' => $arrRawData['ID'],
+			'icon_color' => $arrRawData['color'],
+			'icon_bg_color' => $arrRawData['bg_color'],
 		];
 
 		// Update
