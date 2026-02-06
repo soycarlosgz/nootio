@@ -4,6 +4,11 @@
 		:style="strStyle"
 		>
 
+		<dropdown
+			:card-id = "card.ID"
+			:options = "dropdownOptions"
+		></dropdown>
+
 		<div class="{{name}}-text"
 			@mousedown.stop
 			@keydown="onKeypress"
@@ -18,6 +23,8 @@
 
 <script setup>
 	import { defineProps, ref, useTemplateRef, computed, inject } from 'vue';
+
+	import Dropdown from './dropdown.vue';
 
 	/* ==========
 	*	 SETUP
@@ -37,6 +44,11 @@
 	/* ============
 	*	 DROPDOWN
 	*  ============ */
+
+	const dropdownOptions = [];
+
+	const dropdownActions = { };
+	provide('dropdownActions', dropdownActions);
 
 	/* ==================
 	*	 INIT FUNCTIONS

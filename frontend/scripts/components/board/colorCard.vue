@@ -3,22 +3,7 @@
 	<div :class="strClass"
 		:style="strStyle"
 		>
-			<div class="card_config"
-				ref="dropdown"
-				@mousedown.stop>
-				<div class="toggle_buton" @click="toggleDrowpdown('main')"><i class="fa-solid fa-gear"></i></div>
-				<div class="options_dropdown" v-show="isDropdownMainOpen">
-					<div class="options_block">
-						<div class="options_title">Change Color</div>
-						<div class="options">
-							<div class="colorPick"
-								v-for="(color, index) in colorColors" :key="index"
-								:style="'background-color:' + color + ';'"
-								@click="updateColor(color)"></div>
-						</div>
-					</div>
-				</div>
-			</div>
+
 		<div class="colors-area">
 			<div class="color-bar" :style="'background-color: #' + color + ';'">
 				<div class="color-text"
@@ -63,7 +48,6 @@
 
 		var strClass = card.class.join(' ') + ' color-wrapper';
 		strClass += (color.value == '') ? ' isEmpty' : '';
-		strClass += (isDropdownMainOpen.value) ? ' isConfigOpen' : '';
 
 		// Ignored classes
 		strClass = strClass.replace(/invisible|moving|shouldDelete/g, "");
@@ -78,32 +62,6 @@
 		return strStyle;
 
 	});
-
-	/* ====================
-	*	   DROPDOWNS
-	*  ==================== */
-	const isDropdownMainOpen = ref(false);
-	const dropdownElement = useTemplateRef('dropdown')
-	function toggleDrowpdown(dropdown) {
-
-		if (dropdown == 'main') {
-			isDropdownMainOpen.value = !isDropdownMainOpen.value;
-		}
-
-		// Attach listener to close dropdown on clickoutside
-		if (isDropdownMainOpen.value === true) {
-			document.addEventListener('click', handleClickOutside);
-		}
-
-	}
-
-	// Handles click outside the dropdowns
-	function handleClickOutside(e) {
-		if (dropdownElement.value && !dropdownElement.value.contains(e.target)) {
-			isDropdownMainOpen.value = false;
-			document.removeEventListener('click', handleClickOutside);
-		}
-	}
 
 	/* ====================
 	*	   FUNCTIONS
