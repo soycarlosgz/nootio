@@ -5,9 +5,15 @@
 		>
 
 		<dropdown
-			:card-id = "card.ID"
+			:card = "card"
 			:options = "dropdownOptions"
 		></dropdown>
+
+		<resize
+			:card = "card"
+			:options = "config.resize"
+			:sizes = "config.sizes"
+		></resize>
 
 		<div class="check-text"
 			ref="element">
@@ -44,6 +50,8 @@
 	import { defineProps, ref, useTemplateRef, computed, provide, inject, onMounted, nextTick } from 'vue';
 
 	import Dropdown from './dropdown.vue';
+	import Resize from './resize.vue';
+	import { useCardResizeInit } from '../../composables/useCardResize';
 
 	/* ==========
 	*	 SETUP
@@ -58,9 +66,26 @@
 
 	const checklist = ref([]);
 
+	const config = {
+		resize: {
+			enabled: true,
+			mode: 'free'
+		},
+		sizes: {
+			minWidth: 200,
+			baseWidth: 330,
+			maxWidth: 500,
+			minHeight: 64,
+			baseHeight: 'auto',
+			maxHeight: 700
+		}
+	}
+
+
 	/* ============
 	*	 DROPDOWN
 	*  ============ */
+
 	const dropdownOptions = [
 		{
 			type: 'button',
@@ -69,8 +94,9 @@
 		}
 	];
 
-	const dropdownActions = { addRow };
-	provide('dropdownActions', dropdownActions);
+	provide('dropdownContext', {
+		actions: { addRow }
+	});
 
 	/* ==================
 	*	 INIT FUNCTIONS
@@ -86,14 +112,19 @@
 
 	});
 
-	const strClass = computed(() => {
+	const strClass = computed(() => ({
+		'checklist-wrapper': true,
+		'resized': isResized.value
+	}));
 
-		var strClass = card.class.join(' ') + ' ' + 'checklist-wrapper ';
+	const strStyle = computed(() => {
 
-		// Ignored classes
-		strClass = strClass.replace(/invisible|moving|shouldDelete/g, "");
+		var strStyle = '';
 
-		return strClass;
+		strStyle += 'width:' + card.width + 'px;';
+		strStyle += 'height:' + card.height + 'px;';
+
+		return strStyle;
 
 	});
 
@@ -229,5 +260,11 @@
 			timer = setTimeout(() => { func.apply(this, args); }, timeout);
 		};
 	}
+
+	/* =======================
+	*	  RESIZE
+	*  ======================= */
+
+	const { isResized } = useCardResizeInit(card, config, updateCard)
 
 </script>

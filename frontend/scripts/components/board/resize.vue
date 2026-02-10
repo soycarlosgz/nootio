@@ -53,15 +53,21 @@
 				minWidth: 200,
 				baseWidth: 330, --> the starting one if not abled
 				maxWidth: 500,
+
 				minHeight: 64,
 				baseHeight: 64, --> the starting one if not abled, suports 'auto'
 				maxHeight: 700
 			}
 		}
 
-		3.- Add the corresponding attributes on the parent template wrapper
-		4.- Add the corresponding initial setup values on mounted for the parent
-		5.- Add the correspoinding class on the strClass parameter
+		3.- Add the corresponding include on the card:
+			import Resize from './resize.vue';
+			import { useCardResizeInit } from '../../composables/useCardResize';
+
+		4.- Add the corresponding varaible on the bottom of the card
+			const { isResized } = useCardResizeInit(card, config, updateCard)
+
+		5.- Update the corresponding strStyle initialization
 		6.- Add reset size to dropdown
 
 	*/
@@ -70,11 +76,10 @@
 	*	 RESIZE
 	*  ==================== */
 
-	const toggleCardClass = inject('toggleCardClass');
 	const updateCard = inject('updateCard');
 	function startResize(e) {
 
-	toggleCardClass(card.ID, 'isResizing');
+		updateCard(card.ID, 'isResizing', 'true', { clean: false, save: false, isState: true } );
 
 		// Left click only
 		if (e.button !== 0) return;
@@ -118,7 +123,7 @@
 			window.removeEventListener('mousemove', onMove)
 			window.removeEventListener('mouseup', onUp)
 
-			toggleCardClass(card.ID, 'isResizing');
+			updateCard(card.ID, 'isResizing', 'false', { clean: false, save: false, isState: true } );
 
 			// Final save here
 			updateCard(card.ID, 'width', newW, { clean: false } );

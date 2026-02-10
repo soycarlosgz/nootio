@@ -5,7 +5,7 @@
 		>
 
 		<dropdown
-			:card-id = "card.ID"
+			:card = "card"
 			:options = "dropdownOptions"
 		></dropdown>
 
@@ -33,6 +33,7 @@
 
 	import Dropdown from './dropdown.vue';
 	import Resize from './resize.vue';
+	import { useCardResizeInit } from '../../composables/useCardResize';
 
 	/* ==========
 	*	 SETUP
@@ -60,8 +61,6 @@
 		}
 	}
 
-	const isResized = ref(true);
-
 	/* ============
 	*	 DROPDOWN
 	*  ============ */
@@ -81,8 +80,9 @@
 		}
 	];
 
-	const dropdownActions = { resetSize };
-	provide('dropdownActions', dropdownActions);
+	provide('dropdownContext', {
+		actions: { resetSize }
+	});
 
 	/* ==================
 	*	 INIT FUNCTIONS
@@ -90,37 +90,13 @@
 
 	onMounted(() => {
 		element.value.innerHTML = card.content ?? '';
-
-		if (card.width == null || card.width == 0) {
-			updateCard(card.ID, 'width', config.sizes.baseWidth, { clean: false, save: false });
-		}
-
-		if (card.height == null || card.height == 0) {
-			updateCard(card.ID, 'height', config.sizes.baseHeight, { clean: false, save: false });
-		}
-
-		if (card.width != config.sizes.baseWidth || card.height != config.sizes.baseHeight) {
-			isResized.value = true;
-		}
-
 	});
 
-	watch(() => [card.width, card.height], ([newW, newH]) => {
-		isResized.value = !(newW == config.sizes.baseWidth && newH == config.sizes.baseHeight)
-	});
-
-	const strClass = computed(() => {
-
-		var strClass = card.class.join(' ') + ' ' + 'note-wrapper';
-		strClass += (card.color != 'none') ? ' has-border ' : '';
-		strClass += (isResized.value) ? ' resized ' : '';
-
-		// Ignored classes
-		strClass = strClass.replace(/invisible|moving|shouldDelete/g, "");
-
-		return strClass;
-
-	});
+	const strClass = computed(() => ({
+		'note-wrapper': true,
+		'has-border': card.color != 'none',
+		'resized': isResized.value
+	}));
 
 	const strStyle = computed(() => {
 
@@ -192,6 +168,12 @@
 			timer = setTimeout(() => { func.apply(this, args); }, timeout);
 		};
 	}
+
+	/* =======================
+	*	  RESIZE
+	*  ======================= */
+
+	const { isResized } = useCardResizeInit(card, config, updateCard)
 
 
 </script>

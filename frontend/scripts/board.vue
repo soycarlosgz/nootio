@@ -136,20 +136,36 @@
 	* ==============================
 	*/
 
-	const cards = ref(CL);
+	function normalizeCard(card) {
+		return {
+			...card,
+			state: {
+				moving: false,
+				invisible: false,
+				shouldDelete: false,
+				isDeleting: false,
+
+				isConfigOpen: false,
+
+				isResizing: false,
+				isRotating: false
+			}
+		}
+	}
+
+	const cards = ref(CL.map(normalizeCard))
 
 	function createCard(e, params = {}) {
 
 		if (!params.type) { console.log('type missing'); return; }
 
-		var newCard = {
+		var newCard = normalizeCard({
 			ID : 'new',
 			position_top: (e.top)?? -1000,
 			position_left: (e.left)?? -1000,
-			class: [],
 			parent_ID : BI.ID,
 			...params
-		}
+		})
 
 		cards.value.push(newCard);
 
@@ -205,8 +221,8 @@
 		let currentCardTop = (cardElement) ? cardElement.getBoundingClientRect().top : e.clientY;
 		let currentCardLeft = (cardElement) ? cardElement.getBoundingClientRect().left : e.clientX;
 
-		// Add class
-		currentMovingCard.value.class.push('moving');
+		// Change state (for internal class handling)
+		currentMovingCard.value.state.moving = true;
 
 		dragStartInfo.value = {
 			initialTop : card.position_top,
@@ -236,14 +252,10 @@
 		// Detect Trascan
 		if (elements.find(el => el.classList.contains('trashcan'))) {
 			isDeleting.value = true;
-
-			if(!currentMovingCard.value.class.includes('shouldDelete')){
-				currentMovingCard.value.class.push('shouldDelete');
-			}
-
+			currentMovingCard.value.state.shouldDelete = true;
 		} else {
 			isDeleting.value = false;
-			currentMovingCard.value.class = currentMovingCard.value.class.filter(c => c != 'shouldDelete');
+			currentMovingCard.value.state.shouldDelete = false;
 		}
 
 		// Mouse position within document
@@ -274,19 +286,19 @@
 	function onDragEnd() {
 
 		// Remove classes
-		currentMovingCard.value.class = currentMovingCard.value.class.filter(c => c != 'moving');
-		currentMovingCard.value.class = currentMovingCard.value.class.filter(c => c != 'shouldDelete');
+		currentMovingCard.value.state.moving = false;
+		currentMovingCard.value.state.shouldDelete = false;
 
 		// Deregister events
 		document.removeEventListener("mousemove", onDragMove);
-		document.removeEventListener("keyup", onDragKeyPress)
+		document.removeEventListener("keyup", onDragKeyPress);
 		document.removeEventListener("mouseup", onDragEnd);
 
 		// Perform Actions
 
 		// If droped on trashcan
 		if (isDeleting.value) {
-			currentMovingCard.value.class.push('isDeleting');
+			currentMovingCard.value.state.isDeleting = true;
 			deleteCard(currentMovingCard.value);
 			isDeleting.value = false;
 			currentMovingCard.value = null;
@@ -474,7 +486,7 @@
 	provide('updateCard', updateCard);
 	function updateCard(cardID, property, newValue, options = {}) {
 
-		const { save = true, clean = true } = options;
+		const { save = true, clean = true, isState = false } = options;
 		console.log('updating ' + cardID + ' ' + property + ' to: ' + newValue);
 
 		// clean
@@ -492,26 +504,13 @@
 		cards.value.forEach(card => {
 			if(card.ID == cardID) {
 
-				card[property] = newValue;
-				if (save) { saveCardData(card); }
-			}
-		})
-
-	}
-
-	// Class handling
-	provide('toggleCardClass', toggleCardClass);
-	function toggleCardClass(cardID, strClass, options = {}) {
-
-		cards.value.forEach(card => {
-			if(card.ID == cardID) {
-
-				const index = card.class.indexOf(strClass);
-				if (index === -1) {
-					card.class.push(strClass);
-				} else{
-					card.class.splice(index, 1);
+				if (isState) {
+					card.state[property] = newValue;
+				} else {
+					card[property] = newValue;
 				}
+
+				if (save) { saveCardData(card); }
 			}
 		})
 

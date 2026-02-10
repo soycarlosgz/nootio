@@ -4,9 +4,9 @@
 		ref="dropdown"
 		@mousedown.stop>
 
-		<div class="toggle_buton" @click="toggleDrowpdown('main')"><i class="fa-solid fa-gear"></i></div>
+		<div class="toggle_buton" @click="toggleDrowpdown()"><i class="fa-solid fa-gear"></i></div>
 
-		<div class="options_dropdown" v-show="isDropdownOpen">
+		<div class="options_dropdown" v-show="card.state.isConfigOpen">
 
 			<div v-for="(option, index) in options"
 			:class="['options_block', option.title.toLowerCase().replace(/\s+/g,'') ]">
@@ -41,9 +41,9 @@
 	*	 SETUP
 	*  ========== */
 
-	const { cardId, options } = defineProps({
-		cardId: {
-			type: Number,
+	const { card, options } = defineProps({
+		card: {
+			type: Object,
 			required: true
 		},
 		options: {
@@ -57,7 +57,7 @@
 		Add at the start of the card div:
 
 		<dropdown
-			:card-id = "card.ID"
+			:card = "card"
 			:options = "dropdownOptions"
 		></dropdown>
 
@@ -86,30 +86,28 @@
 	*	 TOGGLES
 	*  =========== */
 
-	const toggleCardClass = inject('toggleCardClass');
+	const updateCard = inject('updateCard');
+	const { actions } = inject('dropdownContext');
 
-	const isDropdownOpen = ref(false);
 	const dropdownElement = useTemplateRef('dropdown')
-	function toggleDrowpdown(dropdown) {
+	function toggleDrowpdown() {
 
-		// For the future if I want different types of dropdowns
-		isDropdownOpen.value = !isDropdownOpen.value;
+		var newState = !card.state.isConfigOpen;
 
 		// If open Attach listener to close dropdown on clickoutside
-		if (isDropdownOpen.value === true) {
+		if (newState === true) {
 			document.addEventListener('click', handleClickOutside);
 		}
 
 		// ToggleClass
-		toggleCardClass(cardId, 'isConfigOpen');
+		updateCard(card.ID, 'isConfigOpen', newState, { clean: false, save: false, isState: true } );
 	}
 
 	// Handles click outside the dropdowns to close
 	function handleClickOutside(e) {
 		if (dropdownElement.value && !dropdownElement.value.contains(e.target)) {
-			isDropdownOpen.value = false;
+			updateCard(card.ID, 'isConfigOpen', false, { clean: false, save: false, isState: true } );
 			document.removeEventListener('click', handleClickOutside);
-			toggleCardClass(cardId, 'isConfigOpen');
 		}
 	}
 
@@ -117,8 +115,6 @@
 	*	 ACTION FUNCTIONS
 	*  ==================== */
 
-	const updateCard = inject('updateCard');
-	const dropdownActions = inject('dropdownActions', null);
 	function doChoice(option, choice) {
 
 		// Triggers board.vue common updateCard function
@@ -128,7 +124,7 @@
 
 		// Triggers an action defined on a cardType
 		} else {
-			dropdownActions[option.action]();
+			actions[option.action]();
 		}
 
 	}

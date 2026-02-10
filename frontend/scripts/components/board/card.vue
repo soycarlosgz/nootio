@@ -1,7 +1,7 @@
 <template>
 
 	<div class="card"
-		:class="strClass"
+		:class="wrapperClasses"
 		:style="style"
 		:id="'card-' + card.ID"
 	>
@@ -45,12 +45,17 @@
 
 	});
 
-	const strClass = computed(() => {
+	const wrapperClasses = computed(() => ({
+		moving: card.state.moving,
+		invisible: card.state.invisible,
+		shouldDelete: card.state.shouldDelete,
+		isDeleting: card.state.isDeleting,
 
-		var strClass = card.class.join(' ');
-		return strClass;
+		isConfigOpen : card.state.isConfigOpen,
 
-	});
+		isResizing: card.state.isResizing,
+		isRotating: card.state.isRotating,
+	}))
 
 	function getComponent(type) {
 		return componentMap[type] || "div" // fallback a <div>

@@ -7,7 +7,7 @@
 		<loading v-if="isloading"></loading>
 
 		<dropdown
-			:card-id = "card.ID"
+			:card = "card"
 			:options = "dropdownOptions"
 		></dropdown>
 
@@ -64,7 +64,9 @@
 	import { defineProps, ref, useTemplateRef, onMounted, computed, watch, provide, inject } from 'vue';
 
 	import Dropdown from './dropdown.vue';
+
 	import Resize from './resize.vue';
+	import { useCardResizeInit } from '../../composables/useCardResize';
 
 	import Loading from '../loading.vue';
 
@@ -78,6 +80,22 @@
 			required: true
 		}
 	});
+
+	// For youtube
+	const configEmpty = {
+		resize: {
+			enabled: true,
+			mode: 'free',
+		},
+		sizes: {
+			minWidth: 410,
+			baseWidth: 410,
+			maxWidth: 800,
+			minHeight: 93,
+			baseHeight: 93,
+			maxHeight: 93
+		}
+	}
 
 	// For youtube
 	const configYT = {
@@ -109,9 +127,19 @@
 		}
 	}
 
-	const config = (card.link_type == 1) ? configYT : configBase;
+	const config = resolveConfig();
 
-	const isResized = ref(true);
+	function resolveConfig() {
+		var cardConfig = configBase;
+
+		if (card.link_type == 1) { cardConfig = configYT };
+		if (card.link_type == 0 && card.url === '') { cardConfig = configEmpty };
+
+		console.log('selected config for ' + card.link_type + ' con ' +card.url);
+		console.log(cardConfig);
+
+		return cardConfig;
+	}
 
 	const link = ref(card.url);
 	const isUrlValid = ref(true);
@@ -142,32 +170,13 @@
 		}
 	];
 
-	const dropdownActions = { toggleImage, resetSize };
-	provide('dropdownActions', dropdownActions);
+	provide('dropdownContext', {
+		actions: { toggleImage, resetSize }
+	});
 
 	/* ==================
 	*	 INIT FUNCTIONS
 	*  ================== */
-
-	onMounted(() => {
-
-		if (card.width == null || card.width == 0) {
-			updateCard(card.ID, 'width', config.sizes.baseWidth, { clean: false, save: false });
-		}
-
-		if (card.height == null || card.height == 0) {
-			updateCard(card.ID, 'height', config.sizes.baseHeight, { clean: false, save: false });
-		}
-
-		if (card.width != config.sizes.baseWidth || card.height != config.sizes.baseHeight) {
-			isResized.value = true;
-		}
-
-	});
-
-	watch(() => [card.width, card.height], ([newW, newH]) => {
-		isResized.value = !(newW == config.sizes.baseWidth && newH == config.sizes.baseHeight)
-	});
 
 	watch(() => link.value,(val) => {
 
@@ -185,20 +194,13 @@
 		}
 	})
 
-	const strClass = computed(() => {
-
-		var strClass = card.class.join(' ') + ' ' + 'link-wrapper';
-
-		strClass += (card.link_type == '0' && card.url == '') ? ' no-link' : '';
-		strClass += (card.link_type == '0'  && card.url != '') ? ' page' : '';
-		strClass += (card.link_type == '1') ? ' youtube' : '';
-
-		// Ignored classes
-		strClass = strClass.replace(/invisible|moving|shouldDelete/g, "");
-
-		return strClass;
-
-	});
+	const strClass = computed(() => ({
+		'link-wrapper': true,
+		'no-link': (card.link_type == '0' && card.url == ''),
+		'page': (card.link_type == '0' && card.url != ''),
+		'youtube': (card.link_type == '1'),
+		'resized': isResized.value
+	}));
 
 	const strStyle = computed(() => {
 
@@ -301,6 +303,12 @@
 			timer = setTimeout(() => { func.apply(this, args); }, timeout);
 		};
 	}
+
+	/* =======================
+	*	  RESIZE
+	*  ======================= */
+
+	const { isResized } = useCardResizeInit(card, config, updateCard)
 
 
 </script>
