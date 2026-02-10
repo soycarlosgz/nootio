@@ -19,35 +19,35 @@
 
 	const { card, options, sizes } = defineProps({
 		card: {
-			type: Number,
+			type: Object,
 			required: true
 		},
 		options: {
-			type: Array,
+			type: Object,
 			required: true
 		},
 		sizes: {
-			type: Array,
+			type: Object,
 			required: true
 		}
 	});
 
 	/*
 		HOW TO IMPLEMENT
-		Add at the start of the card div:
+		1.- Add at the start of the card div:
 
 		<resize
 			:card = "card"
 			:options = "config"
 		></resize>
 
-		Options format on cardType:
+		2.- Options format on cardType:
 
 		const config = {
 			resize: {
 				enabled: true,
-				mode: 'free'/'ratio',
-				ratio:  ratio: 16 / 9  --> only for ratio case
+				mode: 'free'|'ratio',
+				ratio: '16/9'  --> only for ratio case
 			},
 			sizes: {
 				minWidth: 200,
@@ -59,14 +59,22 @@
 			}
 		}
 
+		3.- Add the corresponding attributes on the parent template wrapper
+		4.- Add the corresponding initial setup values on mounted for the parent
+		5.- Add the correspoinding class on the strClass parameter
+		6.- Add reset size to dropdown
+
 	*/
 
 	/* ====================
 	*	 RESIZE
 	*  ==================== */
 
+	const toggleCardClass = inject('toggleCardClass');
 	const updateCard = inject('updateCard');
 	function startResize(e) {
+
+	toggleCardClass(card.ID, 'isResizing');
 
 		// Left click only
 		if (e.button !== 0) return;
@@ -86,12 +94,15 @@
 			newW = startW + (ev.clientX - startX)
 			newH = startH + (ev.clientY - startY)
 
-			if (options.mode === 'ratio') {
-				newH = Math.round(newW / resize.ratio)
-			}
-
+			// Set width
 			newW = clamp(newW, sizes.minWidth, sizes.maxWidth)
-			newH = clamp(newH, sizes.minHeight, sizes.maxHeight)
+
+			// Set height
+			if (options.mode === 'ratio') {
+				newH = Math.round(newW / options.ratio)
+			} else {
+				newH = clamp(newH, sizes.minHeight, sizes.maxHeight)
+			}
 
 			// Snapping
 			if(ev.ctrlKey){
@@ -106,6 +117,8 @@
 		const onUp = () => {
 			window.removeEventListener('mousemove', onMove)
 			window.removeEventListener('mouseup', onUp)
+
+			toggleCardClass(card.ID, 'isResizing');
 
 			// Final save here
 			updateCard(card.ID, 'width', newW, { clean: false } );

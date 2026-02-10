@@ -11,6 +11,12 @@
 			:options = "dropdownOptions"
 		></dropdown>
 
+		<resize
+			:card = "card"
+			:options = "config.resize"
+			:sizes = "config.sizes"
+		></resize>
+
 		<div class="youtube"
 			v-if="card.link_type == 1"
 		>
@@ -55,9 +61,11 @@
 </template>
 
 <script setup>
-	import { defineProps, ref, useTemplateRef, computed, watch, provide, inject } from 'vue';
+	import { defineProps, ref, useTemplateRef, onMounted, computed, watch, provide, inject } from 'vue';
 
 	import Dropdown from './dropdown.vue';
+	import Resize from './resize.vue';
+
 	import Loading from '../loading.vue';
 
 	/* ==========
@@ -70,6 +78,40 @@
 			required: true
 		}
 	});
+
+	// For youtube
+	const configYT = {
+		resize: {
+			enabled: true,
+			mode: 'ratio',
+			ratio: (16/9)
+		},
+		sizes: {
+			minWidth: 200,
+			baseWidth: 410,
+			maxWidth: 500,
+		}
+	}
+
+	// For general cases
+	const configBase = {
+		resize: {
+			enabled: true,
+			mode: 'free',
+		},
+		sizes: {
+			minWidth: 200,
+			baseWidth: 410,
+			maxWidth: 500,
+			minHeight: 64,
+			baseHeight: 'auto',
+			maxHeight: 700
+		}
+	}
+
+	const config = (card.link_type == 1) ? configYT : configBase;
+
+	const isResized = ref(true);
 
 	const link = ref(card.url);
 	const isUrlValid = ref(true);
@@ -87,6 +129,11 @@
 			action: 'toggleImage'
 		},
 		{
+			type: 'button',
+			title: '<i class="fa-solid fa-toggle-off"></i>Reset Size',
+			action: 'resetSize'
+		},
+		{
 			type: 'list',
 			title: 'Select Color',
 			action: 'update',
@@ -95,12 +142,32 @@
 		}
 	];
 
-	const dropdownActions = { toggleImage };
+	const dropdownActions = { toggleImage, resetSize };
 	provide('dropdownActions', dropdownActions);
 
 	/* ==================
 	*	 INIT FUNCTIONS
 	*  ================== */
+
+	onMounted(() => {
+
+		if (card.width == null || card.width == 0) {
+			updateCard(card.ID, 'width', config.sizes.baseWidth, { clean: false, save: false });
+		}
+
+		if (card.height == null || card.height == 0) {
+			updateCard(card.ID, 'height', config.sizes.baseHeight, { clean: false, save: false });
+		}
+
+		if (card.width != config.sizes.baseWidth || card.height != config.sizes.baseHeight) {
+			isResized.value = true;
+		}
+
+	});
+
+	watch(() => [card.width, card.height], ([newW, newH]) => {
+		isResized.value = !(newW == config.sizes.baseWidth && newH == config.sizes.baseHeight)
+	});
 
 	watch(() => link.value,(val) => {
 
@@ -136,6 +203,13 @@
 	const strStyle = computed(() => {
 
 		var strStyle = (card.color != 'none') ? 'background-color: ' + card.color + ';' : '';
+
+		strStyle += 'width:' + card.width + 'px;';
+
+		if (config.resize.mode !== 'ratio') {
+			strStyle += 'height:' + card.height + 'px;';
+		}
+
 		return strStyle;
 
 	});
@@ -210,6 +284,11 @@
 
 		});
 
+	}
+
+	function resetSize() {
+		updateCard(card.ID, 'width', config.sizes.baseWidth, { clean: false });
+		updateCard(card.ID, 'height', config.sizes.baseHeight, { clean: false });
 	}
 
 	/* =======================
