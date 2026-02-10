@@ -81,23 +81,6 @@
 		}
 	}
 
-
-	/* ============
-	*	 DROPDOWN
-	*  ============ */
-
-	const dropdownOptions = [
-		{
-			type: 'button',
-			title: '<i class="fa-solid fa-plus"></i>Nuevo elemento',
-			action: 'addRow',
-		}
-	];
-
-	provide('dropdownContext', {
-		actions: { addRow }
-	});
-
 	/* ==================
 	*	 INIT FUNCTIONS
 	*  ================== */
@@ -265,6 +248,27 @@
 	*	  RESIZE
 	*  ======================= */
 
-	const { isResized } = useCardResizeInit(card, config, updateCard)
+	const { isResized, resetSize } = useCardResizeInit(card, config, updateCard)
+
+	/* ============
+	*	 DROPDOWN
+	*  ============ */
+
+	const dropdownOptions = [
+		{
+			type: 'button',
+			title: '<i class="fa-solid fa-toggle-off"></i>Reset Size',
+			action: 'resetSize'
+		},
+		{
+			type: 'button',
+			title: '<i class="fa-solid fa-plus"></i>Nuevo elemento',
+			action: 'addRow',
+		},
+	];
+
+	provide('dropdownContext', {
+		actions: { addRow, resetSize }
+	});
 
 </script>

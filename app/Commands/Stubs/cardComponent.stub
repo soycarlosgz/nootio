@@ -26,6 +26,9 @@
 
 	import Dropdown from './dropdown.vue';
 
+	import Resize from './resize.vue';
+	import { useCardResizeInit } from '../../composables/useCardResize';
+
 	/* ==========
 	*	 SETUP
 	*  ========== */
@@ -37,34 +40,34 @@
 		}
 	});
 
+	const config = {
+		resize: {
+			enabled: true,
+			mode: 'free'
+		},
+		sizes: {
+			minWidth: 200,
+			baseWidth: 330,
+			maxWidth: 500,
+			minHeight: 64,
+			baseHeight: 'auto',
+			maxHeight: 700
+		}
+	}
+
 	const content = ref();
 
 	const {{name}}Colors = BC.list;
-
-	/* ============
-	*	 DROPDOWN
-	*  ============ */
-
-	const dropdownOptions = [];
-
-	const dropdownActions = { };
-	provide('dropdownActions', dropdownActions);
 
 	/* ==================
 	*	 INIT FUNCTIONS
 	*  ================== */
 
-	const strClass = computed(() => {
-
-		var strClass = card.class.join(' ') + ' ' + '{{name}}-wrapper';
-		strClass += (isDropdownMainOpen.value) ? 'isConfigOpen' : '';
-
-		// Ignored classes
-		strClass = strClass.replace(/invisible|moving|shouldDelete/g, "");
-
-		return strClass;
-
-	});
+	const strClass = computed(() => ({
+		'{{name}}-wrapper': true,
+		'isEmpty' : color.value == '',
+		'resized': isResized.value
+	}));
 
 	const strStyle = computed(() => {
 
@@ -102,5 +105,20 @@
 		};
 	}
 
+	/* =======================
+	*	  RESIZE
+	*  ======================= */
+
+	const { isResized, resetSize } = useCardResizeInit(card, config, updateCard)
+
+	/* ============
+	*	 DROPDOWN
+	*  ============ */
+
+	const dropdownOptions = [];
+
+	provide('dropdownContext', {
+		actions: { resetSize }
+	});
 
 </script>

@@ -44,17 +44,11 @@
 		color.value = card.color ?? '';
 	});
 
-	const strClass = computed(() => {
-
-		var strClass = card.class.join(' ') + ' color-wrapper';
-		strClass += (color.value == '') ? ' isEmpty' : '';
-
-		// Ignored classes
-		strClass = strClass.replace(/invisible|moving|shouldDelete/g, "");
-
-		return strClass;
-
-	});
+	const strClass = computed(() => ({
+		'color-wrapper': true,
+		'isEmpty' : color.value == '',
+		//'resized': isResized.value
+	}));
 
 	const strStyle = computed(() => {
 

@@ -39,4 +39,10 @@
 		}
 	}
 
+	&.isResizing{
+		> div{
+			pointer-events: none;
+		}
+	}
+
 }

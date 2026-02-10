@@ -184,6 +184,7 @@ class Dashboard extends BaseController
 
 	}
 
+	// Process Card List to add extra parameters
 	private function processCardList($arrRawCards)
 	{
 
@@ -193,7 +194,8 @@ class Dashboard extends BaseController
 
 			$oNewCard = clone $oCard;
 
-			$oNewCard->class = [];
+			// Add custom info here;
+			// NewCard->SOMETHING = VAR
 
 			$arrCards[] = $oNewCard;
 		}

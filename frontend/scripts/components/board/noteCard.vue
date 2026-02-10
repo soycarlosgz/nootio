@@ -61,29 +61,6 @@
 		}
 	}
 
-	/* ============
-	*	 DROPDOWN
-	*  ============ */
-
-	const dropdownOptions = [
-		{
-			type: 'button',
-			title: '<i class="fa-solid fa-toggle-off"></i>Reset Size',
-			action: 'resetSize'
-		},
-		{
-			type: 'list',
-			title: 'Select Color',
-			action: 'update',
-			parameter: 'color',
-			choices : BC.list
-		}
-	];
-
-	provide('dropdownContext', {
-		actions: { resetSize }
-	});
-
 	/* ==================
 	*	 INIT FUNCTIONS
 	*  ================== */
@@ -153,11 +130,6 @@
 		updateCard(card.ID, 'content', element.value.innerHTML);
 	}
 
-	function resetSize() {
-		updateCard(card.ID, 'width', config.sizes.baseWidth, { clean: false });
-		updateCard(card.ID, 'height', config.sizes.baseHeight, { clean: false });
-	}
-
 	/* =======================
 	*	  HELPER FUNCTIONS
 	*  ======================= */
@@ -173,7 +145,30 @@
 	*	  RESIZE
 	*  ======================= */
 
-	const { isResized } = useCardResizeInit(card, config, updateCard)
+	const { isResized, resetSize } = useCardResizeInit(card, config, updateCard)
+
+	/* ============
+	*	 DROPDOWN
+	*  ============ */
+
+	const dropdownOptions = [
+		{
+			type: 'button',
+			title: '<i class="fa-solid fa-toggle-off"></i>Reset Size',
+			action: 'resetSize'
+		},
+		{
+			type: 'list',
+			title: 'Select Color',
+			action: 'update',
+			parameter: 'color',
+			choices : BC.list
+		}
+	];
+
+	provide('dropdownContext', {
+		actions: { resetSize }
+	});
 
 
 </script>

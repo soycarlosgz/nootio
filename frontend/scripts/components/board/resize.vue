@@ -65,9 +65,9 @@
 			import { useCardResizeInit } from '../../composables/useCardResize';
 
 		4.- Add the corresponding varaible on the bottom of the card
-			const { isResized } = useCardResizeInit(card, config, updateCard)
+			const { isResized, resetSize } = useCardResizeInit(card, config, updateCard)
 
-		5.- Update the corresponding strStyle initialization
+		5.- Update the corresponding strStyle and strClass initialization
 		6.- Add reset size to dropdown
 
 	*/
@@ -79,7 +79,7 @@
 	const updateCard = inject('updateCard');
 	function startResize(e) {
 
-		updateCard(card.ID, 'isResizing', 'true', { clean: false, save: false, isState: true } );
+		updateCard(card.ID, 'isResizing', true, { clean: false, save: false, isState: true } );
 
 		// Left click only
 		if (e.button !== 0) return;
@@ -123,7 +123,7 @@
 			window.removeEventListener('mousemove', onMove)
 			window.removeEventListener('mouseup', onUp)
 
-			updateCard(card.ID, 'isResizing', 'false', { clean: false, save: false, isState: true } );
+			updateCard(card.ID, 'isResizing', false, { clean: false, save: false, isState: true } );
 
 			// Final save here
 			updateCard(card.ID, 'width', newW, { clean: false } );
