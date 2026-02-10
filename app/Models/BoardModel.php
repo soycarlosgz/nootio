@@ -128,6 +128,7 @@ class BoardModel extends Model
 				// Mapping booleans
 				foreach ($arrLinks as $link) {
 					$link->showImage = (bool) $link->showImage;
+					$link->showDescription = (bool) $link->showDescription;
 				}
 		}
 

@@ -22,6 +22,7 @@ class LinkModel extends Model
 		'url',
 		'link_type',
 		'showImage',
+		'showDescription',
 		'title',
 		'image',
 		'description',
@@ -67,6 +68,10 @@ class LinkModel extends Model
 
 			if (isset($arrDataToUpdate['showImage'])) {
 				$arrDataToUpdate['showImage'] ? 1 : 0;
+			}
+
+			if (isset($arrDataToUpdate['showDescription'])) {
+				$arrDataToUpdate['showDescription'] ? 1 : 0;
 			}
 
 			$this->db->table('card_link')

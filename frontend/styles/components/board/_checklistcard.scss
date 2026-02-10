@@ -1,3 +1,5 @@
+@use 'resize';
+
 .card.moving{
 	.note-wrapper{
 		cursor: grabbing;
@@ -10,6 +12,7 @@
 	width: 330px;
 	cursor: grab;
 	border: 1px solid #ccc;
+	overflow: auto;
 
 	*{
 		cursor: auto;

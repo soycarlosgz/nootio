@@ -114,7 +114,7 @@ class APIBoardController extends BaseController
             '2' => ['content', 'color'], // Note
             '3' => ['checklist'], // Checklist
             '4' => ['color'], // Color
-            '5' => ['title', 'url', 'link_type', 'image', 'showImage', 'description'], // Link
+            '5' => ['title', 'url', 'link_type', 'image', 'showImage', 'showDescription', 'description', 'color'], // Link
         ];
 
         // Create the allowed fields
@@ -161,7 +161,7 @@ class APIBoardController extends BaseController
             '2' => ['content', 'color', 'width', 'height'], // Note
             '3' => ['checklist'], // Checklist
             '4' => ['color'], // Color
-            '5' => ['title', 'url', 'link_type', 'image', 'showImage', 'description', 'color'], // Link
+            '5' => ['title', 'url', 'link_type', 'image', 'showImage', 'showDescription', 'description', 'color'], // Link
         ];
 
         // Create the allowed fields

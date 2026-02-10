@@ -1,6 +1,12 @@
 import { onMounted, ref, watch } from 'vue'
 export function useCardResizeInit(card, config, updateCard) {
 
+	// To reset to default for dropdown
+	function resetSize() {
+		updateCard(card.ID, 'width', config.sizes.baseWidth, { clean: false });
+		updateCard(card.ID, 'height', config.sizes.baseHeight, { clean: false });
+	}
+
 	// Set initial size if resized
 	const isResized = ref(false);
 	onMounted(() => {
@@ -24,6 +30,7 @@ export function useCardResizeInit(card, config, updateCard) {
 	});
 
 	return {
+		resetSize,
 		isResized
 	}
 }

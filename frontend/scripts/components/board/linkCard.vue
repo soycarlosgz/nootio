@@ -34,7 +34,7 @@
 			</div>
 			<a :href="card.url" target="_BLANK" class="content">
 				<div class="title">{{ card.title }}</div>
-				<div class="desc">{{ card.description }}</div>
+				<div class="desc" v-if="card.showDescription">{{ card.description }}</div>
 			</a>
 		</div>
 		<div class="no-link"
@@ -135,44 +135,15 @@
 		if (card.link_type == 1) { cardConfig = configYT };
 		if (card.link_type == 0 && card.url === '') { cardConfig = configEmpty };
 
-		console.log('selected config for ' + card.link_type + ' con ' +card.url);
-		console.log(cardConfig);
-
 		return cardConfig;
 	}
 
 	const link = ref(card.url);
 	const isUrlValid = ref(true);
 
-	const isloading = ref(false);
+const isloading = ref(false);
 
-	/* ============
-	*	 DROPDOWN
-	*  ============ */
-
-	const dropdownOptions = [
-		{
-			type: 'button',
-			title: '<i class="fa-solid fa-toggle-off"></i>Toggle Image',
-			action: 'toggleImage'
-		},
-		{
-			type: 'button',
-			title: '<i class="fa-solid fa-toggle-off"></i>Reset Size',
-			action: 'resetSize'
-		},
-		{
-			type: 'list',
-			title: 'Select Color',
-			action: 'update',
-			parameter: 'color',
-			choices : BC.links
-		}
-	];
-
-	provide('dropdownContext', {
-		actions: { toggleImage, resetSize }
-	});
+console.log(card)
 
 	/* ==================
 	*	 INIT FUNCTIONS
@@ -222,6 +193,10 @@
 
 	function toggleImage() {
 		updateCard(card.ID, 'showImage', !card.showImage, { clean: false } );
+	}
+
+	function toggleDescription() {
+		updateCard(card.ID, 'showDescription', !card.showDescription, { clean: false } );
 	}
 
 	/* ====================
@@ -279,6 +254,7 @@
 			updateCard(card.ID, 'image', parsedInfo.image, { save: false });
 			updateCard(card.ID, 'title', parsedInfo.title, { save: false });
 			updateCard(card.ID, 'showImage', true, { save: false });
+			updateCard(card.ID, 'showDescription', true, { save: false });
 			updateCard(card.ID, 'link_type', parsedInfo.link_type );
 
 			console.log(card);
@@ -286,11 +262,6 @@
 
 		});
 
-	}
-
-	function resetSize() {
-		updateCard(card.ID, 'width', config.sizes.baseWidth, { clean: false });
-		updateCard(card.ID, 'height', config.sizes.baseHeight, { clean: false });
 	}
 
 	/* =======================
@@ -308,7 +279,40 @@
 	*	  RESIZE
 	*  ======================= */
 
-	const { isResized } = useCardResizeInit(card, config, updateCard)
+	const { isResized, resetSize } = useCardResizeInit(card, config, updateCard)
+
+	/* ============
+	*	 DROPDOWN
+	*  ============ */
+
+	const dropdownOptions = [
+		{
+			type: 'button',
+			title: '<i class="fa-solid fa-toggle-off"></i>Toggle Image',
+			action: 'toggleImage'
+		},
+		{
+			type: 'button',
+			title: '<i class="fa-solid fa-toggle-off"></i>Toggle Description',
+			action: 'toggleDescription'
+		},
+		{
+			type: 'button',
+			title: '<i class="fa-solid fa-toggle-off"></i>Reset Size',
+			action: 'resetSize'
+		},
+		{
+			type: 'list',
+			title: 'Select Color',
+			action: 'update',
+			parameter: 'color',
+			choices : BC.links
+		}
+	];
+
+	provide('dropdownContext', {
+		actions: { toggleImage, toggleDescription, resetSize }
+	});
 
 
 </script>

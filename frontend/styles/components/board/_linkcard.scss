@@ -7,11 +7,6 @@
 			cursor: grabbing;
 		}
 	}
-	&.isResizing{
-		.link-wrapper{
-			pointer-events: none;
-		}
-	}
 }
 
 .link-wrapper{
