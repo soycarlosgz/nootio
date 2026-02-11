@@ -100,16 +100,10 @@
 		'resized': isResized.value
 	}));
 
-	const strStyle = computed(() => {
-
-		var strStyle = '';
-
-		strStyle += 'width:' + card.width + 'px;';
-		strStyle += 'height:' + card.height + 'px;';
-
-		return strStyle;
-
-	});
+	const strStyle = computed(() => ({
+		width: resolveSize(card.width, config.sizes.baseWidth),
+		height: resolveSize(card.height, config.sizes.baseHeight),
+	}));
 
 	/* ========================
 	*	 CHECKLIST FUNCTIONS
@@ -242,6 +236,18 @@
 			clearTimeout(timer);
 			timer = setTimeout(() => { func.apply(this, args); }, timeout);
 		};
+	}
+
+	function resolveSize(value, fallback) {
+
+		console.log('before: ' + value + 'typeof = ' + typeof value +' fallback: ' +fallback)
+		if (value == null || value === 0) {
+			value = fallback + 'px';
+		} else {
+			value += !isNaN(value) ? 'px' : ''
+		} console.log('after: ' + value)
+
+		return value;
 	}
 
 	/* =======================

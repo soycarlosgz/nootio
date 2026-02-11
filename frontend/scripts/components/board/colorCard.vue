@@ -50,12 +50,12 @@
 		//'resized': isResized.value
 	}));
 
-	const strStyle = computed(() => {
+	const strStyle = computed(() => ({
+		//width: resolveSize(card.width, config.sizes.baseWidth),
+		//height: resolveSize(card.height, config.sizes.baseHeight),
 
-		var strStyle = (card.color != 'none') ? 'border-color: ' + card.color + ';' : '';
-		return strStyle;
-
-	});
+		...(card.color && { borderColor: card.color })
+	}));
 
 	/* ====================
 	*	   FUNCTIONS

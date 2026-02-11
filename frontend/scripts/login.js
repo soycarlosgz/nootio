@@ -13,4 +13,4 @@ app.config.warnHandler = (msg, instance, trace) => {
   console.warn('Vue warning:', msg)
 }
 
-app.mount('login')
+app.mount('#login')

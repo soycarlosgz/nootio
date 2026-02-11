@@ -11,14 +11,6 @@ export function useCardResizeInit(card, config, updateCard) {
 	const isResized = ref(false);
 	onMounted(() => {
 
-		if (card.width == null || card.width == 0) {
-			updateCard(card.ID, 'width', config.sizes.baseWidth, { clean: false, save: false });
-		}
-
-		if (card.height == null || card.height == 0) {
-			updateCard(card.ID, 'height', config.sizes.baseHeight, { clean: false, save: false });
-		}
-
 		if (card.width != config.sizes.baseWidth || card.height != config.sizes.baseHeight) {
 			isResized.value = true;
 		}

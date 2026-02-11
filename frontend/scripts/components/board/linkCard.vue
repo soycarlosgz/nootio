@@ -143,8 +143,6 @@
 
 const isloading = ref(false);
 
-console.log(card)
-
 	/* ==================
 	*	 INIT FUNCTIONS
 	*  ================== */
@@ -173,19 +171,12 @@ console.log(card)
 		'resized': isResized.value
 	}));
 
-	const strStyle = computed(() => {
+	const strStyle = computed(() => ({
+		width: resolveSize(card.width, config.sizes.baseWidth),
+		height: (config.resize.mode !== 'ratio') ? resolveSize(card.height, config.sizes.baseHeight) : '',
 
-		var strStyle = (card.color != 'none') ? 'background-color: ' + card.color + ';' : '';
-
-		strStyle += 'width:' + card.width + 'px;';
-
-		if (config.resize.mode !== 'ratio') {
-			strStyle += 'height:' + card.height + 'px;';
-		}
-
-		return strStyle;
-
-	});
+		...(card.color && { backgroundColor: card.color })
+	}));
 
 	function updateColor(color) {
 		updateCard(card.ID, 'color', color );
@@ -273,6 +264,18 @@ console.log(card)
 			clearTimeout(timer);
 			timer = setTimeout(() => { func.apply(this, args); }, timeout);
 		};
+	}
+
+	function resolveSize(value, fallback) {
+
+		console.log('before: ' + value + 'typeof = ' + typeof value +' fallback: ' +fallback)
+		if (value == null || value === 0) {
+			value = fallback + 'px';
+		} else {
+			value += !isNaN(value) ? 'px' : ''
+		} console.log('after: ' + value)
+
+		return value;
 	}
 
 	/* =======================
