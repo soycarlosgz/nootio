@@ -33,7 +33,7 @@
 
 	import Dropdown from './components/dropdown.vue';
 	import Resize from './components/resize.vue';
-	import { useCardResizeInit } from '../../composables/useCardResize';
+	import { useCardResizeInit } from './composables/useCardResize';
 
 	/* ==========
 	*	 SETUP
