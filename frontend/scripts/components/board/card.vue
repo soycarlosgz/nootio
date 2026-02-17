@@ -61,9 +61,4 @@
 		return componentMap[type] || "div" // fallback a <div>
 	}
 
-	// Helper Function
-	function capitalize(s) {
-		return String(s[0]).toUpperCase() + String(s).slice(1);
-	}
-
 </script>

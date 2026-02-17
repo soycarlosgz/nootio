@@ -49,8 +49,8 @@
 <script setup>
 	import { defineProps, ref, useTemplateRef, computed, provide, inject, onMounted, nextTick } from 'vue';
 
-	import Dropdown from './dropdown.vue';
-	import Resize from './resize.vue';
+	import Dropdown from './components/dropdown.vue';
+	import Resize from './components/resize.vue';
 	import { useCardResizeInit } from '../../composables/useCardResize';
 
 	/* ==========
