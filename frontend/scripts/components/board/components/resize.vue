@@ -26,49 +26,24 @@
 			type: Object,
 			required: true
 		},
-		sizes: {
-			type: Object,
-			required: true
-		}
 	});
 
 	/*
 		HOW TO IMPLEMENT
-		1.- Add at the start of the card div:
 
-		<resize
-			:card = "card"
-			:options = "config"
-		></resize>
+		Options format on nodeRegistry:
 
-		2.- Options format on cardType:
+			enabled: true,
+			mode: 'free'|'ratio',
+			ratio: '16/9'  --> only for ratio case
 
-		const config = {
-			resize: {
-				enabled: true,
-				mode: 'free'|'ratio',
-				ratio: '16/9'  --> only for ratio case
-			},
-			sizes: {
-				minWidth: 200,
-				baseWidth: 330, --> the starting one if not abled
-				maxWidth: 500,
+			minWidth: 200,
+			baseWidth: 330, --> the starting one if not abled
+			maxWidth: 500,
 
-				minHeight: 64,
-				baseHeight: 64, --> the starting one if not abled, suports 'auto'
-				maxHeight: 700
-			}
-		}
-
-		3.- Add the corresponding include on the card:
-			import Resize from './resize.vue';
-			import { useCardResizeInit } from '../../composables/useCardResize';
-
-		4.- Add the corresponding varaible on the bottom of the card
-			const { isResized, resetSize } = useCardResizeInit(card, config, updateCard)
-
-		5.- Update the corresponding strStyle and strClass initialization
-		6.- Add reset size to dropdown
+			minHeight: 64,
+			baseHeight: 64, --> the starting one if not abled, suports 'auto'
+			maxHeight: 700
 
 	*/
 
@@ -100,13 +75,13 @@
 			newH = startH + (ev.clientY - startY)
 
 			// Set width
-			newW = clamp(newW, sizes.minWidth, sizes.maxWidth)
+			newW = clamp(newW, options.minWidth, options.maxWidth)
 
 			// Set height
 			if (options.mode === 'ratio') {
 				newH = Math.round(newW / options.ratio)
 			} else {
-				newH = clamp(newH, sizes.minHeight, sizes.maxHeight)
+				newH = clamp(newH, options.minHeight, options.maxHeight)
 			}
 
 			// Snapping

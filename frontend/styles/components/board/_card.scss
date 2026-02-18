@@ -9,6 +9,10 @@
 				box-shadow .1s ease-in,
 				transform .1s ease-out;
 
+	&.resized{
+		overflow: auto;
+	}
+
 	&.invisible{
 		opacity: 0;
 	}

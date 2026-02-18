@@ -46,14 +46,10 @@
 
 	const strClass = computed(() => ({
 		'color-wrapper': true,
-		'isEmpty' : color.value == '',
-		//'resized': isResized.value
+		'isEmpty' : color.value == ''
 	}));
 
 	const strStyle = computed(() => ({
-		//width: resolveSize(card.width, config.sizes.baseWidth),
-		//height: resolveSize(card.height, config.sizes.baseHeight),
-
 		...(card.color && { borderColor: card.color })
 	}));
 
@@ -62,6 +58,7 @@
 	*  ==================== */
 	function changedInput(){
 
+		// Color valid only when string is between 3-6 character size
 		if ([3,6].includes(element.value.textContent.length)) {
 			color.value = element.value.textContent;
 		}

@@ -1,34 +1,47 @@
 <template>
 
 	<div class="card"
-		:class="wrapperClasses"
-		:style="style"
+		:class="strClass"
+		:style="strStyle"
 		:id="'card-' + card.ID"
 	>
+
+		<dropdown
+			v-if="dropdownOptions.length"
+			:card = "card"
+			:options = "dropdownOptions"
+		></dropdown>
+
+		<resize
+			v-if="cardConfig.resizable"
+			:card = "card"
+			:options = "cardConfig"
+		></resize>
+
 		<component
-	      :key="card.ID"
-	      :is="getComponent(card.type)"
-	      :card="card"
-	    />
+			:key="card.ID"
+			:is="cardConfig.component"
+			:card="card"
+		/>
+
+		<template>
+			{{ cardConfig.dropdown  }}
+			{{ card.type }}
+			{{ cardConfig.component }}
+		</template>
 	</div>
 
 </template>
 
 <script setup>
-	import { defineProps, ref, computed } from 'vue';
+	import { defineProps, ref, inject, computed, watch, onMounted } from 'vue';
 
-	import NoteCard from './noteCard.vue';
-	import ChecklistCard from './checklistCard.vue';
-	import ColorCard from './colorCard.vue';
-	import LinkCard from './linkCard.vue';
+	import { nodeRegistry } from "./nodeRegistry"
 
-	const componentMap = {
-      2: NoteCard,
-      3: ChecklistCard,
-      4: ColorCard,
-      5: LinkCard
-    }
+	import Dropdown from './components/dropdown.vue';
+	import Resize from './components/resize.vue';
 
+	// Props
 	const { card } = defineProps({
 		card: {
 			type: Object,
@@ -36,16 +49,32 @@
 		}
 	});
 
-	const style = computed(() => {
+	// Loads card config (parameters)
+	const cardConfig = computed(() => {
+		const entry = nodeRegistry[card.type]
 
-		var strStyle = 'top: ' + card.position_top + 'px;'
-			+ 'left: ' + card.position_left + 'px;';
+		if (typeof entry === "function") {
+			return entry(card)
+		}
 
-		return strStyle;
+		return entry || {}
+	})
 
-	});
+	// Generates style (position, size, rotation, depth)
+	const strStyle = computed(() => ({
 
-	const wrapperClasses = computed(() => ({
+		width: resolveSize(card.width, cardConfig.value.baseWidth),
+		height: resolveSize(card.height, cardConfig.value.baseHeight),
+		top: card.position_top + 'px',
+		left: card.position_left + 'px'
+
+	}));
+
+	// Generates class refering to the current card state
+	const strClass = computed(() => ({
+
+		'resized': isResized.value,
+
 		moving: card.state.moving,
 		invisible: card.state.invisible,
 		shouldDelete: card.state.shouldDelete,
@@ -57,8 +86,72 @@
 		isRotating: card.state.isRotating,
 	}))
 
-	function getComponent(type) {
-		return componentMap[type] || "div" // fallback a <div>
+	/* =======================
+	*	  DROPDOWN
+	*  ======================= */
+
+	const updateCard = inject('updateCard');
+	const engine = {
+		resetSize(card) {
+			updateCard(card.ID, 'width', cardConfig.value.baseWidth, { clean: false });
+			updateCard(card.ID, 'height', cardConfig.value.baseHeight, { clean: false });
+		},
+
+		update(card, key, value) {
+			updateCard(card.ID, key, value, { clean: false });
+		},
+
+		toggle(card, key) {
+			console.log(card);
+			updateCard(card.ID, key, !card[key], { clean: false });
+		},
+
+		// Card Specific functions for dropdown
+		checklist: {
+			addRow(card) {
+				var arrChecklist = JSON.parse(card.checklist);
+				var newID = arrChecklist.length
+					? Math.max(...arrChecklist.map(item => item.ID)) + 1
+					: 0;
+
+				arrChecklist.push({ ID: newID, status: false, value: '' });
+				updateCard(card.ID, 'checklist', JSON.stringify(arrChecklist))
+			}
+		}
+	}
+
+	const dropdownOptions = computed(() => {
+		if (!cardConfig.value.dropdown) return []
+		return cardConfig.value.dropdown(card, engine)
+	})
+
+	/* =======================
+	*	  RESIZE
+	*  ======================= */
+
+	const isResized = ref(false);
+	watch(() => [card.width, card.height], ([newW, newH]) => {
+		isResized.value = !(newW == cardConfig.baseWidth && newH == cardConfig.baseHeight)
+	});
+
+	onMounted(() => {
+
+		if (card.width != cardConfig.baseWidth || card.height != cardConfig.baseHeight) {
+			isResized.value = true;
+		}
+
+	});
+
+	function resolveSize(value, fallback) {
+
+		//console.log('before: ' + value + 'typeof = ' + typeof value +' fallback: ' +fallback)
+		if (value == null || value === 0) {
+			value = fallback + 'px';
+		} else {
+			value += !isNaN(value) ? 'px' : ''
+		} //console.log('after: ' + value)
+
+		return value;
 	}
 
 </script>

@@ -4,17 +4,6 @@
 		:style="strStyle"
 		>
 
-		<dropdown
-			:card = "card"
-			:options = "dropdownOptions"
-		></dropdown>
-
-		<resize
-			:card = "card"
-			:options = "config.resize"
-			:sizes = "config.sizes"
-		></resize>
-
 		<div class="check-text"
 			ref="element">
 			<div v-for="(item, index) in checklist"
@@ -47,11 +36,7 @@
 </template>
 
 <script setup>
-	import { defineProps, ref, useTemplateRef, computed, provide, inject, onMounted, nextTick } from 'vue';
-
-	import Dropdown from './components/dropdown.vue';
-	import Resize from './components/resize.vue';
-	import { useCardResizeInit } from './composables/useCardResize';
+	import { defineProps, ref, useTemplateRef, computed, watch, provide, inject, onMounted, nextTick } from 'vue';
 
 	/* ==========
 	*	 SETUP
@@ -65,21 +50,6 @@
 	});
 
 	const checklist = ref([]);
-
-	const config = {
-		resize: {
-			enabled: true,
-			mode: 'free'
-		},
-		sizes: {
-			minWidth: 200,
-			baseWidth: 330,
-			maxWidth: 500,
-			minHeight: 64,
-			baseHeight: 'auto',
-			maxHeight: 700
-		}
-	}
 
 	/* ==================
 	*	 INIT FUNCTIONS
@@ -95,14 +65,16 @@
 
 	});
 
+	// Updates checklist if item added externally
+	watch(() => [card.checklist], ([newChecklist]) => {
+		checklist.value = JSON.parse(newChecklist);
+	});
+
 	const strClass = computed(() => ({
-		'checklist-wrapper': true,
-		'resized': isResized.value
+		'checklist-wrapper': true
 	}));
 
 	const strStyle = computed(() => ({
-		width: resolveSize(card.width, config.sizes.baseWidth),
-		height: resolveSize(card.height, config.sizes.baseHeight),
 	}));
 
 	/* ========================
@@ -237,44 +209,5 @@
 			timer = setTimeout(() => { func.apply(this, args); }, timeout);
 		};
 	}
-
-	function resolveSize(value, fallback) {
-
-		console.log('before: ' + value + 'typeof = ' + typeof value +' fallback: ' +fallback)
-		if (value == null || value === 0) {
-			value = fallback + 'px';
-		} else {
-			value += !isNaN(value) ? 'px' : ''
-		} console.log('after: ' + value)
-
-		return value;
-	}
-
-	/* =======================
-	*	  RESIZE
-	*  ======================= */
-
-	const { isResized, resetSize } = useCardResizeInit(card, config, updateCard)
-
-	/* ============
-	*	 DROPDOWN
-	*  ============ */
-
-	const dropdownOptions = [
-		{
-			type: 'button',
-			title: '<i class="fa-solid fa-toggle-off"></i>Reset Size',
-			action: 'resetSize'
-		},
-		{
-			type: 'button',
-			title: '<i class="fa-solid fa-plus"></i>Nuevo elemento',
-			action: 'addRow',
-		},
-	];
-
-	provide('dropdownContext', {
-		actions: { addRow, resetSize }
-	});
 
 </script>

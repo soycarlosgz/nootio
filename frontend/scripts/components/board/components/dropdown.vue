@@ -56,29 +56,22 @@
 		HOW TO IMPLEMENT
 		Add at the start of the card div:
 
-		<dropdown
-			:card = "card"
-			:options = "dropdownOptions"
-		></dropdown>
+		Options format on nodeRegistry:
 
-		Options format on cardType:
-
-		const dropdownOptions = [
+		dropdown: (card, engine) => [
 			{
-				type: String: item/list,
-				title: String,
-				action: String for card fn or 'update'
-
-				parameter: 'color', parameter to be saved for 'update' action only
-
-				choices : array, with the list of choices for type: list
+				type: 'button',
+				title: '<i class="fa-solid fa-toggle-off"></i>Reset Size',
+				action: () => engine.resetSize(card) (use one of the available functions on card.vue, or create new))
+			},
+			{
+				type: 'list',
+				title: 'Select Color',
+				action: (value) => engine.update(card, 'color', value),
+				parameter: 'color',
+				choices : BC.list
 			}
-		];
-
-		In the case that we need custom functions defined on the cardType add this:
-
-		const dropdownActions = { myFn };
-		provide('dropdownActions', dropdownActions);
+		]
 
 	*/
 
@@ -87,7 +80,6 @@
 	*  =========== */
 
 	const updateCard = inject('updateCard');
-	const { actions } = inject('dropdownContext');
 
 	const dropdownElement = useTemplateRef('dropdown')
 	function toggleDrowpdown() {
@@ -115,7 +107,10 @@
 	*	 ACTION FUNCTIONS
 	*  ==================== */
 
-	function doChoice(option, choice) {
+function doChoice(option, choice) {
+	console.log(option.action)
+
+	option.action(choice);
 
 		// Triggers board.vue common updateCard function
 		if (option.action == 'update' && option.parameter) {
@@ -124,7 +119,7 @@
 
 		// Triggers an action defined on a cardType
 		} else {
-			actions[option.action]();
+			//actions[option.action]();
 		}
 
 	}

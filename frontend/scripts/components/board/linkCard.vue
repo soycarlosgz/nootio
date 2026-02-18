@@ -6,17 +6,6 @@
 
 		<loading v-if="isloading"></loading>
 
-		<dropdown
-			:card = "card"
-			:options = "dropdownOptions"
-		></dropdown>
-
-		<resize
-			:card = "card"
-			:options = "config.resize"
-			:sizes = "config.sizes"
-		></resize>
-
 		<div class="youtube"
 			v-if="card.link_type == 1"
 		>
@@ -63,11 +52,6 @@
 <script setup>
 	import { defineProps, ref, useTemplateRef, onMounted, computed, watch, provide, inject } from 'vue';
 
-	import Dropdown from './components/dropdown.vue';
-
-	import Resize from './components/resize.vue';
-	import { useCardResizeInit } from './composables/useCardResize';
-
 	import Loading from '../loading.vue';
 
 	/* ==========
@@ -81,67 +65,10 @@
 		}
 	});
 
-	// For youtube
-	const configEmpty = {
-		resize: {
-			enabled: true,
-			mode: 'free',
-		},
-		sizes: {
-			minWidth: 410,
-			baseWidth: 410,
-			maxWidth: 800,
-			minHeight: 93,
-			baseHeight: 93,
-			maxHeight: 93
-		}
-	}
-
-	// For youtube
-	const configYT = {
-		resize: {
-			enabled: true,
-			mode: 'ratio',
-			ratio: (16/9)
-		},
-		sizes: {
-			minWidth: 200,
-			baseWidth: 410,
-			maxWidth: 500,
-		}
-	}
-
-	// For general cases
-	const configBase = {
-		resize: {
-			enabled: true,
-			mode: 'free',
-		},
-		sizes: {
-			minWidth: 200,
-			baseWidth: 410,
-			maxWidth: 500,
-			minHeight: 64,
-			baseHeight: 'auto',
-			maxHeight: 700
-		}
-	}
-
-	const config = resolveConfig();
-
-	function resolveConfig() {
-		var cardConfig = configBase;
-
-		if (card.link_type == 1) { cardConfig = configYT };
-		if (card.link_type == 0 && card.url === '') { cardConfig = configEmpty };
-
-		return cardConfig;
-	}
-
 	const link = ref(card.url);
 	const isUrlValid = ref(true);
 
-const isloading = ref(false);
+	const isloading = ref(false);
 
 	/* ==================
 	*	 INIT FUNCTIONS
@@ -167,27 +94,15 @@ const isloading = ref(false);
 		'link-wrapper': true,
 		'no-link': (card.link_type == '0' && card.url == ''),
 		'page': (card.link_type == '0' && card.url != ''),
-		'youtube': (card.link_type == '1'),
-		'resized': isResized.value
+		'youtube': (card.link_type == '1')
 	}));
 
 	const strStyle = computed(() => ({
-		width: resolveSize(card.width, config.sizes.baseWidth),
-		height: (config.resize.mode !== 'ratio') ? resolveSize(card.height, config.sizes.baseHeight) : '',
-
 		...(card.color && { backgroundColor: card.color })
 	}));
 
 	function updateColor(color) {
 		updateCard(card.ID, 'color', color );
-	}
-
-	function toggleImage() {
-		updateCard(card.ID, 'showImage', !card.showImage, { clean: false } );
-	}
-
-	function toggleDescription() {
-		updateCard(card.ID, 'showDescription', !card.showDescription, { clean: false } );
 	}
 
 	/* ====================
@@ -265,57 +180,6 @@ const isloading = ref(false);
 			timer = setTimeout(() => { func.apply(this, args); }, timeout);
 		};
 	}
-
-	function resolveSize(value, fallback) {
-
-		console.log('before: ' + value + 'typeof = ' + typeof value +' fallback: ' +fallback)
-		if (value == null || value === 0) {
-			value = fallback + 'px';
-		} else {
-			value += !isNaN(value) ? 'px' : ''
-		} console.log('after: ' + value)
-
-		return value;
-	}
-
-	/* =======================
-	*	  RESIZE
-	*  ======================= */
-
-	const { isResized, resetSize } = useCardResizeInit(card, config, updateCard)
-
-	/* ============
-	*	 DROPDOWN
-	*  ============ */
-
-	const dropdownOptions = [
-		{
-			type: 'button',
-			title: '<i class="fa-solid fa-toggle-off"></i>Toggle Image',
-			action: 'toggleImage'
-		},
-		{
-			type: 'button',
-			title: '<i class="fa-solid fa-toggle-off"></i>Toggle Description',
-			action: 'toggleDescription'
-		},
-		{
-			type: 'button',
-			title: '<i class="fa-solid fa-toggle-off"></i>Reset Size',
-			action: 'resetSize'
-		},
-		{
-			type: 'list',
-			title: 'Select Color',
-			action: 'update',
-			parameter: 'color',
-			choices : BC.links
-		}
-	];
-
-	provide('dropdownContext', {
-		actions: { toggleImage, toggleDescription, resetSize }
-	});
 
 
 </script>
