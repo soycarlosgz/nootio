@@ -18,17 +18,14 @@
 			:options = "cardConfig"
 		></resize>
 
-		<component
-			:key="card.ID"
-			:is="cardConfig.component"
-			:card="card"
-		/>
+		<div class="card-wrapper">
+			<component
+				:key="card.ID"
+				:is="cardConfig.component"
+				:card="card"
+			/>
+		</div>
 
-		<template>
-			{{ cardConfig.dropdown  }}
-			{{ card.type }}
-			{{ cardConfig.component }}
-		</template>
 	</div>
 
 </template>
@@ -73,18 +70,19 @@
 	// Generates class refering to the current card state
 	const strClass = computed(() => ({
 
-		'resized': isResized.value,
+		resized: isResized.value,
 
-		moving: card.state.moving,
-		invisible: card.state.invisible,
-		shouldDelete: card.state.shouldDelete,
+	    moving: card.state.moving,
+	    invisible: card.state.invisible,
+	    shouldDelete: card.state.shouldDelete,
 		isDeleting: card.state.isDeleting,
 
-		isConfigOpen : card.state.isConfigOpen,
+		isConfigOpen: card.state.isConfigOpen,
 
-		isResizing: card.state.isResizing,
+	    isResizing: card.state.isResizing,
 		isRotating: card.state.isRotating,
-	}))
+  	}))
+
 
 	/* =======================
 	*	  DROPDOWN
@@ -95,6 +93,7 @@
 		resetSize(card) {
 			updateCard(card.ID, 'width', cardConfig.value.baseWidth, { clean: false });
 			updateCard(card.ID, 'height', cardConfig.value.baseHeight, { clean: false });
+			isResized.value = false;
 		},
 
 		update(card, key, value) {
@@ -102,7 +101,6 @@
 		},
 
 		toggle(card, key) {
-			console.log(card);
 			updateCard(card.ID, key, !card[key], { clean: false });
 		},
 
@@ -131,12 +129,18 @@
 
 	const isResized = ref(false);
 	watch(() => [card.width, card.height], ([newW, newH]) => {
+		if (!card.state.isResizing) return;
 		isResized.value = !(newW == cardConfig.baseWidth && newH == cardConfig.baseHeight)
 	});
 
 	onMounted(() => {
 
-		if (card.width != cardConfig.baseWidth || card.height != cardConfig.baseHeight) {
+		// Set initial default sizes
+		if (!Number(card.width)) { card.width = cardConfig.value.baseWidth }
+		if (!Number(card.height)) { card.height = cardConfig.value.baseHeight }
+
+		// Set resized status
+		if (card.width != cardConfig.value.baseWidth || card.height != cardConfig.value.baseHeight) {
 			isResized.value = true;
 		}
 

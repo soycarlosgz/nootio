@@ -88,7 +88,7 @@
 
 		// If open Attach listener to close dropdown on clickoutside
 		if (newState === true) {
-			document.addEventListener('click', handleClickOutside);
+			document.addEventListener('pointerdown', handleClickOutside);
 		}
 
 		// ToggleClass
@@ -99,7 +99,7 @@
 	function handleClickOutside(e) {
 		if (dropdownElement.value && !dropdownElement.value.contains(e.target)) {
 			updateCard(card.ID, 'isConfigOpen', false, { clean: false, save: false, isState: true } );
-			document.removeEventListener('click', handleClickOutside);
+			document.removeEventListener('pointerdown', handleClickOutside);
 		}
 	}
 
@@ -107,20 +107,11 @@
 	*	 ACTION FUNCTIONS
 	*  ==================== */
 
-function doChoice(option, choice) {
-	console.log(option.action)
+	// Triggers the action related
+	function doChoice(option, choice) {
 
-	option.action(choice);
-
-		// Triggers board.vue common updateCard function
-		if (option.action == 'update' && option.parameter) {
-			updateCard(cardId, option.parameter, choice);
-			isDropdownOpen.value = false;
-
-		// Triggers an action defined on a cardType
-		} else {
-			//actions[option.action]();
-		}
+		option.action(choice);
+		updateCard(card.ID, 'isConfigOpen', false, { clean: false, save: false, isState: true } );
 
 	}
 

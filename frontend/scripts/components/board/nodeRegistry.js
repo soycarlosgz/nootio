@@ -71,7 +71,7 @@ export const nodeRegistry = {
 		const base = {
 			component: LinkCard,
 			dropdown: true,
-			resizable: false,
+			resizable: true,
 			rotatable: false,
 			dropdown: (card, engine) => [
 				{
