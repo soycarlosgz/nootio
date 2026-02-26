@@ -1,15 +1,36 @@
+.card:hover, .card.isConfigOpen{
+	.card_config{
+		display: block;
+	}
+}
+
+.card.isConfigOpen{
+	.toggle_buton{
+		border-color: #6868ff;
+	}
+}
+
 .card_config{
 	display: none;
 	position: absolute;
-	top: 5px;
-	right: 5px;
+	top: -9px;
+	right: -4px;
 	z-index: 1;
 
 	.toggle_buton{
-		color: #a1a1a1;
-		background-color: white;
+		color: white;
+		background-color: #6868ff;
 		padding: 5px;
 		border-radius: 50%;
+		box-shadow: 1px 1px 4px #0000007a;
+		display: flex;
+		border: 2px solid white;
+		transition: all .1s ease-in;
+		cursor: pointer;
+
+		&:hover{
+			border-color: #6868ff;
+		}
 
 		i { cursor: pointer; }
 	}

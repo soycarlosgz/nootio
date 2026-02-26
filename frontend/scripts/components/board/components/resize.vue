@@ -78,8 +78,8 @@
 			newW = clamp(newW, options.minWidth, options.maxWidth)
 
 			// Set height
-			if (options.mode === 'ratio') {
-				newH = Math.round(newW / options.ratio)
+			if (options.resizeMode === 'ratio') {
+				newH = Math.round(newW / options.ratio) + 10; // 10px added for the top "handle" to wrap the card
 			} else {
 				newH = clamp(newH, options.minHeight, options.maxHeight)
 			}

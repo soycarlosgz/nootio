@@ -41,15 +41,6 @@
 		transform-origin: left center;
 	}
 
-	&:hover, &.isConfigOpen{
-		.card_config{
-			display: block;
-		}
-		.resize-handle{
-			display: flex;
-		}
-	}
-
 	&.isResizing{
 		> div{
 			pointer-events: none;

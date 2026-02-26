@@ -1,3 +1,9 @@
+.card:hover{
+	.resize-handle{
+		display: flex;
+	}
+}
+
 .resize-handle{
 	display: none;
 	position: absolute;

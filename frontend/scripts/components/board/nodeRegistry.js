@@ -114,7 +114,7 @@ export const nodeRegistry = {
 		}
 
 		// Youtube
-		if (card.link_type === 1) {
+		if (card.link_type == 1) {
 			return {
 				...base,
 				resizeMode: 'ratio',
