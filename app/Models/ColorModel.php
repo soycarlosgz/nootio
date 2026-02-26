@@ -12,11 +12,17 @@ class ColorModel extends Model
     protected $returnType  = 'object';
 
     protected $allowedFields = [
-        'type',
-        'parent_ID',
-        'position_top',
-        'position_left',
-    ];
+		'icon_ID',
+		'type',
+		'content',
+		'parent_ID',
+		'top',
+		'left',
+		'width',
+		'height',
+		'zindex',
+		'rotation'
+	];
 
     protected $tableFields = [
 		'color',
@@ -45,13 +51,24 @@ class ColorModel extends Model
 	{
 		$ID = $rawData['ID'];
 
-        // Base item
-        $this->where('ID', $ID)
-        	->set([
-				'position_top' => $rawData['position_top'],
-				'position_left' => $rawData['position_left'],
-             ])
-            ->update();
+		// Required Base fields
+		$updateData = [
+			'top' => $rawData['top'],
+			'left' => $rawData['left'],
+		];
+
+		// Optional Base fields
+		$optionalFields = ['width', 'height', 'zindex', 'rotation'];
+		foreach ($optionalFields as $field) {
+			if (array_key_exists($field, $rawData)) {
+				$updateData[$field] = $rawData[$field];
+			}
+		}
+
+		// Base table update
+		$this->where('ID', $ID)
+			->set($updateData)
+			->update();
 
         // Color table
         $arrDataToUpdate = array_intersect_key($rawData, array_flip($this->tableFields));

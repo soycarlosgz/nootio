@@ -161,8 +161,8 @@
 
 		var newCard = normalizeCard({
 			ID : 'new',
-			position_top: (e.top)?? -1000,
-			position_left: (e.left)?? -1000,
+			top: (e.top)?? -1000,
+			left: (e.left)?? -1000,
 			parent_ID : BI.ID,
 			...params
 		})
@@ -225,8 +225,8 @@
 		currentMovingCard.value.state.moving = true;
 
 		dragStartInfo.value = {
-			initialTop : card.position_top,
-			initialLeft : card.position_left,
+			initialTop : card.top,
+			initialLeft : card.left,
 			insideTop: e.clientY - currentCardTop,
 			insideLeft: e.clientX - currentCardLeft,
 			headerHeight : headerElement.offsetHeight,
@@ -278,8 +278,8 @@
 		}
 
 		// Set values
-		currentMovingCard.value.position_top  = newTop;
-	  	currentMovingCard.value.position_left = newLeft;
+		currentMovingCard.value.top  = newTop;
+	  	currentMovingCard.value.left = newLeft;
 
 	}
 
@@ -317,8 +317,8 @@
 	function onDragKeyPress(e) {
 		// Cancel movement if press Esc
 		if(e.key === "Escape" || e.key === "Esc") {
-			currentMovingCard.value.position_top  = dragStartInfo.value.initialTop;
-		  	currentMovingCard.value.position_left  = dragStartInfo.value.initialLeft;
+			currentMovingCard.value.top  = dragStartInfo.value.initialTop;
+		  	currentMovingCard.value.left  = dragStartInfo.value.initialLeft;
 			onDragEnd();
 	    }
 	}
@@ -418,8 +418,8 @@
 	async function handleTextPaste(e, text) {
 
 		let newCard = {
-			position_left: 310,
-			position_top: 125
+			left: 310,
+			top: 125
 		},
 			type;
 

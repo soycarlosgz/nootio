@@ -8,16 +8,20 @@ class CardsModel extends Model
 {
     protected $table = 'cards';
 
-    protected $returnType  = 'object';
+	protected $returnType  = 'object';
 
-    protected $allowedFields = [
-            'content',
-            'color',
-            'type',
-            'parent_ID',
-            'position_top',
-            'position_left',
-        ];
+	protected $allowedFields = [
+		'icon_ID',
+		'type',
+		'content',
+		'parent_ID',
+		'top',
+		'left',
+		'width',
+		'height',
+		'zindex',
+		'rotation'
+	];
 
     public function getCardInfoByID($ID = false)
     {

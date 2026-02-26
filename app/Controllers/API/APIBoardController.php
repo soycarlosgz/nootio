@@ -108,7 +108,7 @@ class APIBoardController extends BaseController
         }
 
         // Filter
-        $arrBaseFields = ['ID', 'position_top', 'position_left', 'type', 'parent_ID', 'owner_ID' ];
+        $arrBaseFields = ['ID', 'top', 'left', 'width', 'height', 'zindex', 'rotation', 'type', 'parent_ID', 'owner_ID' ];
         $arrTypeSchemas = [
             '1' => ['content', 'color', 'icon_ID', 'guid'], // Board
             '2' => ['content', 'color'], // Note
@@ -155,10 +155,10 @@ class APIBoardController extends BaseController
         }
 
         // Filter
-        $arrBaseFields = ['ID', 'position_top', 'position_left'];
+        $arrBaseFields = ['ID', 'top', 'left', 'width', 'height', 'zindex', 'rotation',];
         $arrTypeSchemas = [
             '1' => ['content', 'color', 'icon_ID', 'guid'], // Board
-            '2' => ['content', 'color', 'width', 'height'], // Note
+            '2' => ['content', 'color'], // Note
             '3' => ['checklist'], // Checklist
             '4' => ['color'], // Color
             '5' => ['title', 'url', 'link_type', 'image', 'showImage', 'showDescription', 'description', 'color'], // Link

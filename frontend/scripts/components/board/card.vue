@@ -62,8 +62,8 @@
 
 		width: resolveSize(card.width, cardConfig.value.baseWidth),
 		height: resolveSize(card.height, cardConfig.value.baseHeight),
-		top: card.position_top + 'px',
-		left: card.position_left + 'px'
+		top: card.top + 'px',
+		left: card.left + 'px'
 
 	}));
 
