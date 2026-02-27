@@ -18,12 +18,19 @@ export const nodeRegistry = {
 		dropdown: (card, engine) => [
 			{
 				type: 'button',
-				title: '<i class="fa-solid fa-toggle-off"></i>Reset Size',
+				text: '<i class="fa-solid fa-toggle-off"></i>Reiniciar tamaño',
 				action: () => engine.resetSize(card)
 			},
 			{
+				type: 'spacer'
+			},
+			{
+				type: 'title',
+				text: 'Select Color'
+			},
+			{
 				type: 'list',
-				title: 'Select Color',
+				text: 'Select Color',
 				action: (value) => engine.update(card, 'color', value),
 				parameter: 'color',
 				choices : BC.list
@@ -44,12 +51,15 @@ export const nodeRegistry = {
 		dropdown: (card, engine) => [
 			{
 				type: 'button',
-				title: '<i class="fa-solid fa-toggle-off"></i>Reset Size',
+				text: '<i class="fa-solid fa-toggle-off"></i>Reiniciar tamaño',
 				action: () => engine.resetSize(card)
 			},
 			{
+				type: 'spacer'
+			},
+			{
 				type: 'button',
-				title: '<i class="fa-solid fa-plus"></i>Nuevo elemento',
+				text: '<i class="fa-solid fa-plus"></i>Nuevo elemento',
 				action: () => engine.checklist.addRow(card)
 			}
 		]
@@ -73,43 +83,61 @@ export const nodeRegistry = {
 			dropdown: true,
 			resizable: true,
 			rotatable: false,
-			dropdown: (card, engine) => [
-				{
+			dropdown: (card, engine) => {
+				var options = [];
+
+				options.push({
 					type: 'button',
-					title: '<i class="fa-solid fa-toggle-off"></i>Toggle Image',
-					action: () => engine.toggle(card, 'showImage'),
-				},
-				{
-					type: 'button',
-					title: '<i class="fa-solid fa-toggle-off"></i>Toggle Description',
-					action: () => engine.toggle(card, 'showDescription'),
-				},
-				{
-					type: 'button',
-					title: '<i class="fa-solid fa-toggle-off"></i>Reset Size',
+					text: '<i class="fa-solid fa-toggle-off"></i>Reiniciar tamaño',
 					action: () => engine.resetSize(card)
-				},
-				{
-					type: 'list',
-					title: 'Select Color',
-					action: 'update',
-					parameter: 'color',
-					choices : BC.links
+				});
+
+				// Pages only
+				if (card.link_type == 0 && card.url !== ''){
+
+					options.push({ type: 'spacer' });
+					options.push({
+						type: 'button',
+						text: '<i class="fa-solid fa-toggle-off"></i>Toggle Image',
+						action: () => engine.toggle(card, 'showImage'),
+					})
+					options.push({
+						type: 'button',
+						text: '<i class="fa-solid fa-toggle-off"></i>Toggle Description',
+						action: () => engine.toggle(card, 'showDescription'),
+					})
 				}
-			]
+
+				// For not empty only
+				if (card.url !== '') {
+					options.push({ type: 'spacer' });
+					options.push({
+						type: 'title',
+						text: 'Select Color'
+					})
+					options.push({
+						type: 'list',
+						parameter: 'color',
+						choices: BC.links,
+						action: 'update',
+					})
+				}
+
+				return options;
+			}
 		}
 
 		// Emtpy case
-		if (card.link_type === 0 && card.url === '') {
+		if (card.url === '') {
 			return {
 				...base,
 				resizeMode: 'free',
 				minWidth: 200,
 				baseWidth: 410,
-				maxWidth: 500,
-				minHeight: 64,
+				maxWidth: 700,
+				minHeight: 93,
 				baseHeight: 'auto',
-				maxHeight: 700
+				maxHeight: 93
 			}
 		}
 

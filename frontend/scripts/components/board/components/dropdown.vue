@@ -9,21 +9,24 @@
 		<div class="options_dropdown" v-show="card.state.isConfigOpen">
 
 			<div v-for="(option, index) in options"
-			:class="['options_block', option.title.toLowerCase().replace(/\s+/g,'') ]">
+			class="options_block">
 
-				<div v-if="['list'].includes(option.type)"
-				class="options_title">{{ option.title }}</div>
+				<div v-if="option.type =='button'" class="options_button"
+					@click="doChoice(option)" v-html="option.text">
+				</div>
 
-				<div v-if="option.type =='list'" class="options">
+				<div v-else-if="option.type =='list'" class="options">
 					<div class="colorPick"
 						v-for="(choice, cindex) in option.choices" :key="cindex"
-						:style="'background-color:' + choice + ';'"
+						:style="{ backgroundColor: choice }"
 						@click="doChoice(option, choice)"></div>
 				</div>
 
-				<div v-if="option.type =='button'" class="options_button"
-					@click="doChoice(option)" v-html="option.title">
+				<div v-else-if="option.type =='title'" class="options_title"
+					v-html="option.text">
 				</div>
+
+				<div v-else-if="option.type =='spacer'" class="options_spacer"></div>
 
 			</div>
 
