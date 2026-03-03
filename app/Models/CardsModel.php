@@ -42,4 +42,38 @@ class CardsModel extends Model
         ->getResult();
 	}
 
+	public function getMediaOwners($strFilename, $strType){
+
+		// Find card parent
+		if($strType == 'links'){
+			$card = $this->db->table('card_link cl')
+				->select('c.ID, c.parent_id')
+				->join('cards c', 'c.ID = cl.card_ID')
+				->where('cl.image', $strFilename)
+				->get()->getResult()[0];
+		}
+
+		// Get parent data
+		$parent = $this->db->table('cards')
+			->select('ID, parent_id, type')
+			->where('ID', $card->parent_id)
+			->get()->getResult()[0];
+
+		// If is not a board board iterate
+		if ($parent->type != 1){
+			$parent = $this->db->table('cards')
+				->select('ID, parent_id, type')
+				->where('ID', $parent->parent_id)
+				->get()->getResult()[0];
+		}
+
+		// Get permissions
+		$cardPermissions = $this->db->table('user_card')
+			->where('card_id', $parent->ID)
+			->get()->getResult()[0];
+
+		return $cardPermissions;
+
+	}
+
 }

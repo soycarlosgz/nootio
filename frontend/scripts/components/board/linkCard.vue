@@ -19,7 +19,7 @@
 			v-else-if="card.link_type == 0 && card.url != ''"
 		>
 			<div class="image" v-if="card.showImage">
-				<img :src="card.image" :alt="card.title">
+				<img :src="'/u/m/l/' + card.image" :alt="card.title">
 			</div>
 			<a :href="card.url" target="_BLANK" class="content">
 				<div class="title">{{ card.title }}</div>

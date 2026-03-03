@@ -233,6 +233,11 @@ class APIBoardController extends BaseController
         return strtolower($slug);
     }
 
+
+    /* =========================
+			LINK STUFF
+	========================== */
+
     /*
     * Endpoint to return information of an URL
     * for the link card
@@ -297,7 +302,7 @@ class APIBoardController extends BaseController
 		return [
 			'title' => $data['title'],
 			'description' => strip_tags($data['description']),
-			'image' => $data['cover_url'],
+			'image' => $strImage = $this->extractImageFromLink($data['cover_url']),
 			'type' => 'artstation'
 		];
 	}
@@ -325,7 +330,7 @@ class APIBoardController extends BaseController
 
 		$strTitle = $getMeta("og:title") ?? $getMeta("title");
 		$strDescription = $getMeta("og:description") ?? $getMeta("description");
-		$strImage = $getMeta("og:image");
+		$strImage = $this->extractImageFromLink($getMeta("og:image"));
 
 		if (!$strTitle) {
 			$titles = $dom->getElementsByTagName("title");
@@ -339,6 +344,40 @@ class APIBoardController extends BaseController
 			'description' => $strDescription,
 			'image' => $strImage
 		];
+
+	}
+
+	public function extractImageFromLink(string $strImage){
+
+		// exit if empty
+		if(empty($strImage)){ return null; }
+
+		$imageContent = @file_get_contents($strImage);
+
+		// Exit if no content
+		if ($imageContent === false) { return null; }
+
+		// Validations
+		$strFileInfo = new \finfo(FILEINFO_MIME_TYPE);
+		$strFileMimeType = $strFileInfo->buffer($imageContent);
+
+		$allowedFormats = [
+			'image/jpeg' => 'jpg',
+			'image/png'  => 'png',
+			'image/webp' => 'webp',
+			'image/gif'  => 'gif'
+		];
+
+		// Exit if not allowed type
+		if (!isset($allowedFormats[$strFileMimeType])) { return null; }
+
+		// Generates filename
+		$fileName = uniqid('link_', true) . '.' . $allowedFormats[$strFileMimeType];
+		$path = WRITEPATH . 'uploads/links/';
+
+		file_put_contents($path . $fileName, $imageContent);
+
+		return $fileName;
 
 	}
 
@@ -369,9 +408,9 @@ class APIBoardController extends BaseController
 		return $oPage->getBody();
 	}
 
-	/* ======================
-			USER STUFF
-	====================== */
+	/* =========================
+			PROFILE STUFF
+	========================== */
 	function updateProfileData(){
 
 		$arrRawData = $this->request->getJSON(true);

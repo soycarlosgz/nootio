@@ -44,8 +44,11 @@ $routes->get('/', 'Home::index');
 // PROFILE
 $routes->get('/myprofile', 'Profile::index', ['filter' => 'auth']);
 
-// NOTES !
+// BOARDS !
 $routes->group('u', ['filter' => 'auth'], function($routes) {
 	$routes->get('(:segment)', 'Dashboard::index/$1');
 	$routes->get('(:segment)/(:segment)', 'Dashboard::board/$1/$2');
+
+	// Media
+	$routes->get('m/(:segment)/(:segment)', 'Media::serve/$1/$2');
 });

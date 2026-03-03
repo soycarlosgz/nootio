@@ -100,6 +100,17 @@ class LinkModel extends Model
 
     public function deleteCard($ID){
 
+    	// Retrieve data to delete related image
+	    $card = $this->db->table('card_link')
+	    		->where('card_ID', $ID)
+	            ->get()->getRow();
+
+	    // If it has file, delete it
+	    $strPath = WRITEPATH . 'uploads/links/' . $card->image;
+	    if (is_file($strPath)) {
+	        unlink($strPath);
+	    }
+
         // Base item
         $this->where('ID', $ID)
             ->delete();

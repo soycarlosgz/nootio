@@ -1,9 +1,9 @@
 @use 'reset';
 @use 'header';
 @use 'components/modal';
-@use 'components/home/new-board';
-@use 'components/home/edit-board';
-@use 'components/home/delete-board';
+@use 'components/dashboard/new-board';
+@use 'components/dashboard/edit-board';
+@use 'components/dashboard/delete-board';
 
 #dashboard{
     height: 100vh;
@@ -158,7 +158,7 @@
 
                     .board_handle{
                         background-color: white;
-                        width: 20px;
+                        width: 15px;
                         height: 8px;
                         border-radius: 5px;
                         flex-shrink: 0;
@@ -172,14 +172,13 @@
                     border-top-left-radius: 5px;
                     border-bottom-left-radius: 5px;
                     display: flex;
-                    padding-left: 32px;
+                    padding: 0px 27px 0px 27px;
                     align-items: center;
                     transition: width .5s cubic-bezier(0.52, 0.02, 0.19, 1.02);
 
                     .icon_area {
                         height: 40px;
                         display: block;
-                        margin-right: 20px;
                         color: white;
 
                         svg {
