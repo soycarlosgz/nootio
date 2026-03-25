@@ -17,8 +17,8 @@ $routes->group('auth', function($routes) {
 
 // API
 $routes->group('api', function($routes) {
-	$routes->get('/', 'API\APIBoardController::index');
-	$routes->get('getIconsList', 'API\APIBoardController::getIconsList');
+	//$routes->get('/', 'API\APIBoardController::index');
+	//$routes->get('getIconsList', 'API\APIBoardController::getIconsList');
 
 	// API/Boards
 	$routes->post('createBoard', 'API\APIBoardController::createCardBoard');
@@ -51,4 +51,35 @@ $routes->group('u', ['filter' => 'auth'], function($routes) {
 
 	// Media
 	$routes->get('m/(:segment)/(:segment)', 'Media::serve/$1/$2');
+});
+
+// API V1
+$routes->group('api/v1', [
+	'namespace' => 'App\Controllers\API\V1',
+	'filter' => 'auth'
+	], function ($routes) {
+
+	$routes->group('cards', function ($routes) {
+		//$routes->post('create', 'CardController::createCard');
+		//$routes->post('update', 'CardController::updateCardData');
+	});
+
+	$routes->group('boards', function ($routes) {
+		//$routes->post('update', 'BoardController::updateCardBoard');
+	});
+
+	$routes->group('linkcards', function ($routes) {
+		//$routes->post('parse', 'LinkCardController::urlParse');
+		//$routes->post('extract', 'LinkCardController::extractDataFromPage');
+	});
+
+	$routes->group('profile', function ($routes) {
+		//$routes->post('update', 'ProfileController::updateProfileData');
+		//$routes->post('icon', 'ProfileController::updateProfileIcon');
+	});
+
+	$routes->group('icons', function ($routes) {
+		$routes->get('getList', 'IconsAPIController::getList'); // getIconsList
+	});
+
 });
