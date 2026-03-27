@@ -33,8 +33,8 @@ $routes->group('api', function($routes) {
 	$routes->post('urlParse', 'API\APIBoardController::urlParse');
 
 	// API/USER
-	$routes->post('updateProfileData', 'API\APIBoardController::updateProfileData');
-	$routes->post('updateProfileIcon', 'API\APIBoardController::updateProfileIcon');
+	//$routes->post('updateProfileData', 'API\APIBoardController::updateProfileData');
+	//$routes->post('updateProfileIcon', 'API\APIBoardController::updateProfileIcon');
 
 });
 
@@ -74,8 +74,8 @@ $routes->group('api/v1', [
 	});
 
 	$routes->group('profile', function ($routes) {
-		//$routes->post('update', 'ProfileController::updateProfileData');
-		//$routes->post('icon', 'ProfileController::updateProfileIcon');
+		$routes->post('updateProfile', 'ProfileAPIController::updateProfile');
+		$routes->post('updateIcon', 'ProfileAPIController::updateIcon');
 	});
 
 	$routes->group('icons', function ($routes) {

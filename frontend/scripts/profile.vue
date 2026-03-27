@@ -189,7 +189,7 @@
 		isLoading.value = false;
 		isSaved.value = true;
 
-		fetch(baseUrl + "/updateProfileData", {
+		fetch(baseUrl + "/profile/updateProfile", {
 			method: "POST",
 			headers: {"Content-Type": "application/json",},
 			body: JSON.stringify(userEdit.value),
@@ -238,7 +238,7 @@
 		isLoading.value = false;
 		isSaved.value = true;
 
-		fetch(baseUrl + "/updateProfileIcon", {
+		fetch(baseUrl + "/profile/updateIcon", {
 			method: "POST",
 			headers: {"Content-Type": "application/json",},
 			body: JSON.stringify(iconEdit.value),

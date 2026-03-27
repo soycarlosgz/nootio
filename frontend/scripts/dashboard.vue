@@ -100,7 +100,7 @@
 
 	function initIcons(){
 		if (!arrIcons.legth) {
-			fetch(baseUrl + "/getIconsList", {
+			fetch(baseUrl + "/icons/getList", {
 			  method: "GET",
 			  headers: {"Content-Type": "application/json",},
 			}).then(response => { return response.json();
