@@ -13,7 +13,7 @@ class ProfileAPIController extends BaseAPIController{
 		parent::__construct();
     }
 
-    function updateProfile(){
+    function updateInfo(){
 
 		$arrRawData = $this->request->getJSON(true);
 

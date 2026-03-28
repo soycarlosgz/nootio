@@ -17,24 +17,9 @@ $routes->group('auth', function($routes) {
 
 // API
 $routes->group('api', function($routes) {
-	//$routes->get('/', 'API\APIBoardController::index');
-	//$routes->get('getIconsList', 'API\APIBoardController::getIconsList');
-
-	// API/Boards
-	$routes->post('createBoard', 'API\APIBoardController::createCardBoard');
-	$routes->post('updateCardBoard', 'API\APIBoardController::updateCardBoard');
-
-	// API/Cards
-	$routes->post('updateCardData', 'API\APIBoardController::updateCardData');
-	$routes->post('createCard', 'API\APIBoardController::createCard');
-	$routes->post('deleteCard', 'API\APIBoardController::deleteCard');
 
 	// API/Links
 	$routes->post('urlParse', 'API\APIBoardController::urlParse');
-
-	// API/USER
-	//$routes->post('updateProfileData', 'API\APIBoardController::updateProfileData');
-	//$routes->post('updateProfileIcon', 'API\APIBoardController::updateProfileIcon');
 
 });
 
@@ -60,21 +45,22 @@ $routes->group('api/v1', [
 	], function ($routes) {
 
 	$routes->group('cards', function ($routes) {
-		//$routes->post('create', 'CardController::createCard');
-		//$routes->post('update', 'CardController::updateCardData');
+		$routes->post('create', 'CardAPIController::create');
+		$routes->post('update', 'CardAPIController::update');
+		$routes->post('delete', 'CardAPIController::delete');
 	});
 
 	$routes->group('boards', function ($routes) {
-		//$routes->post('update', 'BoardController::updateCardBoard');
+		//$routes->post('something', 'BoardAPIController::something');
 	});
 
-	$routes->group('linkcards', function ($routes) {
-		//$routes->post('parse', 'LinkCardController::urlParse');
-		//$routes->post('extract', 'LinkCardController::extractDataFromPage');
+	$routes->group('links', function ($routes) {
+		//$routes->post('parse', 'LinkAPIController::urlParse');
+		//$routes->post('extract', 'LinkAPIController::extractDataFromPage');
 	});
 
 	$routes->group('profile', function ($routes) {
-		$routes->post('updateProfile', 'ProfileAPIController::updateProfile');
+		$routes->post('updateInfo', 'ProfileAPIController::updateInfo');
 		$routes->post('updateIcon', 'ProfileAPIController::updateIcon');
 	});
 

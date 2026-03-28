@@ -174,7 +174,7 @@
 			onDragStart(e, newCard);
 		}
 
-		fetch(baseUrl +  "/createCard", {
+		fetch(baseUrl +  "/cards/create", {
 			method: "POST",
 			headers: {"Content-Type": "application/json",},
 			body: JSON.stringify( newCard ),
@@ -336,7 +336,7 @@
 			cards.value = cards.value.filter(c => c.ID != card.ID);
 		}, "200");
 
-		fetch(baseUrl + "/deleteCard", {
+		fetch(baseUrl + "/cards/delete", {
 			method: "POST",
 			headers: {"Content-Type": "application/json",},
 			body: JSON.stringify( { ID: card.ID }),
@@ -461,7 +461,7 @@
 	*/
 	function saveCardData(card) {
 
-		fetch(baseUrl + "/updateCardData", {
+		fetch(baseUrl + "/cards/update", {
 			method: "POST",
 			headers: {"Content-Type": "application/json",},
 			body: JSON.stringify(card),

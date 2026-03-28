@@ -125,7 +125,7 @@
 
 		toggleDeleteModal();
 
-		fetch(baseUrl + "/deleteCard", {
+		fetch(baseUrl + "/cards/delete", {
 			method: "POST",
 			headers: {"Content-Type": "application/json",},
 			body: JSON.stringify( { ID: currentDeleteBoard.value.ID }),
@@ -156,7 +156,7 @@
 
 		isEditModalOpen.value = false;
 
-		fetch(baseUrl + "/updateCardData", {
+		fetch(baseUrl + "/cards/update", {
 			method: "POST",
 			headers: {"Content-Type": "application/json",},
 			body: JSON.stringify(
@@ -166,8 +166,8 @@
 					color: oEditingBoard.value.color,
 					icon_ID : oEditingBoard.value.icon.ID,
 					type: boardTypeID,
-					position_top: 0,
-					position_left: 0
+					top: 0,
+					left: 0
 				}
 			),
 		}).then(response => { return response.json();
@@ -206,7 +206,7 @@
 
 	function createBoard() {
 
-		fetch(baseUrl + "/createCard", {
+		fetch(baseUrl + "/cards/create", {
 			method: "POST",
 			headers: {"Content-Type": "application/json",},
 			body: JSON.stringify(
