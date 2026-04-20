@@ -4,11 +4,6 @@
 		:style="strStyle"
 		>
 
-		<dropdown
-			:card-id = "card.ID"
-			:options = "dropdownOptions"
-		></dropdown>
-
 		<div class="{{name}}-text"
 			@mousedown.stop
 			@keydown="onKeypress"
@@ -24,11 +19,6 @@
 <script setup>
 	import { defineProps, ref, useTemplateRef, computed, inject } from 'vue';
 
-	import Dropdown from './dropdown.vue';
-
-	import Resize from './resize.vue';
-	import { useCardResizeInit } from '../../composables/useCardResize';
-
 	/* ==========
 	*	 SETUP
 	*  ========== */
@@ -40,49 +30,20 @@
 		}
 	});
 
-	const config = {
-		resize: {
-			enabled: true,
-			mode: 'free'
-		},
-		sizes: {
-			minWidth: 200,
-			baseWidth: 330,
-			maxWidth: 500,
-			minHeight: 64,
-			baseHeight: 'auto',
-			maxHeight: 700
-		}
-	}
-
 	const content = ref();
 
-	const {{name}}Colors = BC.list;
-
-	/* ==================
-	*	 INIT FUNCTIONS
-	*  ================== */
-
 	const strClass = computed(() => ({
-		'{{name}}-wrapper': true,
-		'isEmpty' : color.value == '',
-		'resized': isResized.value
+		'isEmpty' : color.value == ''
 	}));
 
 	const strStyle = computed(() => ({
-		width: resolveSize(card.width, config.sizes.baseWidth),
-		height: resolveSize(card.height, config.sizes.baseHeight),
-
-		//...(card.color && { borderColor: card.color })
+		...(card.color && { borderColor: card.color })
 	}));
-
-	const {{name}}Colors = BC.list;
 
 	/* ====================
 	*	   SAVE CONTENT
 	*  ==================== */
 	const updateCard = inject('updateCard');
-	const element = useTemplateRef('element');
 	const updateContent = debounce(() => doUpdateContent(), 300);
 	function doUpdateContent(){
 
@@ -104,33 +65,5 @@
 			timer = setTimeout(() => { func.apply(this, args); }, timeout);
 		};
 	}
-
-	function resolveSize(value, fallback) {
-
-		console.log('before: ' + value + 'typeof = ' + typeof value +' fallback: ' +fallback)
-		if (value == null || value === 0) {
-			value = fallback + 'px';
-		} else {
-			value += !isNaN(value) ? 'px' : ''
-		} console.log('after: ' + value)
-
-		return value;
-	}
-
-	/* =======================
-	*	  RESIZE
-	*  ======================= */
-
-	const { isResized, resetSize } = useCardResizeInit(card, config, updateCard)
-
-	/* ============
-	*	 DROPDOWN
-	*  ============ */
-
-	const dropdownOptions = [];
-
-	provide('dropdownContext', {
-		actions: { resetSize }
-	});
 
 </script>

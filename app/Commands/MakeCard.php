@@ -70,9 +70,9 @@ class MakeCard extends BaseCommand
         CLI::write("Model:", 'yellow');
         CLI::write("- Crear la tabla de 'card_{name}'", 'light_gray');
         CLI::write("Vue:", 'yellow');
-        CLI::write("- Añadir: import ". ucfirst($name) . " from './{vueName}.vue'; en card.vue", 'light_gray');
+        CLI::write("- Añadir nuevo item en /frontend/scripts/components/board/nodeRegistry.js", 'light_gray');
         CLI::write("Scss:", 'yellow');
-        CLI::write("- Añadir @use '{scssName}' en board/_card.scss.", 'light_gray');
+        CLI::write("- Añadir @use '{scssName}' en styles/board/_card.scss.", 'light_gray');
 
         CLI::newLine();
         CLI::write("✅ Card '{$name}' Succesfully Created!.", 'green');
