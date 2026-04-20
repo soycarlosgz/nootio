@@ -67,10 +67,11 @@ class MakeCard extends BaseCommand
         CLI::newLine();
         CLI::write("Controllers:", 'yellow');
         CLI::write("- Añadir la nueva tool en arrGroups app/Libraries/CardLibrary la nueva card: '{name}'", 'light_gray');
+        CLI::write("- Añadir load statement en getBoardChildrenCardsen() en /app/Models/BoardModel.php", 'light_gray');
         CLI::write("Model:", 'yellow');
         CLI::write("- Crear la tabla de 'card_{name}'", 'light_gray');
         CLI::write("Vue:", 'yellow');
-        CLI::write("- Añadir nuevo item en /frontend/scripts/components/board/nodeRegistry.js", 'light_gray');
+        CLI::write("- Añadir nuevo item e import en /frontend/scripts/components/board/nodeRegistry.js", 'light_gray');
         CLI::write("Scss:", 'yellow');
         CLI::write("- Añadir @use '{scssName}' en styles/board/_card.scss.", 'light_gray');
 
