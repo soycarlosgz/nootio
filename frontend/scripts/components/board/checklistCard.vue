@@ -66,7 +66,7 @@
 	});
 
 	// Updates checklist if item added externally
-	watch(() => [card.checklist], ([newChecklist]) => {
+	watch(() => card.checklist, ([newChecklist]) => {
 		checklist.value = JSON.parse(newChecklist);
 	});
 
