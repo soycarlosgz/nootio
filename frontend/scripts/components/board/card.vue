@@ -7,9 +7,9 @@
 	>
 
 		<dropdown
-			v-if="dropdownOptions.length"
+			v-if="cardConfig.dropdown"
 			:card = "card"
-			:options = "dropdownOptions"
+			:options = "cardConfig.dropdown"
 		></dropdown>
 
 		<resize
@@ -48,13 +48,18 @@
 
 	// Loads card config (parameters)
 	const cardConfig = computed(() => {
-		const entry = nodeRegistry[card.type]
 
-		if (typeof entry === "function") {
-			return entry(card)
+		const entry = nodeRegistry[card.type] ?? {}
+		const resolved = {}
+
+		// Turns functions into values if applicable
+		for (const key in entry) {
+
+			const value = entry[key]
+			resolved[key] = typeof value === "function" ? value(card, engine) : value
 		}
 
-		return entry || {}
+		return resolved
 	})
 
 	// Generates style (position, size, rotation, depth)
@@ -117,11 +122,6 @@
 			}
 		}
 	}
-
-	const dropdownOptions = computed(() => {
-		if (!cardConfig.value.dropdown) return []
-		return cardConfig.value.dropdown(card, engine)
-	})
 
 	/* =======================
 	*	  RESIZE
