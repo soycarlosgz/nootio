@@ -55,8 +55,8 @@ $routes->group('api/v1', [
 	});
 
 	$routes->group('links', function ($routes) {
-		//$routes->post('parse', 'LinkAPIController::urlParse');
-		//$routes->post('extract', 'LinkAPIController::extractDataFromPage');
+		$routes->post('parse', 'LinkAPIController::urlParse');
+		$routes->post('extract', 'LinkAPIController::extractDataFromPage');
 	});
 
 	$routes->group('profile', function ($routes) {

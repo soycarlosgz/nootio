@@ -49,8 +49,13 @@
 	// Loads card config (parameters)
 	const cardConfig = computed(() => {
 
-		const entry = nodeRegistry[card.type] ?? {}
+		let entry = nodeRegistry[card.type] ?? {}
 		const resolved = {}
+
+		// If entry is a function, execute it first
+		if (typeof entry === "function") {
+			entry = entry(card, engine)
+		}
 
 		// Turns functions into values if applicable
 		for (const key in entry) {
@@ -60,7 +65,7 @@
 		}
 
 		return resolved
-	})
+	});
 
 	// Generates style (position, size, rotation, depth)
 	const strStyle = computed(() => ({

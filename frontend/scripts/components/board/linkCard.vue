@@ -16,7 +16,7 @@
 		</div>
 
 		<div class="page-link"
-			v-else-if="card.link_type == 0 && card.url != ''"
+			v-else-if="card.link_type == 0 && card.url"
 		>
 			<div class="image" v-if="card.showImage">
 				<img :src="'/u/m/l/' + card.image" :alt="card.title">
@@ -142,7 +142,7 @@
 		isloading.value = true;
 
 		// Fetch Url
-		fetch(baseUrl + "/urlParse", {
+		fetch(baseUrl + "/links/parse", {
 			method: "POST",
 			headers: {"Content-Type": "application/json",},
 			body: JSON.stringify(
