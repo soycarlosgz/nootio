@@ -131,10 +131,22 @@ class BoardModel extends Model
 				->whereIn('card_id', $cardsByType[5] ?? [])
 				->get()->getResult();
 
-				// Mapping booleans
+				// Mapping
 				foreach ($arrLinks as $link) {
 					$link->showImage = (bool) $link->showImage;
 					$link->showDescription = (bool) $link->showDescription;
+				}
+		}
+
+		// Images
+		if (!empty($cardsByType[6])) {
+			$arrImages = $this->db->table('card_image')
+				->whereIn('card_id', $cardsByType[6] ?? [])
+				->get()->getResult();
+
+				// Mapping
+				foreach ($arrImages as $image) {
+					$image->meta = ($image->meta) ? json_decode($image->meta) : $image->meta;
 				}
 		}
 
@@ -148,18 +160,21 @@ class BoardModel extends Model
 				'2' => $arrNotes,
 				'3' => $arrChecklists,
 				'4' => $arrColors,
-				'5' => $arrLinks
+				'5' => $arrLinks,
+				'6' => $arrImages
 			};
 
 			// Merge type card into base card
-			foreach($checkCard as $card){
-				if($baseCard->ID == $card->card_ID){
+			if (is_array($checkCard)){
+				foreach($checkCard as $card){
+					if($baseCard->ID == $card->card_ID){
 
-					// Merge key and value
-					foreach ($card as $key => $value) {
-						$baseCard->$key = $value;
+						// Merge key and value
+						foreach ($card as $key => $value) {
+							$baseCard->$key = $value;
+						}
+						$arrCards[] = $baseCard;
 					}
-					$arrCards[] = $baseCard;
 				}
 			}
 

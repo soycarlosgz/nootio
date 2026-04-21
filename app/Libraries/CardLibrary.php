@@ -8,13 +8,14 @@ use App\Models\BoardsModel;
 use App\Models\NotesModel;
 use App\Models\ChecklistModel;
 use App\Models\ColorModel;
+use App\Models\ImageModel;
 
 class CardLibrary {
 
 	// Groups hardcoded for now
 	private static array $arrGroups = [
-	    'basic' => ['note', 'checklist', 'color', 'link'],
-	    'art' 	=> ['color'],
+	    'basic' => ['note', 'checklist', 'color', 'link', 'image'],
+	    'art' 	=> ['color', 'image'],
 	    'WIP'   => ['board']
 	];
 

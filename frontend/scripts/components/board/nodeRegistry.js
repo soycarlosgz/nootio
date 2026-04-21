@@ -2,6 +2,7 @@ import NoteCard from './noteCard.vue';
 import ChecklistCard from './checklistCard.vue';
 import ColorCard from './colorCard.vue';
 import LinkCard from './linkCard.vue';
+import ImageCard from './imageCard.vue';
 
 export const nodeRegistry = {
 	2: {
@@ -168,5 +169,25 @@ export const nodeRegistry = {
 			maxHeight: 700
 		}
 
-	}
+	},
+	6: {
+	 	component: ImageCard,
+		resizable: true,
+		resizeMode: 'ratio',
+		ratio: (card) => card.meta?.ratio ?? 1,
+		minWidth: 200,
+		baseWidth: 330,
+		maxWidth: 600,
+		minHeight: 64,
+		baseHeight: 'auto',
+		maxHeight: 700,
+		rotatable: false,
+		dropdown: (card, engine) => [
+			{
+				type: 'button',
+				text: '<i class="fa-solid fa-toggle-off"></i>Reiniciar tamaño',
+				action: () => engine.resetSize(card)
+			}
+		]
+	},
 }

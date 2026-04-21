@@ -51,6 +51,13 @@ class CardsModel extends Model
 				->join('cards c', 'c.ID = cl.card_ID')
 				->where('cl.image', $strFilename)
 				->get()->getResult()[0];
+
+		}else if($strType == 'images'){
+			$card = $this->db->table('card_image ci')
+				->select('c.ID, c.parent_id')
+				->join('cards c', 'c.ID = ci.card_ID')
+				->where('ci.filename', $strFilename)
+				->get()->getResult()[0];
 		}
 
 		// Get parent data

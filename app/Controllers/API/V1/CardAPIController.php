@@ -32,6 +32,7 @@ class CardAPIController extends BaseAPIController{
 			'3' => ['checklist'], // Checklist
 			'4' => ['color'], // Color
 			'5' => ['title', 'url', 'link_type', 'image', 'showImage', 'showDescription', 'description', 'color'], // Link
+			'6' => ['filename', 'meta'], // Image
 		];
 
 		// Create the allowed fields
@@ -84,6 +85,7 @@ class CardAPIController extends BaseAPIController{
 			'3' => ['checklist'], // Checklist
 			'4' => ['color'], // Color
 			'5' => ['title', 'url', 'link_type', 'image', 'showImage', 'showDescription', 'description', 'color'], // Link
+			'6' => ['filename', 'meta'], // Image
 		];
 
 		// Create the allowed fields

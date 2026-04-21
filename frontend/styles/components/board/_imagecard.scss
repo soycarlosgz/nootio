@@ -1,0 +1,24 @@
+@use 'resize';
+
+.card.moving{
+	.image-wrapper{
+		cursor: grabbing;
+	}
+}
+
+.image-wrapper{
+	background-color: white;
+	cursor: grab;
+
+	*{
+		cursor: auto;
+	}
+
+	img{
+		pointer-events: none;
+		height: auto;
+		width: 100%;
+		display: block;
+	}
+
+}
