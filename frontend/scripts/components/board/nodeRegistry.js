@@ -170,24 +170,37 @@ export const nodeRegistry = {
 		}
 
 	},
-	6: {
-	 	component: ImageCard,
-		resizable: true,
-		resizeMode: 'ratio',
-		ratio: (card) => card.meta?.ratio ?? 1,
-		minWidth: 200,
-		baseWidth: 330,
-		maxWidth: 600,
-		minHeight: 64,
-		baseHeight: 'auto',
-		maxHeight: 700,
-		rotatable: false,
-		dropdown: (card, engine) => [
-			{
-				type: 'button',
-				text: '<i class="fa-solid fa-toggle-off"></i>Reiniciar tamaño',
-				action: () => engine.resetSize(card)
+	6: card => {
+		const base = {
+			component: ImageCard,
+			rotatable: false,
+			minWidth: 250,
+			baseWidth: 250,
+			maxWidth: 250,
+			minHeight: 230,
+			baseHeight: 230,
+			maxHeight: 230,
+		}
+
+		if (card.filename) {
+			return {
+				...base,
+				resizable: true,
+				resizeMode: 'ratio',
+				ratio: (card) => card.meta?.ratio ?? 1,
+				dropdown: (card, engine) => [
+					{
+						type: 'button',
+						text: '<i class="fa-solid fa-toggle-off"></i>Reiniciar tamaño',
+						action: () => engine.resetSize(card)
+					}
+				]
 			}
-		]
+		} else {
+			return {
+				...base,
+				resizable: false,
+			}
+		}
 	},
 }

@@ -59,6 +59,10 @@ $routes->group('api/v1', [
 		$routes->post('extract', 'LinkAPIController::extractDataFromPage');
 	});
 
+	$routes->group('images', function ($routes) {
+		$routes->post('saveImage', 'ImageAPIController::saveImage');
+	});
+
 	$routes->group('profile', function ($routes) {
 		$routes->post('updateInfo', 'ProfileAPIController::updateInfo');
 		$routes->post('updateIcon', 'ProfileAPIController::updateIcon');
