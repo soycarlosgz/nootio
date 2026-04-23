@@ -18,8 +18,9 @@
 		<div class="page-link"
 			v-else-if="card.link_type == 0 && card.url"
 		>
-			<div class="image" v-if="card.showImage">
-				<img :src="'/u/m/l/' + card.image" :alt="card.title">
+			<div class="image" v-show="card.showImage">
+				<img :src="'/u/m/l/' + card.image" :alt="card.title"
+					@error="retryLoad" @load="imageLoaded">
 			</div>
 			<a :href="card.url" target="_BLANK" class="content">
 				<div class="title">{{ card.title }}</div>
@@ -179,6 +180,23 @@
 			clearTimeout(timer);
 			timer = setTimeout(() => { func.apply(this, args); }, timeout);
 		};
+	}
+
+	const retries = ref(0);
+	const maxRetries = 4;
+	function retryLoad(e) {
+		if (retries.value >= maxRetries) return;
+
+		updateCard(card.ID, 'showImage', false, { save: false });
+
+		setTimeout(() => {
+			retries.value++;
+			e.target.src = `/u/m/l/${card.image}?t=${Date.now()}`;
+		}, 200);
+	}
+
+	function imageLoaded() {
+		updateCard(card.ID, 'showImage', true, { save: false });
 	}
 
 

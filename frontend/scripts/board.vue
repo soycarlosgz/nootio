@@ -418,16 +418,24 @@
 	async function handleTextPaste(e, text) {
 
 		let newCard = {
-			left: 310,
-			top: 125
-		},
+				left: 310,
+				top: 125
+			},
 			type;
 
+		// Check if its url;
 		try {
-
 			new URL(text);
+			newCard.type = 5; // 5 == 'link'
+			newCard.url = text;
+		} catch {
+			newCard.type = 2; // 2 == 'note'
+			newCard.content = text;
+		}
 
-			const response = await fetch(baseUrl + "/urlParse", {
+		// If its url, process it
+		if (newCard.type == 5) {
+			const response = await fetch(baseUrl + "/links/parse", {
 				method: "POST",
 				headers: { "Content-Type": "application/json" },
 				body: JSON.stringify({ url: text }),
@@ -438,13 +446,9 @@
 			newCard = {
 				... newCard,
 				url : text,
-				type : 5 ,
 				... data.data
 			}
 
-		} catch {
-			newCard.content = text;
-			newCard.type = 2; // 2 == 'note'
 		}
 
 		console.log('created on text paste:')

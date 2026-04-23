@@ -44,6 +44,11 @@ class Media extends BaseController
 
 		// Ownership status
 		$oOwner = $this->cardsModel->getMediaOwners($strFilename, $arrPathMap[$strType]);
+
+		if(!$oOwner){
+			throw PageNotFoundException::forPageNotFound("Image not found: '$strFilename'");
+		}
+
 		if($this->currentUser != $oOwner->user_ID){
 			throw PageNotFoundException::forPageNotFound("You dont haver permission to view '$strFilename'");
 		}
