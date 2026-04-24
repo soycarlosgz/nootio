@@ -1,7 +1,7 @@
 @use 'resize';
 
 .card.moving{
-	.image-wrapper{
+	.image-wrapper, .image-wrapper-empty{
 		cursor: grabbing;
 	}
 }
@@ -24,6 +24,7 @@
 }
 
 .image-wrapper-empty{
+	cursor: grab;
 	background-color: white;
 	height: 230px;
 	width: 250px;
