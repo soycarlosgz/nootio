@@ -5,9 +5,16 @@
 	</div>
 
 	<div class="image-wrapper-empty" v-else>
-		<div class="image-wrapper-content" @click="addImage">
+		<div class="image-wrapper-content"
+				:class="{ isDropping }"
+				@click="addImage"
+				@dragenter="onDragEnter"
+				@dragover="onDragOver"
+				@dragleave="onDragLeave"
+				@drop="onDrop"
+			>
 			<i class="fa-solid fa-image"></i>
-			<span>Select your image</span>
+			<span>Upload an image</span>
 			<input
 				type="file"
 				ref="input"
@@ -34,7 +41,7 @@
 		}
 	});
 
-	const content = ref();
+	const isDropping = ref(false);
 
 	const strClass = computed(() => ({
 		'isEmpty' : content.value == ''
@@ -57,7 +64,7 @@
 
 	const baseUrl = import.meta.env.VITE_API_URL;
 
-	// Fires when choosing image (after prompt)
+	// Fires when choosing image (after clicked prompt)
 	function onImageSelection(event) {
 
 		const image = event.target.files[0];
@@ -76,6 +83,12 @@
 			return;
 		}
 
+		handleImageUpload(image)
+
+	}
+
+	function handleImageUpload(image) {
+
 		const formData = new FormData()
 		formData.append("image", image)
 
@@ -88,10 +101,9 @@
 			//let parsedInfo = data.data;
 			//updateCard(card.ID, 'filename', parsedInfo.filename );
 
-			console.log(data);
+			console.log(data.data);
 
 		});
-
 	}
 
 	const updateCard = inject('updateCard');
@@ -100,6 +112,66 @@
 
 		// Save change info to parent to save (cardID, property, newValue)
 		updateCard(card.ID, 'filename', /* let DATA_TO_SAVE */)
+	}
+
+	/* =======================
+	*	  DRAGGING FUNCTIONS
+	*  ======================= */
+
+	// Activates on drag enter
+	function onDragEnter(e) {
+		if (!isImageDrag(e)) return;
+		isDropping.value = true;
+	}
+
+	// Activates while moving inside (needed for compatibilty)
+	function onDragOver(e) {
+		e.preventDefault();
+	}
+
+	// Activates on leaving
+	function onDragLeave(e) {
+
+		// Keep it working if hovering on children
+		if (!e.relatedTarget || e.currentTarget.contains(e.relatedTarget)) {
+			return;
+		}
+
+		isDropping.value = false;
+	}
+
+	// Activates on dropping
+	function onDrop(e) {
+
+		e.preventDefault();
+		isDropping.value = false;
+		if (!isImageDrag(e)) return;
+		const file = e.dataTransfer.files[0];
+
+		console.log("Dropped image on image card:", file);
+
+		handleImageUpload(file);
+
+	}
+
+	function isImageDrag(e) {
+
+		const items = e.dataTransfer?.items;
+		if (!items) return false;
+
+		const allowed = [
+			"image/jpeg",
+			"image/png",
+			"image/webp",
+			"image/gif"
+		];
+
+		if (allowed.includes(items[0].type)) {
+			return true;
+		}
+
+		return false;
+
 	}
 
 	/* =======================
