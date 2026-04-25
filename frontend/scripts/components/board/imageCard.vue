@@ -91,6 +91,7 @@
 
 		const formData = new FormData()
 		formData.append("image", image)
+		formData.append("cardID", card.ID)
 
 		fetch(baseUrl + "/images/saveImage", {
 			method: "POST",
@@ -98,8 +99,11 @@
 		}).then(response => { return response.json();
 		}).then(data => {
 
-			//let parsedInfo = data.data;
-			//updateCard(card.ID, 'filename', parsedInfo.filename );
+			if (data.status == 200 && data.message == 'ok') {
+				updateCard(card.ID, 'width', data.data.width, { save: false, clean: false } );
+				updateCard(card.ID, 'height', data.data.height, { save: false, clean: false } );
+				updateCard(card.ID, 'filename', data.data.filename, { save: false, clean: false });
+			}
 
 			console.log(data.data);
 
@@ -107,12 +111,6 @@
 	}
 
 	const updateCard = inject('updateCard');
-	const updateContent = debounce(() => doUpdateContent(), 300);
-	function doUpdateContent(){
-
-		// Save change info to parent to save (cardID, property, newValue)
-		updateCard(card.ID, 'filename', /* let DATA_TO_SAVE */)
-	}
 
 	/* =======================
 	*	  DRAGGING FUNCTIONS
@@ -172,17 +170,6 @@
 
 		return false;
 
-	}
-
-	/* =======================
-	*	  HELPER FUNCTIONS
-	*  ======================= */
-	function debounce(func, timeout){
-		let timer;
-		return (...args) => {
-			clearTimeout(timer);
-			timer = setTimeout(() => { func.apply(this, args); }, timeout);
-		};
 	}
 
 </script>

@@ -2,6 +2,7 @@
 
 namespace App\Controllers\API\V1;
 
+use App\Models\ImageModel;
 
 class ImageAPIController extends BaseAPIController{
 
@@ -15,24 +16,83 @@ class ImageAPIController extends BaseAPIController{
     */
 	function saveImage(){
 
-		$arrData = $this->request->getFile('image');
+		$oFile = $this->request->getFile('image');
+		$cardID = $this->request->getPost('cardID');
 
-		$data = ['Recieved in API' => [
-			'name' => $arrData->getName(),
-			'mimeType' => $arrData->getMimeType(),
-			'size' => $arrData->getSize()
-		] ];
+		// Validates ID
+		if (!$cardID || !is_numeric($cardID)) {
+			$message = 'Please check that ID parameter is there, and its a valid number';
+			return $this->respondAPI('Missing parameters', self::BAD_REQUEST, $message);
+		}
 
-		/*$data = [
-			'url' => $arrData['url'],
-			'title' => $arrPageData['title'],
-			'description' => $arrPageData['description'],
-			'link_type' => $link_type,
-			'image' => $arrPageData['image'],
-			'showImage' => ($arrPageData['image']) ? true : false,
-		];*/
+		// Validates if we got the file as expected
+		if (!$oFile) {
+			$message = 'No file uploaded';
+			return $this->respondAPI('Missing parameters', self::BAD_REQUEST, $message);
+		}
+		if (!$oFile->isValid()) {
+			return $this->respondAPI('Missing parameters', self::BAD_REQUEST, $oFile->getErrorString());
+		}
+
+		// Validates image restrictions
+		if (strpos($oFile->getMimeType(), 'image/') !== 0) {
+			$message = 'File must be an image';
+			return $this->respondAPI('Unallowed file', self::BAD_REQUEST, $message);
+		}
+
+		$allowedExtensions = ['jpg', 'jpeg', 'png', 'webp', 'gif'];
+		$ext = strtolower($oFile->getExtension());
+		if (!in_array($ext, $allowedExtensions)) {
+			$message = 'Unallowed type of file';
+			return $this->respondAPI('Unallowed file', self::BAD_REQUEST, $message);
+		}
+
+		$maxSize = 5 * 1024 * 1024;
+		if ($oFile->getSize() > $maxSize) {
+			$message = 'Size execes the allowed size of ' . $maxSize;
+			return $this->respondAPI('Unallowed file', self::BAD_REQUEST, $message);
+		}
+
+		//Stores image
+		$oImage = $this->storeImage($oFile);
+
+		$imageModel = new ImageModel();
+		$imageModel->updateImage([
+			'cardID' => $cardID,
+			'filename' => $oImage['filename']
+		]);
+
+		// Response array
+		$data = [
+			'filename' => $oImage['filename'],
+			'width' => $oImage['width'],
+			'height' => $oImage['height'],
+		];
 
   		return $this->respondAPI($data);
     }
+
+    /*
+    	Handles saving the image on storage
+    */
+    private function storeImage($oImage) {
+
+		// Generates filename
+		$strFileName = uniqid('image_', true) . '.' . $oImage->getExtension();
+		$path = WRITEPATH . 'uploads/images/';
+
+		$oImage->move($path, $strFileName);
+
+		[$width, $height] = getimagesize(WRITEPATH . 'uploads/images/' . $strFileName);
+
+		$arrImageData = [
+			'filename' => $strFileName,
+			'width' => $width,
+			'height' => $height,
+		];
+
+		return $arrImageData;
+
+	}
 
 }

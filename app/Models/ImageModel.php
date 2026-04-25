@@ -104,4 +104,15 @@ class ImageModel extends Model
             ->delete();
 
     }
+
+    // Updates image information
+    public function updateImage($arrData){
+
+   		// Base table update
+		$this->db->table('card_image')
+			->where('card_ID', $arrData['cardID'])
+			->set(['filename' => $arrData['filename']])
+			->update();
+
+    }
 }
