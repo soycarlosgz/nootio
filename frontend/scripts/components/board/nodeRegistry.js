@@ -176,7 +176,7 @@ export const nodeRegistry = {
 			rotatable: false,
 			minWidth: 250,
 			baseWidth: 250,
-			maxWidth: 250,
+			maxWidth: 750,
 			minHeight: 230,
 			baseHeight: 230,
 			maxHeight: 230,
