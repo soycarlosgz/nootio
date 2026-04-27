@@ -56,17 +56,23 @@ class ImageAPIController extends BaseAPIController{
 		//Stores image
 		$oImage = $this->storeImage($oFile);
 
+		$arrMeta = [
+			'width' => $oImage['width'],
+			'height' => $oImage['height'],
+			'ratio' => $oImage['width'] / $oImage['height'],
+		];
+
 		$imageModel = new ImageModel();
 		$imageModel->updateImage([
 			'cardID' => $cardID,
-			'filename' => $oImage['filename']
+			'filename' => $oImage['filename'],
+			'meta' => json_encode($arrMeta)
 		]);
 
 		// Response array
 		$data = [
 			'filename' => $oImage['filename'],
-			'width' => $oImage['width'],
-			'height' => $oImage['height'],
+			'meta' => $arrMeta
 		];
 
   		return $this->respondAPI($data);
