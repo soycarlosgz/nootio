@@ -59,15 +59,10 @@
 
 		if(!card.checklist){
 			checklist.value.push(generateItem());
-		}else{
+		} else {
 			checklist.value = JSON.parse(card.checklist);
 		}
 
-	});
-
-	// Updates checklist if item added externally
-	watch(() => card.checklist, ([newChecklist]) => {
-		checklist.value = JSON.parse(newChecklist);
 	});
 
 	const strClass = computed(() => ({
@@ -86,6 +81,8 @@
 		updateContent();
 	}
 
+	// Exposed function to parent
+	defineExpose({addRow});
 	function addRow(){
 		checklist.value.push(generateItem());
 		updateContent()

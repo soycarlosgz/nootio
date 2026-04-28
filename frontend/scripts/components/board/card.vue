@@ -20,6 +20,7 @@
 
 		<div class="card-wrapper">
 			<component
+				ref="cardRef"
 				:key="card.ID"
 				:is="cardConfig.component"
 				:card="card"
@@ -99,6 +100,7 @@
 	*	  DROPDOWN
 	*  ======================= */
 
+	const cardRef = ref();
 	const updateCard = inject('updateCard');
 	const engine = {
 		resetSize(card) {
@@ -122,16 +124,10 @@
 			updateCard(card.ID, key, !card[key], { clean: false });
 		},
 
-		// Card Specific functions for dropdown
+		// Card Specific functions for dropdown (uses component function)
 		checklist: {
 			addRow(card) {
-				var arrChecklist = JSON.parse(card.checklist);
-				var newID = arrChecklist.length
-					? Math.max(...arrChecklist.map(item => item.ID)) + 1
-					: 0;
-
-				arrChecklist.push({ ID: newID, status: false, value: '' });
-				updateCard(card.ID, 'checklist', JSON.stringify(arrChecklist))
+				cardRef.value.addRow(card);
 			}
 		}
 	}
