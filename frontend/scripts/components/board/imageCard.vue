@@ -34,8 +34,12 @@
 	*	 SETUP
 	*  ========== */
 
-	const { card } = defineProps({
+	const { card, engine } = defineProps({
 		card: {
+			type: Object,
+			required: true
+		},
+		engine: {
 			type: Object,
 			required: true
 		}
@@ -56,7 +60,6 @@
 	*  ==================== */
 
 	const input = useTemplateRef('input');
-
 
 	function addImage() {
 		input.value.click();
@@ -100,9 +103,9 @@
 		}).then(data => {
 
 			if (data.status == 200 && data.message == 'ok') {
-				updateCard(card.ID, 'width', data.data.width, { save: false, clean: false } );
-				updateCard(card.ID, 'height', data.data.height, { save: false, clean: false } );
+				updateCard(card.ID, 'meta', data.data.meta, { save: false, clean: false });
 				updateCard(card.ID, 'filename', data.data.filename, { save: false, clean: false });
+				engine.resetSize(card);
 			}
 
 			console.log(data.data);

@@ -23,6 +23,7 @@
 				:key="card.ID"
 				:is="cardConfig.component"
 				:card="card"
+				:engine="engine"
 			/>
 		</div>
 
@@ -101,8 +102,15 @@
 	const updateCard = inject('updateCard');
 	const engine = {
 		resetSize(card) {
-			updateCard(card.ID, 'width', cardConfig.value.baseWidth, { clean: false });
-			updateCard(card.ID, 'height', cardConfig.value.baseHeight, { clean: false });
+
+			let newWidth = cardConfig.value.baseWidth,
+			 	newHeight = cardConfig.value.baseHeight;
+
+			// Images case, base on width, and height will always be ratioed
+			if(card.meta?.ratio){ newHeight = newWidth / card.meta.ratio; }
+
+			updateCard(card.ID, 'width', newWidth, { clean: false });
+			updateCard(card.ID, 'height', newHeight, { clean: false });
 			isResized.value = false;
 		},
 
@@ -143,6 +151,11 @@
 		// Set initial default sizes
 		if (!Number(card.width)) { card.width = cardConfig.value.baseWidth }
 		if (!Number(card.height)) { card.height = cardConfig.value.baseHeight }
+
+		// Images case, base on width, and height will always be ratioed
+		if(card.meta?.ratio){
+			card.height = card.width / card.meta.ratio;
+		}
 
 		// Set resized status
 		if (card.width != cardConfig.value.baseWidth || card.height != cardConfig.value.baseHeight) {
