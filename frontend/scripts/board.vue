@@ -68,6 +68,7 @@
 	import HeaderNav from './header.vue';
 	import NoteIcon from './components/noteicon.vue';
 
+	import { nodeRegistry } from "./components/board/nodeRegistry"
 	import Card from './components/board/card.vue';
 
 	const baseUrl = import.meta.env.VITE_API_URL;
@@ -167,6 +168,7 @@
 			...params
 		})
 
+		// Add the new placeholder card to list
 		cards.value.push(newCard);
 
 		// If created via mousedown
@@ -174,22 +176,25 @@
 			onDragStart(e, newCard);
 		}
 
-		fetch(baseUrl +  "/cards/create", {
+		return fetch(baseUrl +  "/cards/create", {
 			method: "POST",
 			headers: {"Content-Type": "application/json",},
 			body: JSON.stringify( newCard ),
 		}).then(response => { return response.json();
 		}).then(data => {
 
-			let ocreatedCard = data.data;
+			const oCreatedCard = data.data;
 
-			// update card id after retrieving it
-			cards.value.forEach(card => {
-				if(card.ID == 'new') {
-					card.ID = ocreatedCard.ID;
-					saveCardData(card);
-				}
-			})
+			// Find the "new" placeholder card
+			let localCard = cards.value.find(c => c.ID === 'new');
+
+			// update "new" card id after retrieving it
+			if (localCard) {
+				localCard.ID = oCreatedCard.ID;
+				saveCardData(localCard);
+			}
+
+			return localCard;
 
 		});
 
@@ -384,7 +389,7 @@
 		e.preventDefault(); // prevents auto paste
 		console.log('\nCtrl + V detected on dash!');
 
-		// Plain Text
+		// Plain Text case
 		let type;
 		const text = clipboard.getData('text/plain');
 		if (text) {
@@ -394,7 +399,7 @@
 			return;
 		}
 
-		// Files (images & others)
+		// Files case (images & others)
 		if (clipboard.files && clipboard.files.length > 0) {
 			console.log('Pasted files:', clipboard.files);
 			for (let i = 0; i < clipboard.files.length; i++) {
@@ -402,7 +407,8 @@
 				console.log('File type:', file.type, 'Name:', file.name);
 
 				if (['image/jpeg', 'image/png', 'image/webp', 'image/gif'].includes(file.type)) {
-					console.log('Image case');
+					console.log('Image paste case');
+					handleImagePaste(e, file);
 				} else if (['application/pdf'].includes(file.type)) {
 					console.log('PDF type');
 				} else {
@@ -456,6 +462,55 @@
 
 		createCard(e, newCard);
 
+	}
+
+	function handleImagePaste(e, image) {
+
+		let newCard = {
+			type: 6,
+			left: 310,
+			top: 125
+		}, imageConfig;
+
+		console.log('created on image paste:')
+		console.log(newCard);
+
+		// Retrieve imageConfig from nodeRegistry
+		imageConfig = nodeRegistry[6](newCard)
+
+		// Creates the card and sends the file to attach it.
+		createCard(e, newCard)
+		.then(card => {
+			const formData = new FormData();
+				formData.append("image", image);
+				formData.append("cardID", card.ID);
+
+			return fetch(baseUrl + "/images/saveImage", {
+				method: "POST",
+				body: formData,
+			})
+			.then(res => res.json())
+			.then(data => {
+
+				if (data.status == 200 && data.message == 'ok') {
+
+					// Saves info
+					updateCard(card.ID, 'meta', data.data.meta, { save: false, clean: false });
+					updateCard(card.ID, 'filename', data.data.filename, { save: false, clean: false });
+
+					// resetSize equivalent
+					let newWidth = imageConfig.baseWidth,
+						newHeight = newWidth / card.meta.ratio;
+
+					updateCard(card.ID, 'width', newWidth, { clean: false });
+					updateCard(card.ID, 'height', newHeight, { clean: false });
+
+				}
+
+				console.log(data.data);
+
+			});
+		});
 	}
 
 	/*
