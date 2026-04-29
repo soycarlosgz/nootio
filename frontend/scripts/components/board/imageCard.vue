@@ -1,7 +1,12 @@
 <template>
 
 	<div class="image-wrapper" v-if="card.filename">
-		<img :src="'/u/m/i/' + card.filename" :alt="card.filename">
+		<img class="card-img" :src="'/u/m/i/' + card.filename" :alt="card.filename">
+		<span class="fullscreen-btn"
+			@mousedown.stop
+			@click="toogleFullscreen">
+			<i class="fa-solid fa-up-right-and-down-left-from-center"></i>
+		</span>
 	</div>
 
 	<div class="image-wrapper-empty" v-else>
@@ -23,6 +28,36 @@
 				hidden
 			/>
 		</div>
+	</div>
+
+	<div class="fullscreen-overlay"
+		v-if="isFullscreen"
+		@click.self="toogleFullscreen"
+		@wheel.prevent="onWheel">
+		<div class="fullscreen-toolbox">
+			<div class="fullscreen-toolbox-btn" @click="zoom(false)" title="Zoom out">
+				<i class="fa-solid fa-magnifying-glass-minus"></i>
+			</div>
+			<div class="fullscreen-toolbox-btn" @click="zoom(true)" title="Zoom in">
+				<i class="fa-solid fa-magnifying-glass-plus"></i>
+			</div>
+			<div class="fullscreen-toolbox-btn" @click="resetView" title="Reset View">
+				<i class="fa-solid fa-arrows-rotate"></i>
+			</div>
+			<div class="fullscreen-toolbox-btn" @click="download" title="Download">
+				<i class="fa-solid fa-download"></i>
+			</div>
+			<div class="fullscreen-toolbox-btn" @click="toogleFullscreen" title="Close Gallery">
+				<i class="fa-solid fa-xmark"></i>
+			</div>
+		</div>
+
+		<img
+			@dragstart.prevent
+			@mousedown.stop="startDrag"
+			:style="fullScreenImgStyle"
+			:src="'/u/m/i/' + card.filename"
+			:alt="card.filename">
 	</div>
 
 </template>
@@ -173,6 +208,103 @@
 
 		return false;
 
+	}
+
+	/* =======================
+	*	  GALLERY FUNCTIONS
+	*  ======================= */
+
+	const fullScreenImgStyle = computed(() => ({
+		transform: `translate(${pos.value.x}px, ${pos.value.y}px) scale(${scale.value})`
+	}));
+
+	const isFullscreen = ref(false);
+	function toogleFullscreen(){
+		isFullscreen.value = !isFullscreen.value;
+		document.body.classList.toggle('modal-open', isFullscreen.value);
+		resetView();
+	}
+
+	// Reset scale and position
+	function resetView(){
+		scale.value = 1;
+		pos.value = { x: 0, y: 0 };
+	}
+
+	function download(){
+		const link = document.createElement('a');
+		link.href = '/u/m/i/' + card.filename;
+		link.download = card.filename;
+		link.click();
+	}
+
+	/* =======================
+	*	  GALLERY SCALE
+	*  ======================= */
+
+	const scale = ref(1);
+
+	const MIN_ZOOM = 0.5;
+	const MAX_ZOOM = 2;
+	const STEP = 0.2;
+
+	function zoom(zoomIn){
+		const step = 0.2;
+
+		scale.value += zoomIn ? STEP : -STEP;
+
+		// límits
+		scale.value = Math.min(Math.max(scale.value, MIN_ZOOM), MAX_ZOOM);
+
+		// reset posición si vuelve a 1
+		if (scale.value === 1) {
+			pos.value = { x: 0, y: 0 };
+		}
+	}
+
+	function onWheel(e){
+		let next = scale.value + (e.deltaY < 0 ? STEP : -STEP);
+			scale.value = Math.min(Math.max(next, MIN_ZOOM), MAX_ZOOM);
+
+		if (scale.value <= 1) {
+			pos.value = { x: 0, y: 0 };
+		}
+	}
+
+
+	/* =======================
+	*	  GALLERY DRAG
+	*  ======================= */
+
+	const pos = ref({ x: 0, y: 0 });
+	let isDragging = false;
+	let start = { x: 0, y: 0 };
+
+	function startDrag(e){ console.log('test');
+
+		isDragging = true;
+
+		start = {
+			x: e.clientX - pos.value.x,
+			y: e.clientY - pos.value.y
+		};
+
+		document.addEventListener('mousemove', onDrag);
+		document.addEventListener('mouseup', stopDrag);
+	}
+
+	function onDrag(e){
+		if (!isDragging) return;
+
+		pos.value.x = e.clientX - start.x;
+		pos.value.y = e.clientY - start.y;
+	}
+
+	function stopDrag(){
+		isDragging = false;
+
+		document.removeEventListener('mousemove', onDrag);
+		document.removeEventListener('mouseup', stopDrag);
 	}
 
 </script>

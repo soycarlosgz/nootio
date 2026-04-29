@@ -5,6 +5,13 @@
 @use 'components/board/toolbox';
 @use 'components/board/card';
 
+body.modal-open{
+	position: fixed;
+
+	#toolbox{
+		z-index: 1;
+	}
+}
 
 header{
     width: 2000px;
