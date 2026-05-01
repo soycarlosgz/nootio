@@ -41,7 +41,7 @@
 		bottom: 10px;
 		right: 10px;
 		border-radius: 50%;
-		font-size: 20px;
+		font-size: 18px;
 		color: white;
 		background-color: #000000b8;
 		transition: opacity 100ms ease-in;
@@ -81,22 +81,30 @@
 		align-items: center;
 		justify-content: center;
 		padding: 10px;
-		width: 40px;
-		height: 40px;
+		width: 50px;
+		height: 50px;
 		border-radius: 50%;
-		font-size: 16px;
+		font-size: 20px;
 		color: white;
-		background-color: #000000b8;
-		transition: opacity 100ms ease-in;
+		background-color: #000000b0;
+		transition: background-color 100ms ease-in;
 		cursor: pointer;
-		opacity: 0.7;
+
+		&.disabled{
+			cursor: auto;
+			i{
+				cursor: auto;
+				opacity: .2;
+
+			}
+		}
 
 		&:hover{
-			opacity: 1;
+			background-color: #000;
 		}
 
 		&:last-child{
-			font-size: 25px;;
+			font-size: 30px;;
 		}
 
 		i{

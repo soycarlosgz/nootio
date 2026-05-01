@@ -35,13 +35,19 @@
 		@click.self="toogleFullscreen"
 		@wheel.prevent="onWheel">
 		<div class="fullscreen-toolbox">
-			<div class="fullscreen-toolbox-btn" @click="zoom(false)" title="Zoom out">
+			<div class="fullscreen-toolbox-btn"
+		 		:class="{ disabled: !canZoomOut }"
+				@click="zoom(false)" title="Zoom out">
 				<i class="fa-solid fa-magnifying-glass-minus"></i>
 			</div>
-			<div class="fullscreen-toolbox-btn" @click="zoom(true)" title="Zoom in">
+			<div class="fullscreen-toolbox-btn"
+				:class="{ disabled: !canZoomIn }"
+				@click="zoom(true)" title="Zoom in">
 				<i class="fa-solid fa-magnifying-glass-plus"></i>
 			</div>
-			<div class="fullscreen-toolbox-btn" @click="resetView" title="Reset View">
+			<div class="fullscreen-toolbox-btn"
+				:class="{ disabled: isAtDefaultView }"
+				@click="resetView" title="Reset View">
 				<i class="fa-solid fa-arrows-rotate"></i>
 			</div>
 			<div class="fullscreen-toolbox-btn" @click="download" title="Download">
@@ -218,6 +224,15 @@
 		transform: `translate(${pos.value.x}px, ${pos.value.y}px) scale(${scale.value})`
 	}));
 
+	const canZoomIn = computed(() => scale.value < MAX_ZOOM);
+	const canZoomOut = computed(() => scale.value > MIN_ZOOM);
+
+	const isAtDefaultView = computed(() =>
+		scale.value === 1 &&
+		pos.value.x === 0 &&
+		pos.value.y === 0
+	);
+
 	const isFullscreen = ref(false);
 	function toogleFullscreen(){
 		isFullscreen.value = !isFullscreen.value;
@@ -231,6 +246,7 @@
 		pos.value = { x: 0, y: 0 };
 	}
 
+	// Download image
 	function download(){
 		const link = document.createElement('a');
 		link.href = '/u/m/i/' + card.filename;
@@ -280,7 +296,7 @@
 	let isDragging = false;
 	let start = { x: 0, y: 0 };
 
-	function startDrag(e){ console.log('test');
+	function startDrag(e){
 
 		isDragging = true;
 
