@@ -20,9 +20,17 @@
 		>
 			<div class="image" v-show="card.showImage">
 				<img :src="'/u/m/l/' + card.image" :alt="card.title"
-					@error="retryLoad" @load="imageLoaded">
+					draggable="false"
+					@dragstart.prevent
+					@error="retryLoad"
+					@load="imageLoaded">
 			</div>
-			<a :href="card.url" target="_BLANK" class="content">
+			<a :href="card.url" target="_BLANK" class="content"
+				draggable="false"
+				@pointerdown="handleClickDown"
+				@click="handleClickUp"
+				>
+
 				<div class="title">{{ card.title }}</div>
 				<div class="desc" v-if="card.showDescription">{{ card.description }}</div>
 			</a>
@@ -34,9 +42,8 @@
 			<input
 				type="text"
 				class="link-input"
-
 				@keydown="onKeypress"
-				@mousedown.stop
+				@pointerdown.stop
 				@paste="onPaste"
 				v-model="link"
 				ref="link-input">
@@ -182,6 +189,38 @@
 		};
 	}
 
+	// Links overlay behaviour
+
+	// Operations to detect if it was drag, to prevent click
+	const didDrag = ref(false);
+	const dragX = ref(0);
+	const dragY = ref(0);
+	const threshold = 2;
+	function handleClickDown(e){
+		console.log('click down : ' + didDrag.value);
+		console.log(e);
+		dragX.value = e.clientX;
+		dragY.value = e.clientY;
+	}
+	function handleClickUp(e) {
+
+		const dx = Math.abs(e.clientX - dragX.value);
+		const dy = Math.abs(e.clientY - dragY.value);
+
+		didDrag.value = (dx > threshold || dy > threshold);
+
+		console.log('click up : ' + didDrag.value);
+		console.log(e);
+
+		if (didDrag.value ) {
+			e.preventDefault()
+			e.stopPropagation()
+		} else {
+			didDrag.value = false;
+		}
+	}
+
+	// Image retry on loading to give time on paste initial load
 	const retries = ref(0);
 	const maxRetries = 4;
 	function retryLoad(e) {
