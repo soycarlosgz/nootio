@@ -109,6 +109,15 @@ export const nodeRegistry = {
 					})
 				}
 
+				// Youtube
+				if (card.link_type == 1) {
+					options.push({
+						type: 'button',
+						text: '<i class="fa-solid fa-toggle-off"></i>Toggle Video',
+						action: () => engine.links.toggleVideo(card),
+					})
+				}
+
 				// For not empty only
 				if (card.url !== '') {
 					options.push({ type: 'spacer' });
@@ -123,6 +132,8 @@ export const nodeRegistry = {
 						action: 'update',
 					})
 				}
+
+
 
 				return options;
 			}

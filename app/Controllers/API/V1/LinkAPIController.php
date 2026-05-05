@@ -24,8 +24,8 @@ class LinkAPIController extends BaseAPIController{
 		$isYoutube = (preg_match('/youtube\.com\/watch/m', $strURL, $matches)) ? true : false;
 		$isArtstation = (preg_match('#artstation\.com/(?:artwork|projects)/([A-Za-z0-9]+)#', $strURL, $matches)) ? true : false;
 
-          // Extract data from page
-          $link_type = '0';
+        // Extract data from page
+        $link_type = '0';
 		if ($isArtstation) {
 			$arrPageData = $this->extractDataFromArtstation($strURL);
 		}else{

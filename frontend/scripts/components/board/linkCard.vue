@@ -8,8 +8,18 @@
 
 		<div class="youtube"
 			v-if="card.link_type == 1"
+			draggable="false"
 		>
-			<iframe width="100%" height="100%" :src="card.url.replace('watch?v=', 'embed/')"
+			<div v-if="!isPlaying" class="video-wrapper"
+				@pointerdown="handleClickDown"
+				@click="(e) => handleClickUp(e, toggleVideo)">
+				<img :src="'/u/m/l/' + card.image" :alt="card.title"
+					draggable="false"
+					@error="retryLoad"
+					@load="imageLoaded">
+				<i class="fa-solid fa-play"></i>
+			</div>
+			<iframe v-else width="100%" height="100%" :src="card.url.replace('watch?v=', 'embed/') + '?autoplay=1'"
 				title="YouTube video player"
 				frameborder="0"
 				allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>
@@ -190,6 +200,11 @@
 	}
 
 	// Links overlay behaviour
+	const isPlaying = ref(false);
+	defineExpose({toggleVideo});
+	function toggleVideo() {
+		isPlaying.value = !isPlaying.value;
+	}
 
 	// Operations to detect if it was drag, to prevent click
 	const didDrag = ref(false);
@@ -197,12 +212,10 @@
 	const dragY = ref(0);
 	const threshold = 2;
 	function handleClickDown(e){
-		console.log('click down : ' + didDrag.value);
-		console.log(e);
 		dragX.value = e.clientX;
 		dragY.value = e.clientY;
 	}
-	function handleClickUp(e) {
+	function handleClickUp(e, onClick) {
 
 		const dx = Math.abs(e.clientX - dragX.value);
 		const dy = Math.abs(e.clientY - dragY.value);
@@ -212,11 +225,18 @@
 		console.log('click up : ' + didDrag.value);
 		console.log(e);
 
-		if (didDrag.value ) {
-			e.preventDefault()
-			e.stopPropagation()
-		} else {
-			didDrag.value = false;
+		// If dragged, cancel and return.
+		if (didDrag.value) {
+			e.preventDefault();
+			e.stopPropagation();
+			return;
+		}
+
+		// If indicated, do this
+		if (onClick) {
+			console.log('onclick:');
+			console.log(onClick);
+			onClick(e)
 		}
 	}
 

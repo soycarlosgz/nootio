@@ -129,6 +129,11 @@
 			addRow(card) {
 				cardRef.value.addRow(card);
 			}
+		},
+		links: {
+			toggleVideo(card) {
+				cardRef.value.toggleVideo(card);
+			}
 		}
 	}
 
