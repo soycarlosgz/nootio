@@ -58,7 +58,7 @@ class Media extends BaseController
 			throw PageNotFoundException::forPageNotFound("Filetype '$strType' not found");
 		}
 
-		$strPath = WRITEPATH . 'uploads/' . $arrPathMap[$strType] . '/' . $strFilename;
+		$strPath = WRITEPATH . 'uploads/' . $arrPathMap[$strType] . '/' . $oOwner->user_ID . '/' .$strFilename;
 
 		// Does file exist?
 		if (!is_file($strPath)) {

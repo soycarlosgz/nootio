@@ -16,8 +16,8 @@ class LinkAPIController extends BaseAPIController{
     	Main function, proces links exctracting information acording to link type
     */
     function urlParse(){
-   		$arrData = $this->request->getJSON(true);
 
+   		$arrData = $this->request->getJSON(true);
 		$strURL = $arrData['url'];
 
 		// Check embed type
@@ -142,7 +142,7 @@ class LinkAPIController extends BaseAPIController{
 
 		// Generates filename
 		$fileName = uniqid('link_', true) . '.' . $allowedFormats[$strFileMimeType];
-		$path = WRITEPATH . 'uploads/links/';
+		$path = WRITEPATH . 'uploads/links/' . $this->currentUser .  '/';
 
 		file_put_contents($path . $fileName, $imageContent);
 

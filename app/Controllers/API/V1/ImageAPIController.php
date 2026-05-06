@@ -85,11 +85,11 @@ class ImageAPIController extends BaseAPIController{
 
 		// Generates filename
 		$strFileName = uniqid('image_', true) . '.' . $oImage->getExtension();
-		$path = WRITEPATH . 'uploads/images/';
+		$path = WRITEPATH . 'uploads/images/' . $this->currentUser .  '/';
 
 		$oImage->move($path, $strFileName);
 
-		[$width, $height] = getimagesize(WRITEPATH . 'uploads/images/' . $strFileName);
+		[$width, $height] = getimagesize(WRITEPATH . 'uploads/images/' . $this->currentUser . '/' . $strFileName);
 
 		$arrImageData = [
 			'filename' => $strFileName,
