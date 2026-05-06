@@ -87,6 +87,11 @@ class ImageAPIController extends BaseAPIController{
 		$strFileName = uniqid('image_', true) . '.' . $oImage->getExtension();
 		$path = WRITEPATH . 'uploads/images/' . $this->currentUser .  '/';
 
+		// Create directory if not available
+		if (!is_dir($path)) {
+		    mkdir($path, 0755, true);
+		}
+
 		$oImage->move($path, $strFileName);
 
 		[$width, $height] = getimagesize(WRITEPATH . 'uploads/images/' . $this->currentUser . '/' . $strFileName);

@@ -118,7 +118,7 @@ class CardAPIController extends BaseAPIController{
         if($canDelete){
 
             $model = CardLibrary::getCardModelByID($arrCardData->type);
-            $model->deleteCard($arrCardData->ID);
+            $model->deleteCard($arrCardData->ID, $this->currentUser);
 
             $response = 'Yep, si puedes compa';
 

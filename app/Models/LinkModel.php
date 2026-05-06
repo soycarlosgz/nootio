@@ -98,7 +98,7 @@ class LinkModel extends Model
 		}
 	}
 
-    public function deleteCard($ID){
+    public function deleteCard($ID, $userID){
 
     	// Retrieve data to delete related image
 	    $card = $this->db->table('card_link')
@@ -106,7 +106,7 @@ class LinkModel extends Model
 	            ->get()->getRow();
 
 	    // If it has file, delete it
-	    $strPath = WRITEPATH . 'uploads/links/' . $card->image;
+	    $strPath = WRITEPATH . 'uploads/links/' . $userID . '/' . $card->image;
 	    if (is_file($strPath)) {
 	        unlink($strPath);
 	    }

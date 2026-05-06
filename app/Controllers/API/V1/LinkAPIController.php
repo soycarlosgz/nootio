@@ -144,6 +144,11 @@ class LinkAPIController extends BaseAPIController{
 		$fileName = uniqid('link_', true) . '.' . $allowedFormats[$strFileMimeType];
 		$path = WRITEPATH . 'uploads/links/' . $this->currentUser .  '/';
 
+		// Create directory if not available
+		if (!is_dir($path)) {
+		    mkdir($path, 0755, true);
+		}
+
 		file_put_contents($path . $fileName, $imageContent);
 
 		return $fileName;
