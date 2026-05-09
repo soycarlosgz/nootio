@@ -87,7 +87,12 @@
 			// Snapping
 			if(ev.ctrlKey){
 				newW = Math.round(newW / 10) * 10;
-				newH = Math.round(newH / 10) * 10;
+
+				if (options.resizeMode === 'ratio') {
+					newH = Math.round(newW / options.ratio);
+				} else {
+					newH = Math.round(newH / 10) * 10;
+				}
 			}
 
 			updateCard(card.ID, 'width', newW, { clean: false, save: false } );
