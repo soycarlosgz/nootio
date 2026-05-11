@@ -14,9 +14,9 @@ class CardLibrary {
 
 	// Groups hardcoded for now
 	private static array $arrGroups = [
-	    'basic' => ['note', 'checklist', 'color', 'link', 'image'],
-	    'art' 	=> ['color', 'image'],
-	    'WIP'   => ['board']
+	    'basic' => ['note', 'checklist', 'color', 'link', 'image', 'board'],
+	    //'art' 	=> ['color', 'image'],
+	    //'WIP'   => ['board']
 	];
 
 	public static function getCardsCatalogue()

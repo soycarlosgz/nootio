@@ -7,7 +7,7 @@
 		<div id="toolbox">
 			<div class="tools-area">
 
-				<div class="tools-controls">
+				<div class="tools-controls" v-if="categories.length > 1">
 					<div class="prevTool" @click="previousCategory()">
 						<i class="fa-solid fa-caret-left"></i>
 					</div>
@@ -32,11 +32,11 @@
 
 				<div class=toolbox-display>
 					<div class="tool-category" v-for="(toolCat, index) in toolBox">
-						<h2 class="toolCatTitle">{{ index }}</h2>
+						<h2 class="toolCatTitle" v-if="categories.length > 1">{{ index }}</h2>
 						<span v-for="tool in toolCat"
 							class="item"
 						 	:alt="tool.name"
-							@mousedown="(e) => createCard(e, { type : tool.ID })">
+							@mousedown="(e) => createCard(e, getCardDefaults(tool.ID))">
 								<i :class="tool.icon"></i>
 						</span>
 					</div>
@@ -155,6 +155,22 @@
 	}
 
 	const cards = ref(CL.map(normalizeCard))
+
+	function getCardDefaults(typeID) {
+		let defaultParams = { type: typeID };
+
+		// board
+		if (typeID == 1) {
+			defaultParams.icon = { ID: 1, filename : 'feather' }
+		}
+
+		// notes
+		if (typeID == 2) {
+			defaultParams.color = 'teal'
+		}
+
+		return defaultParams;
+	 }
 
 	function createCard(e, params = {}) {
 
