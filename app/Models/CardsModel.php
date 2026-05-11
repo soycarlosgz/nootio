@@ -13,7 +13,6 @@ class CardsModel extends Model
 	protected $allowedFields = [
 		'icon_ID',
 		'type',
-		'content',
 		'parent_ID',
 		'top',
 		'left',

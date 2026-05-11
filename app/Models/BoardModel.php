@@ -14,7 +14,7 @@ class BoardModel extends Model
     protected $allowedFields = [
 		'icon_ID',
 		'type',
-		'content',
+		'title',
 		'parent_ID',
 		'top',
 		'left',
@@ -25,7 +25,7 @@ class BoardModel extends Model
 	];
 
     protected $tableFields = [
-		'content',
+		'title',
 		'color',
 		'icon_ID',
 		'guid'
@@ -33,7 +33,7 @@ class BoardModel extends Model
 
     public function getBoardInfoByID($ID){
 
-        $arrBoardData = $this->select($this->table . '.ID, content, color, cb.icon_ID, i.filename, parent_ID, type, CONCAT(uc.user_id) as owners, cb.guid')
+        $arrBoardData = $this->select($this->table . '.ID, title, color, cb.icon_ID, i.filename, parent_ID, type, CONCAT(uc.user_id) as owners, cb.guid')
             ->where($this->table . '.ID', $ID)
             ->join('card_board cb', $this->table . '.ID = cb.card_id', 'LEFT')
             ->join('icons i', $this->table . '.ID = i.ID', 'LEFT')
@@ -46,7 +46,7 @@ class BoardModel extends Model
 
 	public function getBoardByGUID($strGUID)
 	{
-		$arrBoardData = $this->select($this->table . '.ID, content, color, cb.icon_ID, i.filename, parent_ID, type, CONCAT(uc.user_id) as owners, cb.guid')
+		$arrBoardData = $this->select($this->table . '.ID, cb.title, color, cb.icon_ID, i.filename, parent_ID, type, CONCAT(uc.user_id) as owners, cb.guid')
 			->where('cb.guid', $strGUID)
 			->join('card_board cb', $this->table . '.ID = cb.card_id', 'LEFT')
 			->join('icons i', $this->table . '.ID = i.ID', 'LEFT')
@@ -64,7 +64,7 @@ class BoardModel extends Model
             return null;
         }
 
-        $arrBoards = $this->select($this->table . '.ID, content, color, i.ID as icon_ID, i.filename as icon_filename, guid')
+        $arrBoards = $this->select($this->table . '.ID, cb.title, color, i.ID as icon_ID, i.filename as icon_filename, guid')
             ->where(
                 ['uc.user_id' => $user_id,
                 'parent_id' => 0,
@@ -201,7 +201,7 @@ class BoardModel extends Model
         $this->db->table('card_board')
             ->insert([
                 'card_ID' => $entityID,
-                'content'   => $rawData['content'] ?? '',
+                'title'   => $rawData['title'] ?? '',
                 'color'   => $rawData['color'] ?? 'teal',
                 'icon_ID' => $rawData['icon_ID'] ?? '',
                 'guid' => $rawData['guid'],

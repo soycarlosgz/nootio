@@ -82,7 +82,7 @@
 
 	const boardColors = BC.list;
 	const initialData = ref({
-		content: '',
+		title: '',
 		icon: '',
 		color: ''
 	});
@@ -93,11 +93,11 @@
 	watch(() => activeStatus, (newString, oldString) => {
 		if (newString == true) {
 			initialData.value = {
-				content: oEditingBoard.content,
+				title: oEditingBoard.title,
 				color: oEditingBoard.color,
 				icon: JSON.parse(JSON.stringify(oEditingBoard.icon))
 			};
-			currentTitle.value = oEditingBoard.content;
+			currentTitle.value = oEditingBoard.title;
 		}
 	});
 
@@ -118,7 +118,7 @@
 function cancelForm(cancelFrom) {
 		emit('click-changeColor', initialData.value.color);
 		emit('click-changeIcon', initialData.value.icon);
-		emit('click-changeTitle', initialData.value.content);
+		emit('click-changeTitle', initialData.value.title);
 
 		if (cancelFrom == 'overlay') {
 			emit('click-overlay');

@@ -14,7 +14,7 @@
 			</NoteIcon>
 		</div>
 
-		<div class="board_content" :style="'font-size:' + fontSize ">{{ board.content}}</div>
+		<div class="board_content" :style="'font-size:' + fontSize ">{{ board.title}}</div>
 
 		<div class="board_tools">
 			<div class="tool board_edit" @click.stop="$emit('edit-click')">
@@ -48,8 +48,8 @@
 	const fontSize = computed(() => {
 		var factor = 3, //Lowers 3 per each maxCharactersToBase amount
 			size = fontSizeBase;
-		if (board.content.length > maxCharactersToBase) {
-			size -= Math.floor(board.content.length / maxCharactersToBase) * factor;
+		if (board.title.length > maxCharactersToBase) {
+			size -= Math.floor(board.title.length / maxCharactersToBase) * factor;
 		}
 
 		return size + 'px';

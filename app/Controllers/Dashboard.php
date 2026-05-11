@@ -43,7 +43,7 @@ class Dashboard extends BaseController
 			$oNewIcon->filename = $oBoard->icon_filename;
 
 			$oNewBoard->ID = $oBoard->ID;
-			$oNewBoard->content = $oBoard->content;
+			$oNewBoard->title = $oBoard->title;
 			$oNewBoard->color = $oBoard->color;
 			$oNewBoard->guid = $oBoard->guid;
 			$oNewBoard->icon = $oNewIcon;
@@ -106,7 +106,7 @@ class Dashboard extends BaseController
         // Current Board
         $currentBoardData = [
             'ID' => $arrCurrentBoard->ID,
-            'title' => $arrCurrentBoard->content,
+            'title' => $arrCurrentBoard->title,
             'Tree' => $this->generateBreadcrumbTree($arrCurrentBoard)
         ];
 

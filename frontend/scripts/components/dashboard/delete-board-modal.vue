@@ -29,7 +29,7 @@
 							</NoteIcon>
 						</div>
 
-						<div class="board_content">{{ data.content}}</div>
+						<div class="board_content">{{ data.title}}</div>
 
 					</div>
 				</div>

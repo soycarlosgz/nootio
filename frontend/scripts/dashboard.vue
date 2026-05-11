@@ -82,7 +82,7 @@
 	const oEditingBoard = ref({});
 	const dummyboard = {
 		"ID" : 0,
-		"content" : '',
+		"title" : '',
 		'guid' : '',
 		"color": BC.default,
 		"icon": {ID : null, filename: null}
@@ -162,7 +162,7 @@
 			body: JSON.stringify(
 				{
 					ID: oEditingBoard.value.ID,
-					content: oEditingBoard.value.content,
+					title: oEditingBoard.value.title,
 					color: oEditingBoard.value.color,
 					icon_ID : oEditingBoard.value.icon.ID,
 					type: boardTypeID,
@@ -201,7 +201,7 @@
 	}
 
 	function changeEditingBoardTitle(text){
-		oEditingBoard.value.content = text;
+		oEditingBoard.value.title = text;
 	}
 
 	function createBoard() {
@@ -211,7 +211,7 @@
 			headers: {"Content-Type": "application/json",},
 			body: JSON.stringify(
 				{
-					content: oEditingBoard.value.content,
+					title: oEditingBoard.value.title,
 					color: oEditingBoard.value.color,
 					icon_ID : oEditingBoard.value.icon.ID,
 					parent_ID : 0,
@@ -225,7 +225,7 @@
 			arrCurrentBoards.value.push(
 				{
 					"ID": oSavedBoard.id,
-					"content" : oEditingBoard.value.content,
+					"title" : oEditingBoard.value.title,
 					"color": oEditingBoard.value.color,
 					"guid" : oSavedBoard.guid,
 					"icon": oEditingBoard.value.icon
@@ -256,12 +256,12 @@
 
 		if (currentActiveFilter.value == 'search' && currentFilterSearch.value.trim() !== '') {
 			filtered = filtered.filter(board =>
-				board.content.toLowerCase().includes(search)
+				board.title.toLowerCase().includes(search)
 			)
 		}
 
 		if (currentActiveFilter.value == 'a-z') {
-			filtered = [...filtered].sort((a, b) => a.content.localeCompare(b.content))
+			filtered = [...filtered].sort((a, b) => a.title.localeCompare(b.title))
 		}
 
 		return filtered;
