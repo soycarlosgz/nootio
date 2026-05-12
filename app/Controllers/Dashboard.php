@@ -45,6 +45,7 @@ class Dashboard extends BaseController
 			$oNewBoard->ID = $oBoard->ID;
 			$oNewBoard->title = $oBoard->title;
 			$oNewBoard->color = $oBoard->color;
+			$oNewBoard->public_key = $oBoard->public_key;
 			$oNewBoard->guid = $oBoard->guid;
 			$oNewBoard->icon = $oNewIcon;
 
@@ -89,18 +90,27 @@ class Dashboard extends BaseController
         return view("dashboard", $data);
     }
 
-    public function board(string $strUser = "0", string $strBoard = "0")
+    public function board(string $strBoardKey = "0", string $strBoardGUID = "")
     {
 
         // Get user
         $user = $this->usersModel->getUser($this->currentUser);
 
         $boardsModel = CardLibrary::getCardModelByKey('board');
-        $arrCurrentBoard = $boardsModel->getBoardByGUID($strBoard);
+        $arrCurrentBoard = $boardsModel->getBoardByPublicKey($strBoardKey);
 
         // If not found redirect to Dashboard
 		if ($arrCurrentBoard == null) {
-			return redirect()->to(site_url());
+			return redirect()->to(
+				site_url()
+			);
+		}
+
+		// Redirect to canonical slug if its empty
+		if ($strBoardGUID == ''){
+			return redirect()->to(
+				site_url('b/' . $arrCurrentBoard->public_key . '/' . $arrCurrentBoard->guid)
+			);
 		}
 
         // Current Board

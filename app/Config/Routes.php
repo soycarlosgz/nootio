@@ -32,10 +32,15 @@ $routes->get('/myprofile', 'Profile::index', ['filter' => 'auth']);
 // BOARDS !
 $routes->group('u', ['filter' => 'auth'], function($routes) {
 	$routes->get('(:segment)', 'Dashboard::index/$1');
-	$routes->get('(:segment)/(:segment)', 'Dashboard::board/$1/$2');
 
 	// Media
 	$routes->get('m/(:segment)/(:segment)', 'Media::serve/$1/$2');
+});
+
+// 5c85298a3751
+$routes->group('b', ['filter' => 'auth'], function($routes) {
+	$routes->get('(:segment)', 'Dashboard::board/$1');
+	$routes->get('(:segment)/(:segment)', 'Dashboard::board/$1/$2');
 });
 
 // API V1

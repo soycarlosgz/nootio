@@ -56,7 +56,8 @@
 	});
 
 	// Go to board
-	function goToBoard(){
-		window.location.href = document.location.href + '/' + board.guid;
+	function goToBoard() {
+		let boardURL = document.location.origin + '/b/' + board.public_key + '/' + board.guid;
+		window.location.href = boardURL;
 	}
 </script>

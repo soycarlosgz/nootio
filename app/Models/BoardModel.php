@@ -44,10 +44,10 @@ class BoardModel extends Model
 
     }
 
-	public function getBoardByGUID($strGUID)
+	public function getBoardByPublicKey($strBoardKey)
 	{
-		$arrBoardData = $this->select($this->table . '.ID, cb.title, color, cb.icon_ID, i.filename, parent_ID, type, CONCAT(uc.user_id) as owners, cb.guid')
-			->where('cb.guid', $strGUID)
+		$arrBoardData = $this->select($this->table . '.ID, cb.title, color, cb.icon_ID, i.filename, parent_ID, type, public_key, CONCAT(uc.user_id) as owners, cb.guid')
+			->where('cb.public_key', $strBoardKey)
 			->join('card_board cb', $this->table . '.ID = cb.card_id', 'LEFT')
 			->join('icons i', $this->table . '.ID = i.ID', 'LEFT')
             ->join('user_card uc', $this->table . '.ID = uc.card_id', 'LEFT')
@@ -64,7 +64,7 @@ class BoardModel extends Model
             return null;
         }
 
-        $arrBoards = $this->select($this->table . '.ID, cb.title, color, i.ID as icon_ID, i.filename as icon_filename, guid')
+        $arrBoards = $this->select($this->table . '.ID, cb.title, color, public_key, i.ID as icon_ID, i.filename as icon_filename, guid')
             ->where(
                 ['uc.user_id' => $user_id,
                 'parent_id' => 0,
@@ -205,11 +205,23 @@ class BoardModel extends Model
                 'color'   => $rawData['color'] ?? 'teal',
                 'icon_ID' => $rawData['icon_ID'] ?? '',
                 'guid' => $rawData['guid'],
+                'public_key' => $this->generatePublicKey()
             ]);
 
         return $entityID;
 
     }
+
+    public function generatePublicKey($length = 12)
+	{
+		do {
+			$key = bin2hex(random_bytes($length / 2));
+			$this->builder()->resetQuery();
+			$exists = $this->where('public_key', $key)->first();
+		} while ($exists);
+
+		return $key;
+	}
 
     public function updateCardData($rawData)
 	{
