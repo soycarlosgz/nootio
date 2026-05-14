@@ -161,7 +161,9 @@
 
 		// board
 		if (typeID == 1) {
-			defaultParams.icon = { ID: 1, filename : 'feather' }
+			defaultParams.icon = { ID: 1, filename: 'feather' }
+			defaultParams.title = 'New board!'
+			defaultParams.color = 'teal'
 		}
 
 		// notes

@@ -222,9 +222,6 @@
 
 		didDrag.value = (dx > threshold || dy > threshold);
 
-		console.log('click up : ' + didDrag.value);
-		console.log(e);
-
 		// If dragged, cancel and return.
 		if (didDrag.value) {
 			e.preventDefault();
@@ -234,8 +231,6 @@
 
 		// If indicated, do this
 		if (onClick) {
-			console.log('onclick:');
-			console.log(onClick);
 			onClick(e)
 		}
 	}

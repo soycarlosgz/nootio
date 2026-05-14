@@ -124,6 +124,10 @@
 			updateCard(card.ID, key, !card[key], { clean: false });
 		},
 
+		changeIcon(card) {
+			alert('change icon modal');
+		},
+
 		// Card Specific functions for dropdown (uses component function)
 		checklist: {
 			addRow(card) {

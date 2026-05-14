@@ -1,0 +1,87 @@
+.card.moving{
+	.board-wrapper{
+		cursor: grabbing;
+	}
+
+	box-shadow: none !important;
+
+	.board-wrapper{
+		background-color: transparent;
+	}
+
+	.board-icon{
+		box-shadow: 0 5px 10px 3px #0003;
+	}
+}
+
+.card.isResizing{
+	.board-wrapper{
+		background-color: #f3f3f3;
+	}
+}
+
+.board-wrapper{
+	height: 100%;
+	padding: 10px 5px 5px;
+	cursor: grab;
+	display: flex;
+	flex-direction: column;
+	align-items: center;
+	gap: 5px;
+	transition: background-color 100ms ease-in;
+	border-radius: 5px;
+
+	*{
+		cursor: auto;
+	}
+
+	&:hover{
+		background-color: #f3f3f3;
+	}
+
+	.board-icon{
+		width: 60px;
+		height: 60px;
+		padding: 15px;
+		border-radius: 5px;
+		position: relative;
+
+		svg{
+			color: white;
+		}
+
+		.board-handles{
+			position: absolute;
+			top: 0;
+			left: -7px;
+			display: flex;
+			gap: 7px;
+			height: 100%;
+			flex-direction: column;
+			justify-content: center;
+
+			.board-handle{
+				background-color: white;
+				width: 12px;
+				height: 6px;
+				border-radius: 5px;
+				flex-shrink: 0;
+			}
+	    }
+	}
+
+	.board-title{
+		color: black;
+		font-family: 'Open Sans';
+		text-align: center;
+		outline: none;
+		padding: 5px;
+		border:2px solid transparent;
+
+		&:focus{
+			border-color: black;
+			border-radius: 3px;
+		}
+	}
+
+}

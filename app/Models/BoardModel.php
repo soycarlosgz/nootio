@@ -28,6 +28,7 @@ class BoardModel extends Model
 		'title',
 		'color',
 		'icon_ID',
+		'public_key',
 		'guid'
 	];
 
@@ -97,14 +98,33 @@ class BoardModel extends Model
 
 		// Now We get the individual card type data
 
-		// Checklists
+		// Boards
 		if(!empty($cardsByType[1])){
 			$arrBoards = $this->db->table('card_board')
+				->select('card_board.*, i.filename, i.title as icontitle')
 				->whereIn('card_id', $cardsByType[1] ?? [])
+				->join('icons i', 'card_board.icon_ID = i.ID', 'LEFT')
 				->get()->getResult();
+
+				// Mapping
+				foreach ($arrBoards as $oBoard) {
+
+					// Icon
+					$oBoard->icon = (object) [
+						'icon_ID' => $oBoard->icon_ID,
+						'title' => $oBoard->icontitle,
+						'filename' => $oBoard->filename
+					];
+					unset($oBoard->filename, $oBoard->icontitle);
+
+					// Children count
+					$oBoard->children_count = $this->where('parent_ID', $oBoard->card_ID)
+						->countAllResults();
+
+				}
 		}
 
-		// Checklists
+		// Notes
 		if(!empty($cardsByType[2])){
 			$arrNotes = $this->db->table('card_note')
 				->whereIn('card_id', $cardsByType[2] ?? [])
@@ -217,7 +237,9 @@ class BoardModel extends Model
 		do {
 			$key = bin2hex(random_bytes($length / 2));
 			$this->builder()->resetQuery();
-			$exists = $this->where('public_key', $key)->first();
+			$exists = $this->db->table('card_board')
+				->where('public_key', $key)
+				->get()->getFirstRow();
 		} while ($exists);
 
 		return $key;

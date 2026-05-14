@@ -1,3 +1,4 @@
+import BoardCard from './boardCard.vue';
 import NoteCard from './noteCard.vue';
 import ChecklistCard from './checklistCard.vue';
 import ColorCard from './colorCard.vue';
@@ -5,6 +6,47 @@ import LinkCard from './linkCard.vue';
 import ImageCard from './imageCard.vue';
 
 export const nodeRegistry = {
+	1: {
+		component: BoardCard,
+		resizable: true,
+		resizeMode: 'free',
+		minWidth: 120,
+		baseWidth: 120,
+		maxWidth: 200,
+		minHeight: 110,
+		baseHeight: 'auto',
+		maxHeight: 250,
+		rotatable: false,
+		dropdown: (card, engine) => [
+			{
+				type: 'button',
+				text: '<i class="fa-solid fa-toggle-off"></i>Reiniciar tamaño',
+				action: () => engine.resetSize(card)
+			},
+			{
+				type: 'spacer'
+			},
+			{
+				type: 'button',
+				text: '<i class="fa-solid fa-plus"></i>Change Icon',
+				action: () => engine.changeIcon(card)
+			},
+			{
+				type: 'spacer'
+			},
+			{
+				type: 'title',
+				text: 'Select Color'
+			},
+			{
+				type: 'list',
+				text: 'Select Color',
+				action: (value) => engine.update(card, 'color', value),
+				parameter: 'color',
+				choices : BC.list
+			}
+		]
+	},
 	2: {
 	 	component: NoteCard,
 		resizable: true,
