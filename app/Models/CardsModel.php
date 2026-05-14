@@ -22,18 +22,6 @@ class CardsModel extends Model
 		'rotation'
 	];
 
-    public function getCardInfoByID($ID = false)
-    {
-        if ($ID === false) {
-            return '';
-        }
-
-        $cardData = $this->where(['ID' => $ID])->first();
-
-        return $cardData;
-    }
-
-
 	public function getCardsCatalogue()
 	{
 		return $this->db->table('cards_types')

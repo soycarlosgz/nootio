@@ -68,8 +68,7 @@
 
 	function goToBoard() {
 		let boardURL = document.location.origin + '/b/' + card.public_key + '/' + card.guid;
-		console.log('going to: ' + boardURL);
-		//window.location.href = boardURL;
+		window.location.href = boardURL;
 	}
 
 	/* ====================

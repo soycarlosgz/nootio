@@ -5,6 +5,7 @@ namespace App\Controllers;
 use App\Controllers\BaseController;
 
 use App\Models\UsersModel;
+use App\Models\CardsModel;
 use App\Libraries\CardLibrary;
 
 class Dashboard extends BaseController
@@ -171,13 +172,17 @@ class Dashboard extends BaseController
 			return $arrBreadcrumbs;
 		}
 
+		//$cardsModel = new CardsModel();
+		$boardsModel = CardLibrary::getCardModelByKey('board');
+
+		//getBoardInfoByID
 		//Ads Parent info Iteratevly
 		$parentID = $arrCurrentBoard->parent_ID;
 		while($parentID != 0){
-			$arrParentInfo = $this->cardsModel->getBoardInfoByID($parentID);
+			$arrParentInfo = $boardsModel->getBoardInfoByID($parentID);
 			array_unshift($arrBreadcrumbs, [
-				'guid' => $strUserKey . '/' . $arrParentInfo->guid,
-				'title' => $arrParentInfo->content
+				'guid' => '/b/' . $arrParentInfo->public_key,
+				'title' => $arrParentInfo->title
 			]);
 			$parentID = $arrParentInfo->parent_ID;
 		}

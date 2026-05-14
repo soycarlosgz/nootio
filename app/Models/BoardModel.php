@@ -34,7 +34,7 @@ class BoardModel extends Model
 
     public function getBoardInfoByID($ID){
 
-        $arrBoardData = $this->select($this->table . '.ID, title, color, cb.icon_ID, i.filename, parent_ID, type, CONCAT(uc.user_id) as owners, cb.guid')
+        $arrBoardData = $this->select($this->table . '.ID, cb.title, color, cb.icon_ID, cb.public_key, i.filename, parent_ID, type, CONCAT(uc.user_id) as owners, cb.guid')
             ->where($this->table . '.ID', $ID)
             ->join('card_board cb', $this->table . '.ID = cb.card_id', 'LEFT')
             ->join('icons i', $this->table . '.ID = i.ID', 'LEFT')
