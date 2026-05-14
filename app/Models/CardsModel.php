@@ -29,6 +29,34 @@ class CardsModel extends Model
         ->getResult();
 	}
 
+
+	public function getCardInfoByID($cardID = false)
+    {
+        if ($cardID === false) {
+            return '';
+        }
+
+        $cardData =$this->select('cards.*, user_card.user_ID as owner_ID, user_card.permission')
+			->join('user_card', 'user_card.card_id = cards.ID', 'left')
+			->where('cards.ID', $cardID)
+			->first();
+
+        return $cardData;
+    }
+
+    public function getCardPermissions($cardID){
+
+	   	if ($cardID === false) {
+	        return '';
+	    }
+
+		$cardPermissions = $this->db->table('user_card')
+			->where('card_id', $cardID)
+			->get()->getResult()[0];
+
+		return $cardPermissions;
+	}
+
 	public function getMediaOwners($strFilename, $strType){
 
 		// Find card parent

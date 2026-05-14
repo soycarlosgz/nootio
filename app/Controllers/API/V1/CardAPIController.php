@@ -104,32 +104,53 @@ class CardAPIController extends BaseAPIController{
 	}
 
 	/* Handles Deletion of cards
-      	api/cards/delete
-    */
+	   	api/cards/delete
+	*/
 	public function delete(){
+		$arrData = $this->request->getJSON(true);
 
-        $arrData = $this->request->getJSON(true);
+		$cardsModel = CardLibrary::getBaseCardModel();
+		$arrCardData = $cardsModel->getCardInfoByID($arrData['ID']);
 
-        $cardsModel = CardLibrary::getBaseCardModel();
-        $arrCardData = $cardsModel->getCardInfoByID($arrData['ID']);
+		// SECURITY CHECK
+		$canDelete = (
+			$arrCardData->owner_ID == $this->currentUser &&
+			$arrCardData->permission == 0
+		);
 
-        // NEEDS SECURITY
-        $canDelete = true;
+		if (!$canDelete) {
+			$message = 'You do not have permission to delete the card, this will be reported.';
+			return $this->respondAPI('Invalid Permission', self::UNAUTHORIZED, $message);
+		}
 
-        if($canDelete){
+		$this->deleteCardRecursive($arrCardData);
 
-            $model = CardLibrary::getCardModelByID($arrCardData->type);
-            $model->deleteCard($arrCardData->ID, $this->currentUser);
+		return $this->respondAPI('Card deleted');
+	}
 
-            $response = 'Yep, si puedes compa';
 
-        }else{
-	        $message = 'You do not have permission to delete the card, this will be reported.';
-	        return $this->respondAPI('Invalid Permission', self::UNAUTHORIZED, $message);
-        }
+	// Deteles the selected card,
+	// and recursively if aplicable
+	private function deleteCardRecursive($arrCardData) {
 
-        return $this->respondAPI($response);
+		if (!$arrCardData) {
+			return;
+		}
 
-    }
+		$model = CardLibrary::getCardModelByID($arrCardData->type);
+
+		// If board, delete children first
+		if ($arrCardData->type == 1) {
+
+			$arrChildCards = $model->getBoardChildrenCards($arrCardData->ID);
+
+			foreach ($arrChildCards as $arrChildCard) {
+				$this->deleteCardRecursive($arrChildCard);
+			}
+		}
+
+		// Delete current card
+		$model->deleteCard($arrCardData->ID, $this->currentUser);
+	}
 
 }
