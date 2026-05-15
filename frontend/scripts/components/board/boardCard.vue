@@ -17,6 +17,8 @@
 				:icon="card.icon">
 			</NoteIcon>
 
+			<div class="board-tab" :style="'background-color:' + card.color"></div>
+
 		</div>
 
 		<div class="board-title"

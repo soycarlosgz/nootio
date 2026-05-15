@@ -40,11 +40,16 @@
 	}
 
 	.board-icon{
+		cursor: pointer;
 		width: 60px;
 		height: 60px;
 		padding: 15px;
 		border-radius: 5px;
 		position: relative;
+
+		*{
+			cursor: pointer;
+		}
 
 		svg{
 			color: white;
@@ -68,7 +73,30 @@
 				flex-shrink: 0;
 			}
 	    }
+
+		.board-tab{
+			position: absolute;
+			top: calc(12%/2);
+			right: -4px;
+			width: 4px;
+			height: 88%;
+			border-top-right-radius: 10px;
+			border-bottom-right-radius: 10px;
+			overflow: hidden;
+
+			&::before{
+				position: absolute;
+				top: 0;
+				content: ' ';
+				display: block;
+				width: 100%;
+				height: 100%;
+				background-color: white;
+				opacity: .3;
+			}
+		}
 	}
+
 
 	.board-title{
 		color: black;
