@@ -50,7 +50,7 @@ class BoardModel extends Model
 		$arrBoardData = $this->select($this->table . '.ID, cb.title, color, cb.icon_ID, i.filename, parent_ID, type, public_key, CONCAT(uc.user_id) as owners, cb.guid')
 			->where('cb.public_key', $strBoardKey)
 			->join('card_board cb', $this->table . '.ID = cb.card_id', 'LEFT')
-			->join('icons i', $this->table . '.ID = i.ID', 'LEFT')
+			->join('icons i', 'cb.icon_ID = i.ID', 'LEFT')
             ->join('user_card uc', $this->table . '.ID = uc.card_id', 'LEFT')
 		->first();
 

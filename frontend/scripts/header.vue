@@ -28,22 +28,46 @@
 					<a	:href="item.guid"
 						v-html="item.title"></a>
 				</div>
-				<div class="breadcrumb current">
-					<span v-html="currentBoardData.title" @click="editCurrentBoard()"></span>
+				<div class="breadcrumb current" @click="toggleEditModal()">
+					<NoteIcon
+						:icon-color="currentBoardData.color"
+						:class="['board_icon']"
+						:icon="currentBoardData.icon">
+					</NoteIcon>
+					<span class="board_title"
+						v-html="currentBoardData.title"
+						:style="'color: ' + currentBoardData.color"
+						></span>
 				</div>
 			</div>
 		</div>
   	</header>
+
+   <EditModal
+		@click-overlay="toggleEditModal"
+		@click-submit="saveEditBoard"
+		@click-cancel="toggleEditModal"
+		@click-changeColor="changeEditingBoardColor"
+		@click-changeIcon="changeEditingBoardIcon"
+		@click-changeTitle="changeEditingBoardTitle"
+		:arrIcons="arrIcons"
+		:oEditingBoard="oEditingBoard"
+		:activeStatus="isEditModalOpen"></EditModal>
+
 </template>
 
 <script setup>
 
 	import NoteIcon from './components/noteicon.vue';
+	import EditModal from './components/dashboard/edit-board-modal.vue';
 
-	import { ref } from 'vue';
+	import { ref, inject } from 'vue';
 
 	const sessionData = BX;
-	const currentBoardData = ref(BI);
+	const currentBoardData = ref({
+		...BI,
+		icon: BI.icon ? JSON.parse(BI.icon) : null
+});
 	const arrBreadcrumbs = BI.Tree;
 
 	const username = sessionData.display;
@@ -53,12 +77,75 @@
 	const user_icon = sessionData.user_icon;
 
 	const baseUrl = import.meta.env.VITE_BASE_URL;
+	const APIUrl = import.meta.env.VITE_API_URL;
 
-    function editCurrentBoard(){
-        if (currentBoardData.value.ID != 0) {
-            alert('Editing title of ' + currentBoardData.value.ID + '!!');
-        }
-    }
+	/* =======================
+	*	  EDIT CURRENT BOARD
+	*  ======================= */
+
+	const arrIcons = inject('arrIcons');
+	const searchIcons = inject('searchIcons');
+	const isEditModalOpen = ref(false);
+	const oEditingBoard = ref({ ...currentBoardData.value });
+	function toggleEditModal() {
+
+		searchIcons('');
+
+		if(isEditModalOpen.value == false ){
+			oEditingBoard.value = { ...currentBoardData.value };
+		}
+		isEditModalOpen.value = !isEditModalOpen.value;
+	}
+
+	function changeEditingBoardIcon(icon) {
+		oEditingBoard.value.icon = (oEditingBoard.value.icon == icon) ?
+			{ ID: null, filename: null } : icon;
+	}
+
+	function changeEditingBoardColor(color) {
+		oEditingBoard.value.color = color;
+	}
+
+	function changeEditingBoardTitle(text){
+		oEditingBoard.value.title = text;
+	}
+
+	function saveEditBoard() {
+
+		isEditModalOpen.value = false;
+
+		fetch(APIUrl + "/cards/update", {
+			method: "POST",
+			headers: {"Content-Type": "application/json",},
+			body: JSON.stringify(
+				{
+					ID: oEditingBoard.value.ID,
+					title: oEditingBoard.value.title,
+					color: oEditingBoard.value.color,
+					icon_ID : oEditingBoard.value.icon.ID,
+					type: 1,
+					top: 0,
+					left: 0
+				}
+			),
+		}).then(response => { return response.json();
+		}).then(data => {
+
+			let response = data.data;
+
+			if (response.response == 'OK') {
+				oEditingBoard.value.guid = response.guid;
+			}
+
+			currentBoardData.value = { ...oEditingBoard.value };
+
+		});
+
+	}
+
+	/* =======================
+	*	  USERAREA
+	*  ======================= */
 
     function logout() {
 		fetch('/auth/logout')

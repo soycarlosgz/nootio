@@ -1,3 +1,4 @@
+
 header{
     background-color: white;
 
@@ -78,13 +79,16 @@ header{
 			text-decoration: none;
 			font-family: 'Raleway';
 			color: black;
+			display: flex;
+			gap:7px;
+			align-items: center;
 
 			&:nth-child(n+2){
 				&:before{
 					font-weight: bold;
 					content: '/';
 					padding-right: 20px;
-					color: #adadad;
+					color: #ddd;
 				}
 			}
 
@@ -103,16 +107,17 @@ header{
 
 			&.current{
 			    font-weight: bold;
-			    color: teal;
-			    text-align: center;
+				cursor: pointer;
 			}
-		}
 
-		.current-board-title{
-			font-family: 'Raleway';
-		    font-weight: bold;
-		    color: teal;
-		    text-align: center;
+			.board_icon{
+				height: 20px;
+				width: 20px;
+			}
+
+			.board_title{
+
+			}
 		}
 	}
 }

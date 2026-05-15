@@ -63,7 +63,7 @@
 </template>
 
 <script setup>
-	import { ref, provide, useTemplateRef, onMounted } from 'vue';
+	import { ref, provide, useTemplateRef, watch, onMounted } from 'vue';
 
 	import HeaderNav from './header.vue';
 	import NoteIcon from './components/noteicon.vue';
@@ -130,6 +130,52 @@
 		})
 	}
 
+	/*
+	* ==============================
+	*  		ICONS
+	* ==============================
+	*/
+
+	const arrIcons = ref([]);
+	const strIconSearch = ref(null);
+	const lastSearch = ref(null);
+	provide('arrIcons', arrIcons);
+
+	watch(strIconSearch, () => {
+		loadIcons();
+	});
+
+	function loadIcons() {
+		console.log('loadicons');
+
+		// Prevents duplicated search
+		if (!arrIcons.value.length && (strIconSearch.value == lastSearch.value)) {
+			return;
+		}
+
+		console.log('loadicons after');
+
+		let searchUrl = baseUrl + '/icons/getList';
+		if (strIconSearch.value != '') {
+			searchUrl += '/' + strIconSearch.value.trim()
+		}
+
+		if (!arrIcons.legth) {
+			fetch(searchUrl, {
+			  method: "GET",
+			  headers: {"Content-Type": "application/json",},
+			}).then(response => { return response.json();
+			}).then(data => {
+				arrIcons.value = data.data;
+				lastSearch.value = strIconSearch.value;
+			});
+		}
+	}
+
+	provide('searchIcons', searchIcons);
+	function searchIcons(strSearch = '') {
+		strIconSearch.value = strSearch.trim();
+	}
 
 	/*
 	* ==============================

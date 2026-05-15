@@ -118,6 +118,12 @@ class Dashboard extends BaseController
         $currentBoardData = [
             'ID' => $arrCurrentBoard->ID,
             'title' => $arrCurrentBoard->title,
+            'color' => $arrCurrentBoard->color,
+            'guid' => $arrCurrentBoard->guid,
+            'icon' => json_encode([
+            	'ID' => $arrCurrentBoard->icon_ID,
+             	'filename' => $arrCurrentBoard->filename
+              	]),
             'Tree' => $this->generateBreadcrumbTree($arrCurrentBoard)
         ];
 

@@ -4,7 +4,7 @@
 		    <div class="overlay_popup" @click="cancelForm('overlay')"></div>
 			<div class="modal_popup new_modal" :style="{ 'border-color' : oEditingBoard.color }">
 				<div class="popup_header">
-					Editing "<span class="encore" :style="'color:' + oEditingBoard.color">{{ initialData.content }}</span>"
+					Editing "<span class="encore" :style="'color:' + oEditingBoard.color">{{ initialData.title }}</span>"
 					<span class="close_button" @click="cancelForm('cancel')">
 				    	<i class="fa-solid fa-xmark" ></i>
 					</span>
@@ -115,7 +115,7 @@
 
 	})
 
-function cancelForm(cancelFrom) {
+	function cancelForm(cancelFrom) {
 		emit('click-changeColor', initialData.value.color);
 		emit('click-changeIcon', initialData.value.icon);
 		emit('click-changeTitle', initialData.value.title);
