@@ -139,6 +139,7 @@
 	const arrIcons = ref([]);
 	const strIconSearch = ref(null);
 	const lastSearch = ref(null);
+	provide('lastSearch', lastSearch);
 	provide('arrIcons', arrIcons);
 
 	watch(strIconSearch, () => {
@@ -609,7 +610,12 @@
 	provide('updateCard', updateCard);
 	function updateCard(cardID, property, newValue, options = {}) {
 
-		const { save = true, clean = true, isState = false } = options;
+		const {
+			save = true,
+			clean = true,
+			isState = false,
+			isIcon = false
+		} = options;
 		console.log('updating ' + cardID + ' ' + property + ' to: ' + newValue);
 
 		// clean
@@ -630,7 +636,12 @@
 				if (isState) {
 					card.state[property] = newValue;
 				} else {
+
+					if (isIcon) {
+						card.icon = arrIcons.value.find(icon => icon.ID === newValue);
+					}
 					card[property] = newValue;
+
 				}
 
 				if (save) { saveCardData(card); }

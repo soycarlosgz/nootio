@@ -1,0 +1,107 @@
+.new_modal{
+	border: none;
+
+    .popup_header{
+           font-size: 40px;
+           margin-bottom: 22px;
+           font-family: 'Lato';
+
+           .encore{
+               font-weight: bold;
+           }
+
+           .close_button{
+               color: #c5c5c5;
+               font-size: 25px;
+               position: absolute;
+               top: 20px;
+               right: 20px;
+               cursor: pointer;
+               transition: color 150ms ease-in;
+
+               &:hover{
+                   color: grey;
+               }
+           }
+       } /* header */
+
+    .popup_content{
+	    display: flex;
+	    flex-direction: column;
+	    gap: 10px;
+
+		.search_icon_area{
+			padding: 20px 0px;
+			border-bottom: 1px solid #dadada;
+			border-top: 1px solid #dadada;
+			display: flex;
+			align-items: center;
+			gap: 10px;
+			font-family: 'Open Sans';
+
+			input{
+				padding: 8px 10px;
+			}
+		}
+
+        .icon_select_area {
+            display: flex;
+            flex-direction: row;
+            gap: 2px;
+
+            span.icon_item {
+                width: 35px;
+                color: #696969;
+                padding: 8px;
+                border-radius: 5px;
+                display: flex;
+                box-sizing: content-box;
+                border: 4px solid transparent;
+                transition: border-color .1s cubic-bezier(0.52, 0.02, 0.19, 1.02);
+
+                &:hover{
+                    cursor: pointer;
+                    border-color: #ebebeb;
+                }
+
+                &.selected{
+                    border-color: teal;
+                }
+
+            }
+        }
+
+        .popup_submit{
+            margin-top: 40px;
+            margin-left: auto;
+        }
+
+    } /* popup content */
+
+    .popup_footer{
+   		margin-top: 20px;
+     	display: flex;
+        justify-content: end;
+
+	   	.popup_submit{
+	        width: 80px;
+	        text-align: center;
+	        border-radius: 5px;
+	        padding: 12px;
+	        font-family: 'Open Sans';
+	        transition: all 150ms ease-in;
+	        color: white;
+	        background-color: teal;
+	        cursor: pointer;
+
+	        &[disabled="false"]{
+	            color: #939393;
+	            border-color: #e3e3e3;
+	            background-color: #e3e3e3;
+	            cursor: not-allowed;
+	        }
+
+	    } /* submit */
+    }
+
+} /* icon modal */

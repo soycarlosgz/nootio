@@ -125,7 +125,7 @@
 		},
 
 		changeIcon(card) {
-			alert('change icon modal');
+			cardRef.value.toggleIconModal(card);
 		},
 
 		// Card Specific functions for dropdown (uses component function)

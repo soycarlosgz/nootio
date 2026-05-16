@@ -1,6 +1,6 @@
 <template>
 	<transition name="modal-animation">
-		<div v-show="activeStatus" class="modal_area">
+		<div v-show="activeStatus" class="modal_area" @mousedown.stop>
 		    <div class="overlay_popup" @click="$emit('click-overlay')"></div>
 			<div class="modal_popup new_modal" :style="{ 'border-color' : oNewBoard.color }">
 				<div class="popup_header">

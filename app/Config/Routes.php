@@ -75,6 +75,7 @@ $routes->group('api/v1', [
 
 	$routes->group('icons', function ($routes) {
 		$routes->get('getList', 'IconsAPIController::getList'); // getIconsList
+		$routes->get('getList/(:segment)', 'IconsAPIController::getList/$1'); // getIconsList with search
 	});
 
 });

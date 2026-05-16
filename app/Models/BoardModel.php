@@ -111,7 +111,7 @@ class BoardModel extends Model
 
 					// Icon
 					$oBoard->icon = (object) [
-						'icon_ID' => $oBoard->icon_ID,
+						'ID' => $oBoard->icon_ID,
 						'title' => $oBoard->icontitle,
 						'filename' => $oBoard->filename
 					];

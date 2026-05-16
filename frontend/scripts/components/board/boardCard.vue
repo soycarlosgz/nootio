@@ -30,6 +30,15 @@
 			ref="element">
 		</div>
 
+		<IconChangeModal
+			@click-overlay="toggleIconModal"
+			@click-submit="saveIcon"
+			@click-cancel="toggleIconModal"
+			@click-changeIcon="changeEditingIcon"
+			:arrIcons="arrIcons"
+			:oEditingIcon="oEditingIcon"
+			:activeStatus="isIconModalOpen"></IconChangeModal>
+
 	</div>
 
 </template>
@@ -37,6 +46,7 @@
 <script setup>
 	import { defineProps, ref, useTemplateRef, computed, inject, onMounted, watch } from 'vue';
 	import NoteIcon from '../noteicon.vue';
+	import IconChangeModal from './modals/change-icon.vue';
 
 	/* ==========
 	*	 SETUP
@@ -52,8 +62,6 @@
 				required: true
 			}
 	});
-
-	console.log(card);
 
 	const content = ref();
 	onMounted(() => {
@@ -97,6 +105,39 @@
 		e.preventDefault(); // prevents auto paste
 		document.execCommand('insertText', false, pastedText);
 		console.log('pasted:', pastedText);
+	}
+
+	/* =======================
+	*	  EDIT ICONS
+	*  ======================= */
+
+	const arrIcons = inject('arrIcons');
+	const searchIcons = inject('searchIcons');
+	const isIconModalOpen = ref(false);
+	const oEditingIcon = ref({ ...card.icon });
+	defineExpose({toggleIconModal});
+	function toggleIconModal() {
+		performSearch('');
+		if(isIconModalOpen.value == false ){
+			oEditingIcon.value = { ...card.icon };
+		}
+		isIconModalOpen.value = !isIconModalOpen.value;
+	}
+
+	function changeEditingIcon(icon) {
+		oEditingIcon.value = (oEditingIcon.value == icon) ?
+			{ ID: 1, filename: '' } : icon;
+	}
+
+	function performSearch(strSearch) {
+		searchIcons(strSearch);
+	}
+
+	function saveIcon() {
+
+		isIconModalOpen.value = false;
+		updateCard(card.ID, 'icon_ID', oEditingIcon.value.ID, { isIcon : true })
+
 	}
 
 	/* ====================

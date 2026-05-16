@@ -13,9 +13,13 @@ class IconsAPIController extends BaseAPIController{
 		$this->iconsModel = new IconsModel();
     }
 
-	public function getList(){
+	public function getList($strSearch = ''){
 
-	    $arrIcons = $this->iconsModel->getIconsList();
+		if($strSearch == ''){
+	    	$arrIcons = $this->iconsModel->getIconsList();
+		}else{
+			$arrIcons = $this->iconsModel->getIconsList();
+		}
 
 	    return $this->respondAPI($arrIcons);
 	}
