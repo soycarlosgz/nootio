@@ -30,6 +30,7 @@
 				</div>
 				<div class="breadcrumb current" @click="toggleEditModal()">
 					<NoteIcon
+						v-if="currentBoardData.icon"
 						:icon-color="currentBoardData.color"
 						:class="['board_icon']"
 						:icon="currentBoardData.icon">
