@@ -15,14 +15,6 @@ $routes->group('auth', function($routes) {
 	$routes->get('logout', 'Auth::logout');
 });
 
-// API
-$routes->group('api', function($routes) {
-
-	// API/Links
-	$routes->post('urlParse', 'API\APIBoardController::urlParse');
-
-});
-
 // HOME
 $routes->get('/', 'Home::index');
 
@@ -37,7 +29,7 @@ $routes->group('u', ['filter' => 'auth'], function($routes) {
 	$routes->get('m/(:segment)/(:segment)', 'Media::serve/$1/$2');
 });
 
-// 5c85298a3751
+// BOARDS
 $routes->group('b', ['filter' => 'auth'], function($routes) {
 	$routes->get('(:segment)', 'Dashboard::board/$1');
 	$routes->get('(:segment)/(:segment)', 'Dashboard::board/$1/$2');
