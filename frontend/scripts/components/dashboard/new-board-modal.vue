@@ -80,7 +80,7 @@
 		'click-changeTitle'
 	]);
 
-	const boardColors = BC.list;
+	const boardColors = BC.boards;
 	const currentTitle = ref('');
 	const isTitleValid = ref(false);
 

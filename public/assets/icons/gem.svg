@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE svg PUBLIC "-//W3C//DTD SVG 1.1//EN" "http://www.w3.org/Graphics/SVG/1.1/DTD/svg11.dtd">
+<svg width="100%" height="100%" viewBox="0 0 32 32" version="1.1" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" xml:space="preserve" xmlns:serif="http://www.serif.com/" style="fill-rule:evenodd;clip-rule:evenodd;stroke-linejoin:round;stroke-miterlimit:2;">
+    <rect id="Gaming" x="-208" y="-16" width="512.021" height="511.997" style="fill:none;"/>
+    <path d="M4,8l12,-8l12,8.106l0,16.398l-12,7.496l-12,-8l0,-16Zm4.167,2.23l0,11.54l7.907,5.271l7.76,-4.847l-0,-11.874l-7.849,-5.302l-7.818,5.212Z"/>
+    <path d="M9.694,11.159l6.306,-4.155l6.386,4.122l0,9.77l-6.386,4.102l-6.306,-4.102l0,-9.736Zm2.236,1.092l0,7.615l4.07,2.556l4.736,-2.678l-0.17,-7.384l-4.567,-2.742l-4.07,2.632Z"/>
+    <path d="M6.461,10.184l1.178,-1.718l4.332,2.97l-1.178,1.718l-4.332,-2.97Z"/>
+    <rect x="14.958" y="4.419" width="2.083" height="4.309"/>
+    <path d="M21.723,13.174l-1.356,-1.582l3.672,-3.148l1.356,1.582l-3.672,3.148Z"/>
+    <path d="M20.93,21.121l1.23,-1.682l3.222,2.356l-1.23,1.682l-3.222,-2.356Z"/>
+    <rect x="14.958" y="23.372" width="2.083" height="5.013"/>
+    <path d="M10.019,19.458l1.112,1.762l-3.547,2.239l-1.112,-1.762l3.547,-2.239Z"/>
+</svg>

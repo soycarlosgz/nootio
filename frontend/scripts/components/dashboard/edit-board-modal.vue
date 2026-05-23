@@ -80,7 +80,7 @@
 		'click-changeTitle'
 	]);
 
-	const boardColors = BC.list;
+	const boardColors = BC.boards;
 	const initialData = ref({
 		title: '',
 		icon: '',

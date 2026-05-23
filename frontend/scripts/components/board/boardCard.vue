@@ -7,10 +7,6 @@
 			@pointerdown="handleClickDown"
 			@click="(e) => handleClickUp(e, goToBoard)">
 
-			<div class="board-handles">
-				<div class="board-handle" v-for="x in handlesAmount"></div>
-			</div>
-
 			<NoteIcon v-if="card.icon.filename"
 				class="icon_area"
 				:key="card.icon.ID"

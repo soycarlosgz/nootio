@@ -43,7 +43,7 @@ export const nodeRegistry = {
 				text: 'Select Color',
 				action: (value) => engine.update(card, 'color', value),
 				parameter: 'color',
-				choices : BC.list
+				choices : BC.boards
 			}
 		]
 	},

@@ -37,13 +37,17 @@
 
 	&:hover{
 		background-color: #f3f3f3;
+
+		.board-icon .board-handles{
+			opacity: 1;
+		}
 	}
 
 	.board-icon{
 		cursor: pointer;
-		width: 60px;
-		height: 60px;
-		padding: 15px;
+		width: 70px;
+		height: 70px;
+		padding: 16px;
 		border-radius: 5px;
 		position: relative;
 
@@ -51,28 +55,21 @@
 			cursor: pointer;
 		}
 
-		svg{
-			color: white;
-		}
-
-		.board-handles{
-			position: absolute;
-			top: 0;
-			left: -7px;
-			display: flex;
-			gap: 7px;
+		.icon_area{
+			display: block;
 			height: 100%;
-			flex-direction: column;
-			justify-content: center;
+			width: 100%;
 
-			.board-handle{
-				background-color: white;
-				width: 12px;
-				height: 6px;
-				border-radius: 5px;
-				flex-shrink: 0;
+			svg{
+				color: black;
+				mix-blend-mode: overlay;
+				fill: currentColor !important;
+
+				path{
+
+				}
 			}
-	    }
+		}
 
 		.board-tab{
 			position: absolute;
@@ -105,6 +102,7 @@
 		outline: none;
 		padding: 5px;
 		border:2px solid transparent;
+		line-height: 18px;
 
 		&:focus{
 			border-color: black;
