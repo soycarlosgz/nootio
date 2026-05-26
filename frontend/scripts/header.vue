@@ -30,6 +30,7 @@
 				</div>
 				<div class="breadcrumb current" @click="toggleEditModal()">
 					<NoteIcon
+						:key="currentBoardData.icon?.ID"
 						v-if="currentBoardData.icon"
 						:icon-color="currentBoardData.color"
 						:class="['board_icon']"
@@ -68,7 +69,7 @@
 	const currentBoardData = ref({
 		...BI,
 		icon: BI.icon ? JSON.parse(BI.icon) : null
-});
+	});
 	const arrBreadcrumbs = BI.Tree;
 
 	const username = sessionData.display;
@@ -115,6 +116,10 @@
 
 		isEditModalOpen.value = false;
 
+		currentBoardData.value.title = oEditingBoard.value.title;
+		currentBoardData.value.color = oEditingBoard.value.color;
+		currentBoardData.value.icon = {...oEditingBoard.value.icon };
+
 		fetch(APIUrl + "/cards/update", {
 			method: "POST",
 			headers: {"Content-Type": "application/json",},
@@ -137,8 +142,6 @@
 			if (response.response == 'OK') {
 				oEditingBoard.value.guid = response.guid;
 			}
-
-			currentBoardData.value = { ...oEditingBoard.value };
 
 		});
 
