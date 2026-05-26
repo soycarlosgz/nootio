@@ -13,8 +13,12 @@ class Home extends BaseController
 
     }
 
-	public function index(): string
+	public function index()
 	{
+
+		//Home disabled
+		return redirect()->to('/login');
+
 		//Data
         $data = [
             "title" => "Nootio | Homepage",

@@ -21,13 +21,21 @@ class IconsAPIController extends BaseAPIController{
 		// Get all icons
 		$arrSearchIcons = $this->iconsModel->getIconsList();
 
+		/*echo '<pre>';
+		print_r($arrSearchIcons);
+		die();*/
+
 		// Filter Icons for the search
 		$arrResultcons = [];
 		foreach($arrSearchIcons as $oIcon){
 
-			$numScore = $this->calculateIconScore($strSearch, $oIcon);
-			if ($numScore <= 0){
-				continue;
+			$numScore = 0;
+
+			if($strSearch){
+				$numScore = $this->calculateIconScore($strSearch, $oIcon);
+				if ($numScore <= 0){
+					continue;
+				}
 			}
 
 			$oIcon->score = $numScore;
@@ -35,8 +43,31 @@ class IconsAPIController extends BaseAPIController{
 
 		}
 
+		/*echo '<pre>';
+		print_r($arrResultcons);
+		die();*/
+
 		// Sort By Score DESC
-		usort($arrResultcons, fn($a, $b) => $b->score <=> $a->score);
+		usort($arrResultcons, function($a, $b){
+
+			// ================= Score DESC
+			if ($a->score !== $b->score){
+				return $b->score <=> $a->score;
+			}
+
+			// ================= Category order ASC
+			if ($a->cat_order !== $b->cat_order){
+				return $a->cat_order <=> $b->cat_order;
+			}
+
+			// ================= Subcategory order ASC
+			if ($a->subcat_order !== $b->subcat_order){
+				return $a->subcat_order <=> $b->subcat_order;
+			}
+
+			// ================= Display order ASC
+			return $a->display_order <=> $b->display_order;
+		});
 
 	    return $this->respondAPI($arrResultcons);
 	}
@@ -84,6 +115,10 @@ class IconsAPIController extends BaseAPIController{
 		$arrKeywords = explode(',', $oIcon->keywords);
 		$arrTokens = explode(' ', $strSearch);
 
+		// Add Categories names as keywords
+		$arrKeywords[] = $oIcon->cat_title;
+		$arrKeywords[] = $oIcon->subcat_title;
+
 		// Normalization of strings
 		$strTitle = $this->normalizeString($oIcon->title);
 		$arrTokens = array_map(function($strToken) {
@@ -108,6 +143,7 @@ class IconsAPIController extends BaseAPIController{
 			'number',
 			'symbol'
 		];
+
 		if(
 			!array_intersect($arrTokens, $arrBlockedSearches) &&
 			$strFirstLetter == $oIcon->filename
