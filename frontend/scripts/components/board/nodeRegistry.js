@@ -293,32 +293,32 @@ export const nodeRegistry = {
 			},
 			{
 				type: 'button',
-				text: '<i class="fa-solid fa-heading"></i>F1',
+				text: '<span class="dropdown-font f1">Jersey 10</span>',
 				action: () => engine.update(card, 'family', 'f1'),
 			},
 			{
 				type: 'button',
-				text: '<i class="fa-solid fa-heading"></i>F2',
+				text: '<span class="dropdown-font f2">Shadows Into Light</span>',
 				action: () => engine.update(card, 'family', 'f2'),
 			},
 			{
 				type: 'button',
-				text: '<i class="fa-solid fa-heading"></i>F3',
+				text: '<span class="dropdown-font f3">Knewave</span>',
 				action: () => engine.update(card, 'family', 'f3'),
 			},
 			{
 				type: 'button',
-				text: '<i class="fa-solid fa-heading"></i>F4',
+				text: '<span class="dropdown-font f4">Trade Winds</span>',
 				action: () => engine.update(card, 'family', 'f4'),
 			},
 			{
 				type: 'button',
-				text: '<i class="fa-solid fa-heading"></i>F5',
+				text: '<span class="dropdown-font f5">Bowlby One SC</span>',
 				action: () => engine.update(card, 'family', 'f5'),
 			},
 			{
 				type: 'button',
-				text: '<i class="fa-solid fa-heading"></i>F6',
+				text: '<span class="dropdown-font f6">Bungee</span>',
 				action: () => engine.update(card, 'family', 'f6'),
 			},
 		]

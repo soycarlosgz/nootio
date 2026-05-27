@@ -67,3 +67,13 @@
 	}
 
 }
+
+
+.dropdown-font{
+	&.f1{ font-family: 'Jersey 10', sans-serif; font-size: 30px; }
+	&.f2{ font-family: 'Shadows Into Light', cursive; font-size: 23px;}
+	&.f3{ font-family: 'Knewave', system-ui; font-size: 23px;}
+	&.f4{ font-family: 'Trade Winds', system-ui; font-size: 23px;}
+	&.f5{ font-family: 'Bowlby One SC', sans-serif; font-size: 23px;}
+	&.f6{ font-family: 'Bungee', sans-serif; font-size: 23px;}
+}
