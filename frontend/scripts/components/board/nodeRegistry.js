@@ -278,14 +278,15 @@ export const nodeRegistry = {
 				type: 'spacer'
 			},
 			{
-				type: 'button',
-				text: '<i class="fa-solid fa-text-height"></i>H1',
-				action: () => engine.update(card, 'size', 's1'),
+				type: 'title',
+				text: 'Select Color'
 			},
 			{
-				type: 'button',
-				text: '<i class="fa-solid fa-text-height"></i>H2',
-				action: () => engine.update(card, 'size', 's2'),
+				type: 'list',
+				text: 'Select Color',
+				action: (value) => engine.update(card, 'color', value),
+				parameter: 'color',
+				choices : BC.headings
 			},
 			{
 				type: 'spacer'

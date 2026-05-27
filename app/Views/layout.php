@@ -28,7 +28,7 @@
 
         }elseif($section == 'board'){
 	       	$arrFonts = array_merge($arrFonts,[
-				['Aboreto', [400]],
+				['Knewave', [400]],
 				['Bowlby+One+SC', [400]],
 				['Bungee',[400]],
 				['Jersey+10',[400]],

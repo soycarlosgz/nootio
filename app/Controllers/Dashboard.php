@@ -236,7 +236,10 @@ class Dashboard extends BaseController
             'boards' => [
             	"#4ecdcd", "#ff8585", "#bababa", "#90adff", "#ffc1ec", "#aad5a8", "#faaa7d", "#c5c1ab"
             ],
-            'links' => ['teal', '#353535', '#ff8d48', '#d9ffd0', '#4b3ca8']
+            'headings' => ['teal', '#ff5757', '#b92a2a', '#8d46c2', '#438f2e', '#6c6843', '#d58558', '#333', '#777', '#5882f8'],
+            'boards' => [
+            	"#4ecdcd", "#ff8585", "#bababa", "#90adff", "#ffc1ec", "#aad5a8", "#faaa7d", "#c5c1ab"
+            ],
         ];
 
 		return $noteColors;

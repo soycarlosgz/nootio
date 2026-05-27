@@ -57,7 +57,7 @@
 	const default_font_sizes = {
 		f1: 23,
 		f2: 24,
-		f3: 14,
+		f3: 17,
 		f4: 16,
 		f5: 15,
 	};
@@ -71,7 +71,7 @@
 
 		// Calculates font size
 		fontSize.value = Math.max(
-			7, //
+			10, //
 			baseFontSize.value - (element.value.innerHTML.length * 0.15)
 		);
 
