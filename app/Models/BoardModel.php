@@ -170,6 +170,14 @@ class BoardModel extends Model
 				}
 		}
 
+		// Headings
+		if (!empty($cardsByType[7])) {
+			$arrHeadings = $this->db->table('card_heading')
+				->whereIn('card_id', $cardsByType[7] ?? [])
+				->get()->getResult();
+		}
+
+
 		// Merging the queries
 		$arrCards = [];
 		foreach ($arrCardsBase as $baseCard) {
@@ -181,7 +189,8 @@ class BoardModel extends Model
 				'3' => $arrChecklists,
 				'4' => $arrColors,
 				'5' => $arrLinks,
-				'6' => $arrImages
+				'6' => $arrImages,
+				'7' => $arrHeadings
 			};
 
 			// Merge type card into base card

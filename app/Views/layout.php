@@ -17,10 +17,25 @@
     <?php
         $strFonts = '';
         $arrFonts = [
-                ['Open+Sans', [400,600]],
-                ['Lato', [100,300,700,900]],
-                ['Raleway', [400,700]]
+        	['Open+Sans', [400,600]],
         ];
+
+        if($section == 'dashboard'){
+			$arrFonts = array_merge($arrFonts,[
+				['Lato', [100,300,700,900]],
+				['Raleway', [400,700]]
+			]);
+
+        }elseif($section == 'board'){
+	       	$arrFonts = array_merge($arrFonts,[
+				['Aboreto', [400]],
+				['Bowlby+One+SC', [400]],
+				['Bungee',[400]],
+				['Jersey+10',[400]],
+				['Shadows+Into+Light',[400]],
+				['Trade+Winds',[400]]
+			]);
+        }
 
         foreach ($arrFonts as $key => $font) {
             $strFonts .= 'family=' . $font[0] . ':wght@' . implode(';', $font[1]) . '&';

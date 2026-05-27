@@ -2,7 +2,6 @@
 
 	<div class="board-wrapper">
 
-
 		<div class="board-icon" :style="'background-color:' + card.color"
 			@pointerdown="handleClickDown"
 			@click="(e) => handleClickUp(e, goToBoard)">

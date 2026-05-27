@@ -206,16 +206,23 @@
 	function getCardDefaults(typeID) {
 		let defaultParams = { type: typeID };
 
-		// board
+		// Board
 		if (typeID == 1) {
 			defaultParams.icon = { ID: 1, filename: 'feather' }
 			defaultParams.title = 'New board!'
 			defaultParams.color = 'teal'
 		}
 
-		// notes
+		// Notes
 		if (typeID == 2) {
 			defaultParams.color = 'teal'
+		}
+
+		// Headings
+		if (typeID == 7) {
+			defaultParams.color = '#333'
+			defaultParams.content = 'Heading !'
+			defaultParams.family = 'f1'
 		}
 
 		return defaultParams;

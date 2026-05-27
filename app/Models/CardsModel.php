@@ -37,7 +37,7 @@ class CardsModel extends Model
         }
 
         $cardData =$this->select('cards.*, user_card.user_ID as owner_ID, user_card.permission')
-			->join('user_card', 'user_card.card_id = cards.ID', 'left')
+			->join('user_card', 'user_card.card_id = cards.parent_ID', 'left')
 			->where('cards.ID', $cardID)
 			->first();
 

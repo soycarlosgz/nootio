@@ -4,6 +4,7 @@ import ChecklistCard from './checklistCard.vue';
 import ColorCard from './colorCard.vue';
 import LinkCard from './linkCard.vue';
 import ImageCard from './imageCard.vue';
+import HeadingCard from './headingCard.vue';
 
 export const nodeRegistry = {
 	1: {
@@ -255,5 +256,70 @@ export const nodeRegistry = {
 				resizable: false,
 			}
 		}
+	},
+	7: {
+	 	component: HeadingCard,
+		resizable: true,
+		resizeMode: 'free',
+		minWidth: 150,
+		baseWidth: 150,
+		maxWidth: 400,
+		minHeight: 47,
+		baseHeight: 'auto',
+		maxHeight: 300,
+		rotatable: false,
+		dropdown: (card, engine) => [
+			{
+				type: 'button',
+				text: '<i class="fa-solid fa-toggle-off"></i>Reiniciar tamaño',
+				action: () => engine.resetSize(card)
+			},
+			{
+				type: 'spacer'
+			},
+			{
+				type: 'button',
+				text: '<i class="fa-solid fa-text-height"></i>H1',
+				action: () => engine.update(card, 'size', 's1'),
+			},
+			{
+				type: 'button',
+				text: '<i class="fa-solid fa-text-height"></i>H2',
+				action: () => engine.update(card, 'size', 's2'),
+			},
+			{
+				type: 'spacer'
+			},
+			{
+				type: 'button',
+				text: '<i class="fa-solid fa-heading"></i>F1',
+				action: () => engine.update(card, 'family', 'f1'),
+			},
+			{
+				type: 'button',
+				text: '<i class="fa-solid fa-heading"></i>F2',
+				action: () => engine.update(card, 'family', 'f2'),
+			},
+			{
+				type: 'button',
+				text: '<i class="fa-solid fa-heading"></i>F3',
+				action: () => engine.update(card, 'family', 'f3'),
+			},
+			{
+				type: 'button',
+				text: '<i class="fa-solid fa-heading"></i>F4',
+				action: () => engine.update(card, 'family', 'f4'),
+			},
+			{
+				type: 'button',
+				text: '<i class="fa-solid fa-heading"></i>F5',
+				action: () => engine.update(card, 'family', 'f5'),
+			},
+			{
+				type: 'button',
+				text: '<i class="fa-solid fa-heading"></i>F6',
+				action: () => engine.update(card, 'family', 'f6'),
+			},
+		]
 	},
 }
