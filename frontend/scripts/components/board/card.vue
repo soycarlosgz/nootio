@@ -6,6 +6,11 @@
 		:id="'card-' + card.ID"
 	>
 
+		<rotate
+			v-if="cardConfig.rotatable"
+			:card = "card"
+		></rotate>
+
 		<dropdown
 			v-if="cardConfig.dropdown"
 			:card = "card"
@@ -18,13 +23,17 @@
 			:options = "cardConfig"
 		></resize>
 
-		<div class="card-wrapper">
+		<div class="card-wrapper"
+			ref="cardWrapper"
+		>
 			<component
 				ref="cardRef"
+				:style="strInnerStyle"
 				:key="card.ID"
 				:is="cardConfig.component"
 				:card="card"
 				:engine="engine"
+				@ready="onCardReady"
 			/>
 		</div>
 
@@ -33,10 +42,11 @@
 </template>
 
 <script setup>
-	import { defineProps, ref, inject, computed, watch, onMounted } from 'vue';
+	import { defineProps, ref, inject, computed, watch, onMounted, onUnmounted } from 'vue';
 
 	import { nodeRegistry } from "./nodeRegistry"
 
+	import Rotate from './components/rotate.vue';
 	import Dropdown from './components/dropdown.vue';
 	import Resize from './components/resize.vue';
 
@@ -68,6 +78,10 @@
 
 		return resolved
 	});
+
+	const strInnerStyle = computed(() => ({
+		transform: 'rotate(' + card.rotation + 'deg)',
+	}));
 
 	// Generates style (position, size, rotation, depth)
 	const strStyle = computed(() => ({

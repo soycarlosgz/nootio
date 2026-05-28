@@ -44,9 +44,15 @@
 		transform-origin: left center;
 	}
 
-	&.isResizing{
+	&.isResizing, &.isRotating{
 		> div{
 			pointer-events: none;
+		}
+	}
+
+	&.isRotating{
+		.card_config, .resize-handle{
+			display: none;
 		}
 	}
 

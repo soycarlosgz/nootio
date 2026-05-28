@@ -267,7 +267,7 @@ export const nodeRegistry = {
 		minHeight: 47,
 		baseHeight: 'auto',
 		maxHeight: 300,
-		rotatable: false,
+		rotatable: true,
 		dropdown: (card, engine) => [
 			{
 				type: 'button',

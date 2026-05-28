@@ -1,0 +1,34 @@
+.card:hover{
+	.rotate-handle{
+		display: flex;
+	}
+}
+
+.rotate-handle{
+	display: none;
+	position: absolute;
+	width: 20px;
+	height: 20px;
+	bottom: -5px;
+	left: -5px;
+	font-size: 10px;
+	color: white;
+	background-color: #6868ff;
+	transition: all 100ms ease-in;
+	justify-content: center;
+	align-items: center;
+	border: 2px solid white;
+	border-radius: 50%;
+	box-shadow: 1px 1px 4px #0000007a;
+	cursor: pointer;
+	z-index: 1;
+
+	&:hover{
+		border-color: #6868ff;
+	}
+
+	i{
+		transform: rotate(45deg);
+		pointer-events: none;
+	}
+}
