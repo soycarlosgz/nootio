@@ -227,7 +227,6 @@ export const nodeRegistry = {
 	6: card => {
 		const base = {
 			component: ImageCard,
-			rotatable: false,
 			minWidth: 250,
 			baseWidth: 250,
 			maxWidth: 750,
@@ -239,6 +238,7 @@ export const nodeRegistry = {
 		if (card.filename) {
 			return {
 				...base,
+				rotatable: true,
 				resizable: true,
 				resizeMode: 'ratio',
 				ratio: (card) => card.meta?.ratio ?? 1,
@@ -247,12 +247,18 @@ export const nodeRegistry = {
 						type: 'button',
 						text: '<i class="fa-solid fa-toggle-off"></i>Reiniciar tamaño',
 						action: () => engine.resetSize(card)
-					}
+					},
+					{
+						type: 'button',
+						text: '<i class="fa-solid fa-toggle-off"></i>Reiniciar rotacion',
+						action: () => engine.resetRotation(card)
+					},
 				]
 			}
 		} else {
 			return {
 				...base,
+				rotatable: false,
 				resizable: false,
 			}
 		}
@@ -260,7 +266,7 @@ export const nodeRegistry = {
 	7: {
 	 	component: HeadingCard,
 		resizable: true,
-		resizeMode: 'free',
+		resizeMode: 'ratio',
 		minWidth: 150,
 		baseWidth: 150,
 		maxWidth: 400,
@@ -273,6 +279,11 @@ export const nodeRegistry = {
 				type: 'button',
 				text: '<i class="fa-solid fa-toggle-off"></i>Reiniciar tamaño',
 				action: () => engine.resetSize(card)
+			},
+			{
+				type: 'button',
+				text: '<i class="fa-solid fa-toggle-off"></i>Reiniciar rotacion',
+				action: () => engine.resetRotation(card)
 			},
 			{
 				type: 'spacer'

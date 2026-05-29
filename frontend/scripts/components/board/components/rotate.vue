@@ -76,11 +76,16 @@
 			// Angle difference
 			newRotation = startRotation + (currentAngle - startAngle);
 
+			// Normalize to 0-359
+			newRotation = Math.floor(newRotation);
+			newRotation = ((newRotation % 360) + 360) % 360;
+
 			// Snapping
 			if(ev.ctrlKey){
 				newRotation = Math.round(newRotation / 15) * 15;
 			}
 
+			// Update state
 			updateCard(card.ID, 'rotation', newRotation, { clean: false, save: false } );
 		}
 
@@ -88,10 +93,11 @@
 			window.removeEventListener('mousemove', onMove)
 			window.removeEventListener('mouseup', onUp)
 
+			// Update state
 			updateCard(card.ID, 'isRotating', false, { clean: false, save: false, isState: true } );
 
 			// Final save here
-			updateCard(card.ID, 'rotation', newRotation, { clean: false, save: false } );
+			updateCard(card.ID, 'rotation', newRotation, { clean: false } );
 		}
 
 		window.addEventListener('mousemove', onMove)

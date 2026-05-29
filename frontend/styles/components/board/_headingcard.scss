@@ -21,7 +21,6 @@
 }
 
 .heading-wrapper{
-	height: 100%;
 	padding: 10px 5px 5px;
 	cursor: grab;
 	transition: background-color 100ms ease-in;
@@ -49,10 +48,9 @@
 		outline: none;
 		padding: 5px;
 		border:2px solid transparent;
-		line-height: 15cqw;
+		line-height: 30cqw;
 		width: 100%;
 		height: 100%;
-		word-break: break-word;
 
 		&:empty::before{
 			content: 'My Header';
