@@ -6,34 +6,33 @@
 		:id="'card-' + card.ID"
 	>
 
-		<rotate
-			v-if="cardConfig.rotatable"
-			:card = "card"
-		></rotate>
-
 		<dropdown
 			v-if="cardConfig.dropdown"
 			:card = "card"
 			:options = "cardConfig.dropdown"
 		></dropdown>
 
-		<resize
-			v-if="cardConfig.resizable"
-			:card = "card"
-			:options = "cardConfig"
-		></resize>
-
 		<div class="card-wrapper"
 			ref="cardWrapper"
+			:style="strInnerStyle"
 		>
+			<rotate
+				v-if="cardConfig.rotatable"
+				:card = "card"
+			></rotate>
+
+			<resize
+				v-if="cardConfig.resizable"
+				:card = "card"
+				:options = "cardConfig"
+			></resize>
+
 			<component
 				ref="cardRef"
-				:style="strInnerStyle"
 				:key="card.ID"
 				:is="cardConfig.component"
 				:card="card"
 				:engine="engine"
-				@ready="onCardReady"
 			/>
 		</div>
 
@@ -79,19 +78,40 @@
 		return resolved
 	});
 
-	const strInnerStyle = computed(() => ({
-		transform: 'rotate(' + card.rotation + 'deg)',
-	}));
+	// Generates inner style (rotation)
+	const strInnerStyle = computed(() => {
+		return {
+			transform: `rotate(${card.rotation}deg)`,
+		};
+	});
 
-	// Generates style (position, size, rotation, depth)
-	const strStyle = computed(() => ({
+	// Generates style (position, size, depth)
+	const cardWrapper = ref();
+	const strStyle = computed(() => {
 
-		width: resolveSize(card.width, cardConfig.value.baseWidth),
-		height: resolveSize(card.height, cardConfig.value.baseHeight),
-		top: card.top + 'px',
-		left: card.left + 'px'
+		let newWidth = resolveSize(card.width, cardConfig.value.baseWidth),
+			newHeight = resolveSize(card.height, cardConfig.value.baseHeight),
+			newTop = card.top,
+			newLeft = card.left;
 
-	}));
+		console.log('newHeight ' + newHeight);
+
+		// Normalization for 'auto' and null cases
+		newWidth += (!isNaN(newWidth) && newWidth != 0) ? 'px' : '';
+		newHeight += (!isNaN(newHeight) && newHeight != 0) ? 'px' : '';
+		newTop += (!isNaN(newTop) && newTop != 0) ?'px' : '';
+		newLeft += (!isNaN(newLeft) && newLeft != 0) ? 'px' : '';
+
+		console.log('newHeight ' + newHeight);
+
+		return {
+			width: newWidth,
+			height: newHeight,
+			top: newTop,
+			left: newLeft
+		};
+
+	});
 
 	// Generates class refering to the current card state
 	const strClass = computed(() => ({
@@ -128,6 +148,10 @@
 			updateCard(card.ID, 'width', newWidth, { clean: false });
 			updateCard(card.ID, 'height', newHeight, { clean: false });
 			isResized.value = false;
+		},
+
+		resetRotation(card) {
+			updateCard(card.ID, 'rotation', 0, { clean: false });
 		},
 
 		update(card, key, value) {
@@ -185,12 +209,9 @@
 
 	function resolveSize(value, fallback) {
 
-		//console.log('before: ' + value + 'typeof = ' + typeof value +' fallback: ' +fallback)
 		if (value == null || value === 0) {
-			value = fallback + 'px';
-		} else {
-			value += !isNaN(value) ? 'px' : ''
-		} //console.log('after: ' + value)
+			value = fallback;
+		}
 
 		return value;
 	}
