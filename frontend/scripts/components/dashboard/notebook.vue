@@ -1,6 +1,6 @@
 <template>
-	<div class="board" :id="'board_' + board.ID" :key="board.ID"
-		@click="goToBoard(board.guid)">
+	<a class="board" :id="'board_' + board.ID" :key="board.ID"
+		:href="'/b/' + board.public_key + '/' + board.guid">
 
 		<div class="board_handles">
 			<div class="board_handle" v-for="i in 4"></div>
@@ -26,7 +26,7 @@
 		</div>
 
 
-	</div>
+	</a>
 </template>
 
 <script setup>
@@ -55,9 +55,4 @@
 		return size + 'px';
 	});
 
-	// Go to board
-	function goToBoard() {
-		let boardURL = document.location.origin + '/b/' + board.public_key + '/' + board.guid;
-		window.location.href = boardURL;
-	}
 </script>
