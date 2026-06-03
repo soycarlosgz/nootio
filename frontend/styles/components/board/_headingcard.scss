@@ -20,8 +20,13 @@
 	}
 }
 
+.card.isSelected{
+	.heading-wrapper{
+		background-color: #f3f3f3;
+	}
+}
+
 .heading-wrapper{
-	padding: 10px 5px 5px;
 	cursor: grab;
 	transition: background-color 100ms ease-in;
 	border-radius: 5px;
@@ -30,10 +35,6 @@
 
 	*{
 		cursor: auto;
-	}
-
-	&:hover{
-		background-color: #f3f3f3;
 	}
 
 	&.f1{ font-family: 'Jersey 10', sans-serif; }
@@ -46,9 +47,8 @@
 	.heading-content{
 		text-align: center;
 		outline: none;
-		padding: 5px;
 		border:2px solid transparent;
-		line-height: 30cqw;
+		line-height: 20cqw;
 		width: 100%;
 		height: 100%;
 
@@ -57,11 +57,6 @@
 			opacity: 0.3;
 			pointer-events: none;
 		}
-
-		&:focus{
-			border-color: black;
-			border-radius: 3px;
-		}
 	}
 
 }
@@ -69,7 +64,7 @@
 
 .dropdown-font{
 	&.f1{ font-family: 'Jersey 10', sans-serif; font-size: 30px; }
-	&.f2{ font-family: 'Shadows Into Light', cursive; font-size: 23px;}
+	&.f2{ font-family: 'Shadows Into Light', cursive; font-size: 20px;}
 	&.f3{ font-family: 'Knewave', system-ui; font-size: 23px;}
 	&.f4{ font-family: 'Trade Winds', system-ui; font-size: 23px;}
 	&.f5{ font-family: 'Bowlby One SC', sans-serif; font-size: 23px;}

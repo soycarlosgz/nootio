@@ -4,6 +4,8 @@
 		:class="strClass"
 		:style="strStyle"
 		:id="'card-' + card.ID"
+		@click="selectCard"
+		ref="thisCard"
 	>
 
 		<dropdown
@@ -12,10 +14,10 @@
 			:options = "cardConfig.dropdown"
 		></dropdown>
 
-		<div class="card-wrapper"
-			ref="cardWrapper"
+		<div class="card-track"
 			:style="strInnerStyle"
 		>
+
 			<rotate
 				v-if="cardConfig.rotatable"
 				:card = "card"
@@ -27,13 +29,19 @@
 				:options = "cardConfig"
 			></resize>
 
-			<component
-				ref="cardRef"
-				:key="card.ID"
-				:is="cardConfig.component"
-				:card="card"
-				:engine="engine"
-			/>
+			<div class="card-wrapper"
+				ref="cardWrapper"
+			>
+
+				<component
+					ref="cardRef"
+					:key="card.ID"
+					:is="cardConfig.component"
+					:card="card"
+					:engine="engine"
+				/>
+			</div>
+
 		</div>
 
 	</div>
@@ -41,7 +49,7 @@
 </template>
 
 <script setup>
-	import { defineProps, ref, inject, computed, watch, onMounted, onUnmounted } from 'vue';
+	import { defineProps, ref, inject, computed, watch, onMounted, useTemplateRef } from 'vue';
 
 	import { nodeRegistry } from "./nodeRegistry"
 
@@ -94,15 +102,11 @@
 			newTop = card.top,
 			newLeft = card.left;
 
-		console.log('newHeight ' + newHeight);
-
 		// Normalization for 'auto' and null cases
 		newWidth += (!isNaN(newWidth) && newWidth != 0) ? 'px' : '';
 		newHeight += (!isNaN(newHeight) && newHeight != 0) ? 'px' : '';
 		newTop += (!isNaN(newTop) && newTop != 0) ?'px' : '';
 		newLeft += (!isNaN(newLeft) && newLeft != 0) ? 'px' : '';
-
-		console.log('newHeight ' + newHeight);
 
 		return {
 			width: newWidth,
@@ -127,7 +131,24 @@
 
 	    isResizing: card.state.isResizing,
 		isRotating: card.state.isRotating,
-  	}))
+
+		isSelected: card.state.isSelected,
+
+	}))
+
+	// Ads a block state to the card to block it on certain conditions
+	watch(() => [card.state.moving, card.state.isResizing], ([isMoving, isResizing]) => { console.log('watcher!')
+
+		if (isMoving || isResizing) {
+			updateCard(card.ID, 'isEditBlocked', true, { clean: false, save: false, isState: true });
+			return;
+		}
+
+		setTimeout(() => {
+			updateCard(card.ID, 'isEditBlocked', false, { clean: false, save: false, isState: true });
+		}, 100);
+
+	});
 
 
 	/* =======================
@@ -214,6 +235,30 @@
 		}
 
 		return value;
+	}
+
+	// Handles Selected Card State
+	const thisCard = useTemplateRef('thisCard')
+	function selectCard() {
+
+		if (card.state.isEditBlocked) return;
+
+		let newCardState = !card.state.isSelected;
+
+		// If open Attach listener to close dropdown on clickoutside
+		if (newCardState === true) {
+			document.addEventListener('pointerdown', handleClickOutside);
+		}
+
+		updateCard(card.ID, 'isSelected', newCardState, { clean: false, save: false, isState: true } );
+	}
+
+	// Handles click outside the dropdowns to close
+	function handleClickOutside(e) {
+		if (thisCard.value && !thisCard.value.contains(e.target)) {
+			updateCard(card.ID, 'isSelected', false, { clean: false, save: false, isState: true } );
+			document.removeEventListener('pointerdown', handleClickOutside);
+		}
 	}
 
 </script>

@@ -4,12 +4,11 @@
 		:style="strStyle">
 
 		<div class="heading-content"
-			@mousedown.stop
 			@keydown="onKeypress"
 			@paste="onPaste"
 			:style="{ fontSize: fontSize+'cqw'}"
 			@input="onInput()"
-			contenteditable
+			:contenteditable="card.state.isSelected"
 			ref="element">
 		</div>
 
@@ -56,7 +55,7 @@
 	// Default sizes per font
 	const default_font_sizes = {
 		f1: 23,
-		f2: 22,
+		f2: 19,
 		f3: 17,
 		f4: 16,
 		f5: 15,

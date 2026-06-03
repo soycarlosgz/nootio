@@ -298,9 +298,6 @@
 		let currentCardTop = (cardElement) ? cardElement.getBoundingClientRect().top : e.clientY;
 		let currentCardLeft = (cardElement) ? cardElement.getBoundingClientRect().left : e.clientX;
 
-		// Change state (for internal class handling)
-		currentMovingCard.value.state.moving = true;
-
 		dragStartInfo.value = {
 			initialTop : card.top,
 			initialLeft : card.left,
@@ -321,7 +318,10 @@
 
 	}
 
-	function onDragMove(e){
+	function onDragMove(e) {
+
+		// Change state (for internal class handling)
+		currentMovingCard.value.state.moving = true;
 
 		// Detect elementos colindantes
 		var elements = document.elementsFromPoint(e.clientX, e.clientY);

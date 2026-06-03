@@ -3,8 +3,7 @@
 	<div class="board-wrapper">
 
 		<div class="board-icon" :style="'background-color:' + card.color"
-			@pointerdown="handleClickDown"
-			@click="(e) => handleClickUp(e, goToBoard)">
+			@dblclick="goToBoard">
 
 			<NoteIcon v-if="card.icon.filename"
 				class="icon_area"
@@ -17,7 +16,6 @@
 		</div>
 
 		<div class="board-title"
-			@mousedown.stop
 			@keydown="onKeypress"
 			@paste="onPaste"
 			@input="updateContent()"
@@ -160,35 +158,6 @@
 			clearTimeout(timer);
 			timer = setTimeout(() => { func.apply(this, args); }, timeout);
 		};
-	}
-
-	// Operations to detect if it was drag, to prevent click
-	const didDrag = ref(false);
-	const dragX = ref(0);
-	const dragY = ref(0);
-	const threshold = 2;
-	function handleClickDown(e){
-		dragX.value = e.clientX;
-		dragY.value = e.clientY;
-	}
-	function handleClickUp(e, onClick) {
-
-		const dx = Math.abs(e.clientX - dragX.value);
-		const dy = Math.abs(e.clientY - dragY.value);
-
-		didDrag.value = (dx > threshold || dy > threshold);
-
-		// If dragged, cancel and return.
-		if (didDrag.value) {
-			e.preventDefault();
-			e.stopPropagation();
-			return;
-		}
-
-		// If indicated, do this
-		if (onClick) {
-			onClick(e)
-		}
 	}
 
 </script>

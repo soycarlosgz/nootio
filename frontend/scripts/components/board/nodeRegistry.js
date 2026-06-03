@@ -9,7 +9,7 @@ import HeadingCard from './headingCard.vue';
 export const nodeRegistry = {
 	1: {
 		component: BoardCard,
-		resizable: true,
+		resizable: false,
 		resizeMode: 'free',
 		minWidth: 120,
 		baseWidth: 120,

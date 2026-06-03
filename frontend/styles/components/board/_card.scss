@@ -12,9 +12,28 @@
 				box-shadow .1s ease-in,
 				transform .1s ease-out;
 
-	.card-wrapper{
-  		width: 100%;
-    	height: 100%;
+	.card-track {
+	    height: 100%;
+	    width: 100%;
+		box-sizing: content-box;
+		border: 2px solid transparent;
+
+		.card-wrapper{
+			width: 100%;
+			height: 100%;
+		}
+	}
+
+	&:hover{
+		z-index: 998;
+	}
+
+	&.isSelected{
+		z-index: 999;
+		.card-track{
+			border-color: #000;
+			border-radius: 3px;
+		}
 	}
 
 	&.resized {
@@ -45,12 +64,17 @@
 	}
 
 	&.isResizing, &.isRotating{
+		z-index: 999;
 		> div{
 			pointer-events: none;
 		}
 	}
 
 	&.isRotating{
+		.rotate-handle{
+			display: flex;
+		}
+
 		.card_config, .resize-handle{
 			display: none;
 		}
