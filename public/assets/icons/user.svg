@@ -1,18 +1,1 @@
-<?xml version="1.0" encoding="UTF-8" standalone="no"?>
-<!DOCTYPE svg PUBLIC "-//W3C//DTD SVG 1.1//EN" "http://www.w3.org/Graphics/SVG/1.1/DTD/svg11.dtd">
-<svg width="100%" height="100%" viewBox="0 0 32 32" version="1.1" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" xml:space="preserve" xmlns:serif="http://www.serif.com/" style="fill-rule:evenodd;clip-rule:evenodd;stroke-linejoin:round;stroke-miterlimit:2;">
-    <g transform="matrix(1,0,0,1,-1140,-16)">
-        <g id="Toolbox" transform="matrix(1.333387,0,0,1.599991,545.310002,0)">
-            <rect x="434" y="0" width="384" height="320" style="fill:none;"/>
-            <g transform="matrix(0.74997,0,0,0.625004,-408.966013,-0)">
-                <path d="M1156,16C1164.831,16 1172,23.169 1172,32C1172,40.831 1164.831,48 1156,48C1147.169,48 1140,40.831 1140,32C1140,23.169 1147.169,16 1156,16ZM1165.607,38.907C1167.008,36.963 1167.833,34.577 1167.833,32C1167.833,25.469 1162.531,20.167 1156,20.167C1149.469,20.167 1144.167,25.469 1144.167,32C1144.167,34.577 1144.992,36.963 1146.393,38.907C1149.173,37.145 1152.468,36.124 1156,36.124C1159.532,36.124 1162.827,37.145 1165.607,38.907Z"/>
-            </g>
-            <g transform="matrix(0.185633,0,0,0.154701,243.278485,10.608476)">
-                <circle cx="1156.694" cy="51.788" r="19.788"/>
-            </g>
-            <g transform="matrix(0.185633,0,0,0.154701,243.278485,10.608476)">
-                <circle cx="1156.694" cy="51.788" r="19.788" style="fill:none;"/>
-            </g>
-        </g>
-    </g>
-</svg>
+<svg xmlns="http://www.w3.org/2000/svg" xml:space="preserve" style="fill-rule:evenodd;clip-rule:evenodd;stroke-linejoin:round;stroke-miterlimit:2" viewBox="0 0 32 32"><path d="M434 0h384v320H434z" style="fill:none" transform="matrix(1.33339 0 0 1.6 -594.69 -16)"/><path d="M16 0c8.831 0 16 7.169 16 16s-7.169 16-16 16S0 24.831 0 16 7.17 0 16 0m9.607 22.907A11.77 11.77 0 0 0 27.833 16c0-6.531-5.302-11.833-11.833-11.833C9.47 4.167 4.167 9.469 4.167 16c0 2.577.825 4.963 2.226 6.907A17.9 17.9 0 0 1 16 20.124c3.532 0 6.827 1.021 9.607 2.783"/><circle cx="1156.694" cy="51.788" r="19.788" transform="translate(-270.306 .973)scale(.24752)"/><circle cx="1156.694" cy="51.788" r="19.788" style="fill:none" transform="translate(-270.306 .973)scale(.24752)"/></svg>

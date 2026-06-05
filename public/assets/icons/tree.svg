@@ -1,6 +1,1 @@
-<?xml version="1.0" encoding="UTF-8" standalone="no"?>
-<!DOCTYPE svg PUBLIC "-//W3C//DTD SVG 1.1//EN" "http://www.w3.org/Graphics/SVG/1.1/DTD/svg11.dtd">
-<svg width="100%" height="100%" viewBox="0 0 32 32" version="1.1" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" xml:space="preserve" xmlns:serif="http://www.serif.com/" style="fill-rule:evenodd;clip-rule:evenodd;stroke-linejoin:round;stroke-miterlimit:2;">
-    <rect id="Nature" x="-144" y="-16" width="512.021" height="511.997" style="fill:none;"/>
-    <path d="M13.914,25.914l-11.595,0l6.686,-7.183l-5.036,0l5.588,-6.141l-3.562,0l7.922,-8.945l0,-0.209l0.185,0l2.157,-2.436l10.263,11.59l-4.002,-0l5.588,6.141l-4.941,0l6.686,7.183l-11.772,0l-0.001,6.059l-4.167,-0.001l0.001,-6.058Z"/>
-</svg>
+<svg xmlns="http://www.w3.org/2000/svg" xml:space="preserve" style="fill-rule:evenodd;clip-rule:evenodd;stroke-linejoin:round;stroke-miterlimit:2" viewBox="0 0 32 32"><path d="M-144-16h512.021v511.997H-144z" style="fill:none"/><path d="M13.914 25.914H2.319l6.686-7.183H3.969l5.588-6.141H5.995l7.922-8.945v-.209h.185L16.259 1l10.263 11.59H22.52l5.588 6.141h-4.941l6.686 7.183H18.081l-.001 6.059-4.167-.001z"/></svg>

@@ -1,7 +1,1 @@
-<?xml version="1.0" encoding="UTF-8" standalone="no"?>
-<!DOCTYPE svg PUBLIC "-//W3C//DTD SVG 1.1//EN" "http://www.w3.org/Graphics/SVG/1.1/DTD/svg11.dtd">
-<svg width="100%" height="100%" viewBox="0 0 32 32" version="1.1" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" xml:space="preserve" xmlns:serif="http://www.serif.com/" style="fill-rule:evenodd;clip-rule:evenodd;stroke-linejoin:round;stroke-miterlimit:2;">
-    <rect id="Gaming" x="-208" y="-80" width="512.021" height="511.997" style="fill:none;"/>
-    <path d="M9.917,7.083l0,-4.167l4.083,0l2.083,2.083l0,8l-1.138,1.857l-5.862,2.985l0,7.349l4.25,2.726l6.125,-0l4.458,-3.09l-0,-6.803l-5.939,-3.188l-1.098,-1.84l0.014,-8l2.083,-2.079l4.124,-0l0,4.167l-2.045,-0l-0.007,4.672l5.937,3.187l1.098,1.836l0,9.14l-0.896,1.712l-5.89,4.083l-1.187,0.371l-7.387,0l-1.125,-0.33l-5.723,-3.671l-0.959,-1.754l0,-9.765l1.138,-1.857l5.862,-2.985l0,-4.64l-2,-0Z"/>
-    <path d="M10.64,19.933l5.86,1.844l5.795,-1.844l0.11,4.364l-3.299,2.199l-5.168,0l-3.299,-1.924l0,-4.639Z"/>
-</svg>
+<svg xmlns="http://www.w3.org/2000/svg" xml:space="preserve" style="fill-rule:evenodd;clip-rule:evenodd;stroke-linejoin:round;stroke-miterlimit:2" viewBox="0 0 32 32"><path d="M-208-80h512.021v511.997H-208z" style="fill:none"/><path d="M9.917 7.083V2.916H14l2.083 2.083v8l-1.138 1.857-5.862 2.985v7.349l4.25 2.726h6.125l4.458-3.09v-6.803l-5.939-3.188-1.098-1.84.014-8 2.083-2.079H23.1v4.167h-2.045l-.007 4.672 5.937 3.187 1.098 1.836v9.14l-.896 1.712-5.89 4.083-1.187.371h-7.387l-1.125-.33-5.723-3.671-.959-1.754v-9.765l1.138-1.857 5.862-2.985v-4.64h-2Z"/><path d="m10.64 19.933 5.86 1.844 5.795-1.844.11 4.364-3.299 2.199h-5.168l-3.299-1.924z"/></svg>

@@ -1,6 +1,1 @@
-<?xml version="1.0" encoding="UTF-8" standalone="no"?>
-<!DOCTYPE svg PUBLIC "-//W3C//DTD SVG 1.1//EN" "http://www.w3.org/Graphics/SVG/1.1/DTD/svg11.dtd">
-<svg width="100%" height="100%" viewBox="0 0 32 32" version="1.1" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" xml:space="preserve" xmlns:serif="http://www.serif.com/" style="fill-rule:evenodd;clip-rule:evenodd;stroke-linejoin:round;stroke-miterlimit:2;">
-    <rect id="Numbers-and-Symbols" serif:id="Numbers and Symbols" x="-272" y="-80" width="512.021" height="511.997" style="fill:none;"/>
-    <path d="M17.071,22.259c0,0.538 -0.269,0.807 -0.807,0.807l-2.017,0c-0.538,0 -0.807,-0.269 -0.807,-0.807l0,-21.476c0,-0.538 0.269,-0.807 0.807,-0.807l2.017,0c0.538,0 0.807,0.269 0.807,0.807l0,21.476Zm0.302,8.429c0,0.538 -0.269,0.807 -0.807,0.807l-2.42,0c-0.538,0 -0.807,-0.269 -0.807,-0.807l0,-2.42c0,-0.538 0.269,-0.807 0.807,-0.807l2.42,0c0.538,0 0.807,0.269 0.807,0.807l0,2.42Z" style="fill-rule:nonzero;"/>
-</svg>
+<svg xmlns="http://www.w3.org/2000/svg" xml:space="preserve" style="fill-rule:evenodd;clip-rule:evenodd;stroke-linejoin:round;stroke-miterlimit:2" viewBox="0 0 32 32"><path d="M-272-80h512.021v511.997H-272z" style="fill:none"/><path d="M17.071 22.259q0 .807-.807.807h-2.017q-.807 0-.807-.807V.783q0-.807.807-.807h2.017q.807 0 .807.807zm.302 8.429q0 .807-.807.807h-2.42q-.807 0-.807-.807v-2.42q0-.807.807-.807h2.42q.807 0 .807.807z" style="fill-rule:nonzero"/></svg>

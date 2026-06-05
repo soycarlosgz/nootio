@@ -1,15 +1,17 @@
 {
-  "devDependencies": {
-    "@vitejs/plugin-vue": "^5.2.4",
-    "fs": "^0.0.1-security",
-    "path": "^0.12.7",
-    "sass": "^1.89.2",
-    "vite": "^7.1.11",
-    "vue": "^3.5.17"
-  },
-  "scripts": {
-    "dev": "vite",
-    "build": "vite build",
-    "watch": "vite build --watch"
-  }
+	"dependencies": {
+		"vue": "^3.5.17"
+	},
+	"devDependencies": {
+		"@vitejs/plugin-vue": "^6.0.7",
+		"sass": "^1.89.2",
+		"svgo": "^4.0.1",
+		"vite": "^8.0.16"
+	},
+	"scripts": {
+		"dev": "vite",
+		"build": "vite build",
+		"watch": "vite build --watch",
+		"svgclean": "node vite.svgclean.js"
+	}
 }
