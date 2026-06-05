@@ -1,0 +1,21 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE svg PUBLIC "-//W3C//DTD SVG 1.1//EN" "http://www.w3.org/Graphics/SVG/1.1/DTD/svg11.dtd">
+<svg width="100%" height="100%" viewBox="0 0 32 32" version="1.1" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" xml:space="preserve" xmlns:serif="http://www.serif.com/" style="fill-rule:evenodd;clip-rule:evenodd;stroke-linejoin:round;stroke-miterlimit:2;">
+    <g transform="matrix(1,0,0,1,-208,-770)">
+        <g id="Gaming" transform="matrix(1.333387,0,0,1.599991,-578.689998,562)">
+            <rect x="434" y="0" width="384" height="320" style="fill:none;"/>
+            <g transform="matrix(0.629667,0.378381,-0.519862,0.605881,868.367055,-420.528158)">
+                <path d="M234.063,772.921L236.401,779.882L233.856,786.79L226.537,785.074L217.893,785.074L216.14,779.524L217.893,774.797L226.655,774.797L234.063,772.921ZM232.659,776.278L230.182,776.939L230.624,779.748L229.528,782.499L232.309,783.173L233.664,779.84L232.659,776.278Z"/>
+            </g>
+            <g transform="matrix(0.177094,0.10642,-1.683417,1.961964,1872.975864,-1415.27202)">
+                <rect x="217.893" y="780.112" width="16.274" height="4.961"/>
+            </g>
+            <g transform="matrix(0.177094,0.10642,-1.683417,1.961964,1872.975864,-1415.27202)">
+                <rect x="217.893" y="775.797" width="16.274" height="0.833"/>
+            </g>
+            <g transform="matrix(0.951569,0.002049,-0.002788,0.796577,457.115595,-484.848652)">
+                <path d="M139.391,772.653L152.117,772.8" style="fill:none;"/>
+            </g>
+        </g>
+    </g>
+</svg>

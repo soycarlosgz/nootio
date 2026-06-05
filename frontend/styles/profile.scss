@@ -9,7 +9,7 @@ body{
     margin: 20px auto;
     height: 95dvh;
     width: 100%;
-    max-width: 900px;
+    max-width: 990px;
 
 	.loading{
 		position: absolute;
@@ -60,7 +60,8 @@ body{
 				justify-content: center;
 
 				svg{
-					width: 70%;
+					fill: currentColor;
+					width: 60%;
 				}
 			}
 
@@ -84,7 +85,7 @@ body{
 				position: relative;
 
 				a{
-					font-family: 'Raleway';
+					font-family: 'Open Sans';
 					padding: 12px 12px;
 					font-size: 16px;
 					border-top-left-radius: 5px;
@@ -93,7 +94,7 @@ body{
 					background: teal;
 					color: white;
 					display: flex;
-					align-items: end;
+					align-items: center;
 					white-space: nowrap;
 					width: 250px;
 					white-space: nowrap;
@@ -119,13 +120,14 @@ body{
 			.sidebar{
 				background-color: #d3d4d9;
 				display: flex;
+				flex-shrink: 0;
 				align-items: flex-start;
 				flex-direction: column;
 				padding: 40px 0px;
 				gap: 10px;
 				color: #333;
-				width: 180px;
-				font-family: 'Raleway';
+				width: 150px;
+				font-family: 'Open Sans';
 				font-size: 18px;
 
 				.item{
@@ -287,7 +289,10 @@ body{
 
 					.icons_area{
 						display: flex;
+						flex-wrap: wrap;
 						gap: 5px;
+						max-height: 330px;
+						overflow: auto;
 
 						.icon{
 							padding: 5px;
@@ -307,6 +312,7 @@ body{
 
 							svg{
 								width: 100%;
+								fill:currentColor
 							}
 						}
 					}

@@ -75,7 +75,7 @@
 	const username = sessionData.display;
 	const level = sessionData.level;
 
-	const level_icon = sessionData.user_icon;
+	const level_icon = sessionData.level_icon;
 	const user_icon = sessionData.user_icon;
 
 	const baseUrl = import.meta.env.VITE_BASE_URL;

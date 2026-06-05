@@ -237,11 +237,15 @@
 		return value;
 	}
 
+	/* =======================
+	*	  SELECTED STATE
+	*  ======================= */
+
 	// Handles Selected Card State
 	const thisCard = useTemplateRef('thisCard')
 	function selectCard() {
 
-		if (card.state.isEditBlocked) return;
+		if (card.state.isEditBlocked || card.state.isSelected) return;
 
 		let newCardState = !card.state.isSelected;
 

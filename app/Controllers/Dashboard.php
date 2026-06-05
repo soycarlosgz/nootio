@@ -83,6 +83,7 @@ class Dashboard extends BaseController
 					'color' => $user->icon_color,
 					'bg_color' => $user->icon_bg_color,
 				],
+				"level_icon" => $this->getLevelIcon($user),
 				"level" => $user->level
             ],
             'currentBoardData' => $currentBoardData
@@ -154,6 +155,7 @@ class Dashboard extends BaseController
 					'color' => $user->icon_color,
 					'bg_color' => $user->icon_bg_color,
 				],
+				"level_icon" => $this->getLevelIcon($user),
 				"level" => $user->level
             ],
             "currentBoardData" => $currentBoardData,
@@ -251,6 +253,30 @@ class Dashboard extends BaseController
 		$arrChildrenBoards = $boardModel->getBoardChildrenCards( $ID );
 
 		return $arrChildrenBoards;
+	}
+
+	// Generates the user permissions icon
+	private function getLevelIcon($user){
+
+		if ($user->level == 'god'){
+			$usrIcon = [
+				"ID" => 1,
+				"filename" => 'shield',
+				"title" => $user->level,
+				'color' => 'gold',
+				'bg_color' => 'white',
+			];
+		}else{
+			$usrIcon = [
+				"ID" => 1,
+				"filename" => 'sword',
+				"title" => $user->level,
+				'color' => 'grey',
+				'bg_color' => 'white',
+			];
+		}
+
+		return $usrIcon;
 	}
 
 }

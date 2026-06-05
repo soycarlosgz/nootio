@@ -17,15 +17,13 @@
 		<div class="board_content" :style="'font-size:' + fontSize ">{{ board.title}}</div>
 
 		<div class="board_tools">
-			<div class="tool board_edit" @click.stop="$emit('edit-click')">
+			<div class="tool board_edit" @click.stop.prevent="$emit('edit-click')">
 				<i class="fa-regular fa-pen-to-square"></i>
 			</div>
-			<div class="tool board_delete" @click.stop="$emit('delete-click')">
+			<div class="tool board_delete" @click.stop.prevent="$emit('delete-click')">
 				<i class="fa-solid fa-trash"></i>
 			</div>
 		</div>
-
-
 	</a>
 </template>
 

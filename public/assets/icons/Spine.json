@@ -1,6 +1,13 @@
 {"skeleton":{"images":""},
 "bones":[{"name":"root"}],
 "slots":[
+	{"name":"tool","bone":"root","attachment":"tool"},
+	{"name":"build","bone":"root","attachment":"build"},
+	{"name":"gun","bone":"root","attachment":"gun"},
+	{"name":"knife","bone":"root","attachment":"knife"},
+	{"name":"food","bone":"root","attachment":"food"},
+	{"name":"triceratops","bone":"root","attachment":"triceratops"},
+	{"name":"trex","bone":"root","attachment":"trex"},
 	{"name":"monster","bone":"root","attachment":"monster"},
 	{"name":"feather","bone":"root","attachment":"feather"},
 	{"name":"world","bone":"root","attachment":"world"},
@@ -72,6 +79,13 @@
 ],
 "skins":{
 	"default":{
+		"tool":{"tool":{"x":,"y":,"width":,"height":}},
+		"build":{"build":{"x":,"y":,"width":,"height":}},
+		"gun":{"gun":{"x":,"y":,"width":,"height":}},
+		"knife":{"knife":{"x":,"y":,"width":,"height":}},
+		"food":{"food":{"x":,"y":,"width":,"height":}},
+		"triceratops":{"triceratops":{"x":,"y":,"width":,"height":}},
+		"trex":{"trex":{"x":,"y":,"width":,"height":}},
 		"monster":{"monster":{"x":,"y":,"width":,"height":}},
 		"feather":{"feather":{"x":,"y":,"width":,"height":}},
 		"world":{"world":{"x":,"y":,"width":,"height":}},

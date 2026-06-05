@@ -17,7 +17,7 @@
     <?php
         $strFonts = '';
         $arrFonts = [
-        	['Open+Sans', [400,600]],
+        	['Open+Sans', [300,400,600]],
         ];
 
         if($section == 'dashboard'){

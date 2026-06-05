@@ -1,48 +1,52 @@
 <template>
-	<transition name="modal-animation">
-		<div v-show="activeStatus" class="modal_area"
-			@mousedown.stop>
-		    <div class="overlay_popup" @click="cancelForm('overlay')"></div>
-			<div class="modal_popup new_modal" @click="isCategoryDropdownOpen = false">
-				<div class="popup_header">
-					Choose new Icon
-					<span class="close_button" @click="cancelForm('cancel')">
-				    	<i class="fa-solid fa-xmark" ></i>
-					</span>
-				</div>
+	<Teleport to="#board">
+		<transition name="modal-animation">
 
-				<div class="popup_content">
-					<div class="search_icon_area">
-						<i class="fa-solid fa-magnifying-glass"></i>
-						<input type="text" v-model="currentSearch">
-						<div class="clear-search" @click="doSearch('')">
-							<i class="fa-solid fa-arrow-rotate-left"></i>
-						</div>
-						<div class="icon-dropdown-btn" @click.stop="isCategoryDropdownOpen = !isCategoryDropdownOpen"> Category search <i class="fa-solid fa-caret-down"></i>
-							<div class="icon-dropdown" v-if="isCategoryDropdownOpen">
-								<div class="icon-dropdown-element" @click="doSearch(cat.text)" v-for="cat in categorySearch">
-									{{cat.text}}
+			<div v-if="activeStatus" class="modal_area"
+				@mousedown.stop>
+			    <div class="overlay_popup" @click="cancelForm('overlay')"></div>
+				<div class="modal_popup new_modal" @click="isCategoryDropdownOpen = false">
+					<div class="popup_header">
+						Choose new Icon
+						<span class="close_button" @click="cancelForm('cancel')">
+					    	<i class="fa-solid fa-xmark" ></i>
+						</span>
+					</div>
+
+					<div class="popup_content">
+						<div class="search_icon_area">
+							<i class="fa-solid fa-magnifying-glass"></i>
+							<input type="text" v-model="currentSearch">
+							<div class="clear-search" @click="doSearch('')">
+								<i class="fa-solid fa-arrow-rotate-left"></i>
+							</div>
+							<div class="icon-dropdown-btn" @click.stop="isCategoryDropdownOpen = !isCategoryDropdownOpen"> Category search <i class="fa-solid fa-caret-down"></i>
+								<div class="icon-dropdown" v-if="isCategoryDropdownOpen">
+									<div class="icon-dropdown-element" @click="doSearch(cat.text)" v-for="cat in categorySearch">
+										{{cat.text}}
+									</div>
 								</div>
 							</div>
 						</div>
+
+	                    <div class="icon_select_area">
+	                        <NoteIcon v-for="icon in arrIcons"
+								:key="icon.ID"
+	                            @click="$emit('click-changeIcon', icon)"
+	                            :class="['icon_item ', {'selected' : (oEditingIcon.ID == icon.ID)}]"
+	                            :icon="icon">
+	                        </NoteIcon>
+	                    </div>
 					</div>
 
-                    <div class="icon_select_area">
-                        <NoteIcon v-for="icon in arrIcons"
-							:key="icon.ID"
-                            @click="$emit('click-changeIcon', icon)"
-                            :class="['icon_item ', {'selected' : (oEditingIcon.ID == icon.ID)}]"
-                            :icon="icon">
-                        </NoteIcon>
-                    </div>
-				</div>
-
-				<div class="popup_footer">
-					<div class="popup_submit" @click="submitForm" :disabled="isFormValid">Save</div>
+					<div class="popup_footer">
+						<div class="popup_submit" @click="submitForm" :disabled="isFormValid">Save</div>
+					</div>
 				</div>
 			</div>
-		</div>
-	</transition>
+
+		</transition>
+	</Teleport>
 </template>
 
 <script setup>
