@@ -407,6 +407,7 @@
 	*/
 	const isDeleting = ref(false);
 
+	provide('deleteCard', deleteCard);
 	function deleteCard(card){
 
 		setTimeout(() => {

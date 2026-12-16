@@ -118,23 +118,32 @@
 	});
 
 	// Generates class refering to the current card state
-	const strClass = computed(() => ({
+	const strClass = computed(() => {
 
-		resized: isResized.value,
+		const entry = nodeRegistry[card.type];
+		const config = typeof entry === 'function' ? entry(card) : entry;
+		const typeName = config?.name;
 
-	    moving: card.state.moving,
-	    invisible: card.state.invisible,
-	    shouldDelete: card.state.shouldDelete,
-		isDeleting: card.state.isDeleting,
+		return {
 
-		isConfigOpen: card.state.isConfigOpen,
+			...(typeName && { [typeName]: true }),
 
-	    isResizing: card.state.isResizing,
-		isRotating: card.state.isRotating,
+			resized: isResized.value,
 
-		isSelected: card.state.isSelected,
+		    moving: card.state.moving,
+		    invisible: card.state.invisible,
+		    shouldDelete: card.state.shouldDelete,
+			isDeleting: card.state.isDeleting,
 
-	}))
+			isConfigOpen: card.state.isConfigOpen,
+
+		    isResizing: card.state.isResizing,
+			isRotating: card.state.isRotating,
+
+			isSelected: card.state.isSelected,
+		}
+
+	})
 
 	// Ads a block state to the card to block it on certain conditions
 	watch(() => [card.state.moving, card.state.isResizing], ([isMoving, isResizing]) => { console.log('watcher!')
@@ -252,6 +261,7 @@
 		// If open Attach listener to close dropdown on clickoutside
 		if (newCardState === true) {
 			document.addEventListener('pointerdown', handleClickOutside);
+			document.addEventListener('keydown', handleKeyDown);
 		}
 
 		updateCard(card.ID, 'isSelected', newCardState, { clean: false, save: false, isState: true } );
@@ -262,6 +272,27 @@
 		if (thisCard.value && !thisCard.value.contains(e.target)) {
 			updateCard(card.ID, 'isSelected', false, { clean: false, save: false, isState: true } );
 			document.removeEventListener('pointerdown', handleClickOutside);
+			document.removeEventListener('keydown', handleKeyDown);
+		}
+	}
+
+	/*
+	* ==============================
+	*  		DELETE
+	* ==============================
+	*/
+
+	// Handles Delete / Supr key press
+	const deleteCard = inject('deleteCard');
+	function handleKeyDown(e) {
+		const isTyping = ['INPUT', 'TEXTAREA'].includes(e.target.tagName) || e.target.isContentEditable;
+		if (isTyping) return;
+
+		if (e.key === 'Delete' || e.key === 'Backspace') {
+			e.preventDefault();
+			document.removeEventListener('pointerdown', handleClickOutside);
+			document.removeEventListener('keydown', handleKeyDown);
+			deleteCard(card);
 		}
 	}
 

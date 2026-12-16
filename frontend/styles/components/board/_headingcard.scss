@@ -26,6 +26,10 @@
 	}
 }
 
+.card.heading .card-track .card-wrapper{
+	overflow: hidden;
+}
+
 .heading-wrapper{
 	cursor: grab;
 	transition: background-color 100ms ease-in;

@@ -15,37 +15,6 @@ class Auth extends Controller
 
     	$this->usersModel = new UsersModel();
 
-    	/*
-     	Implementation:
-     	0.- Install libraries:
-      		- composer require google/apiclient:^2.15
-    	1.- Go to Google Cloud Console ->
-     		https://console.cloud.google.com/auth/clients?authuser=2
-      	2.- Create proyect
-       		- Comenzar
-          		- app = notio, asistencia = soy@carlos..., - usuarios externos
-        3.- Crear cliente de OAuth (aparece automaticamente despues del paso anterior en metricas.)
-        	- Type: Web application
-         	- Origins: http://dev.nootio.com
-            - Redirect: https://dev.nootio.com/auth/callback
-        4.- Copy from popup the client data:
-        	- ID: 33032883220-7v19lp2feg3jdchakd5rj0v49udmkmq4.apps.googleusercontent.com
-         	- Secret: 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
-          	- Json:
-           		{"web":{"client_id":"33032883220-7v19lp2feg3jdchakd5rj0v49udmkmq4.apps.googleusercontent.com","project_id":"nootio-479321","auth_uri":"https://accounts.google.com/o/oauth2/auth","token_uri":"https://oauth2.googleapis.com/token","auth_provider_x509_cert_url":"https://www.googleapis.com/oauth2/v1/certs","client_secret":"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","redirect_uris":["https://dev.nootio.com/auth/callback"],"javascript_origins":["http://dev.nootio.com","https://dev.nootio.com"]}}
-        5.- Copy Client ID and SECRET to the root .env
-
-        Final Steps:
-        1.- Add routes:
-        	a) for backend (redirect-based)
-		       	$routes->get('auth/login', 'Auth::login');
-		        $routes->get('auth/callback', 'Auth::callback');
-			b) for frontend (popup)
-				$routes->post('auth/googleFrontend', 'Auth::googleFrontend');
-		2.- Test!
-
-     */
-
     }
 
     /* FRONT END AUTH

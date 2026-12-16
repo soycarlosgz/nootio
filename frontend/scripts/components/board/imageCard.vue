@@ -30,41 +30,43 @@
 		</div>
 	</div>
 
-	<div class="fullscreen-overlay"
-		v-if="isFullscreen"
-		@click.self="toogleFullscreen"
-		@wheel.prevent="onWheel">
-		<div class="fullscreen-toolbox">
-			<div class="fullscreen-toolbox-btn"
-		 		:class="{ disabled: !canZoomOut }"
-				@click="zoom(false)" title="Zoom out">
-				<i class="fa-solid fa-magnifying-glass-minus"></i>
+	<Teleport to="body">
+		<div class="fullscreen-overlay"
+			v-if="isFullscreen"
+			@click.self="toogleFullscreen"
+			@wheel.prevent="onWheel">
+			<div class="fullscreen-toolbox">
+				<div class="fullscreen-toolbox-btn"
+			 		:class="{ disabled: !canZoomOut }"
+					@click="zoom(false)" title="Zoom out">
+					<i class="fa-solid fa-magnifying-glass-minus"></i>
+				</div>
+				<div class="fullscreen-toolbox-btn"
+					:class="{ disabled: !canZoomIn }"
+					@click="zoom(true)" title="Zoom in">
+					<i class="fa-solid fa-magnifying-glass-plus"></i>
+				</div>
+				<div class="fullscreen-toolbox-btn"
+					:class="{ disabled: isAtDefaultView }"
+					@click="resetView" title="Reset View">
+					<i class="fa-solid fa-arrows-rotate"></i>
+				</div>
+				<div class="fullscreen-toolbox-btn" @click="download" title="Download">
+					<i class="fa-solid fa-download"></i>
+				</div>
+				<div class="fullscreen-toolbox-btn" @click="toogleFullscreen" title="Close Gallery">
+					<i class="fa-solid fa-xmark"></i>
+				</div>
 			</div>
-			<div class="fullscreen-toolbox-btn"
-				:class="{ disabled: !canZoomIn }"
-				@click="zoom(true)" title="Zoom in">
-				<i class="fa-solid fa-magnifying-glass-plus"></i>
-			</div>
-			<div class="fullscreen-toolbox-btn"
-				:class="{ disabled: isAtDefaultView }"
-				@click="resetView" title="Reset View">
-				<i class="fa-solid fa-arrows-rotate"></i>
-			</div>
-			<div class="fullscreen-toolbox-btn" @click="download" title="Download">
-				<i class="fa-solid fa-download"></i>
-			</div>
-			<div class="fullscreen-toolbox-btn" @click="toogleFullscreen" title="Close Gallery">
-				<i class="fa-solid fa-xmark"></i>
-			</div>
-		</div>
 
-		<img
-			@dragstart.prevent
-			@mousedown.stop="startDrag"
-			:style="fullScreenImgStyle"
-			:src="'/u/m/i/' + card.filename"
-			:alt="card.filename">
-	</div>
+			<img
+				@dragstart.prevent
+				@mousedown.stop="startDrag"
+				:style="fullScreenImgStyle"
+				:src="'/u/m/i/' + card.filename"
+				:alt="card.filename">
+		</div>
+	</Teleport>
 
 </template>
 
