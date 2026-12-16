@@ -46,6 +46,8 @@ Create color cards to build palettes and organize color references. Hold `Ctrl` 
 
 Remove cards by selecting them and pressing `Delete` on your keyboard, or simply drag them into the trash bin.
 
+![Color cards and drag snapping](docs/screenshots/DragAndDelete.gif)
+
 ---
 
 ## 🛠️ System Information
